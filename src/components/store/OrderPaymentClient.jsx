@@ -208,12 +208,12 @@ export function OrderPaymentClient({ order: initialOrder, settings }) {
                   {settings.account_name}
                 </p>
               </div>
-              <div className="rounded-2xl bg-white/20 border border-white/35 p-4 flex items-center justify-between gap-2">
-                <div>
+              <div className="rounded-2xl bg-white/20 border border-white/35 p-4 flex items-center justify-between gap-2 min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="text-xs font-medium text-white/95">
                     Account Number
                   </p>
-                  <p className="text-base sm:text-lg font-extrabold tracking-wider text-white mt-0.5">
+                  <p className="text-base sm:text-lg font-extrabold tracking-wider text-white mt-0.5 break-all">
                     {settings.account_number}
                   </p>
                 </div>

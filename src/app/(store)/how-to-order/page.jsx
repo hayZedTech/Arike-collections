@@ -74,7 +74,7 @@ export default async function HowToOrderPage() {
     },
     {
       q: "Can international customers order outside Nigeria?",
-      a: "Yes! Switch currency anytime in the header (₦ NGN, $ USD, L$ LRD, £ GBP, € EUR, ₵ GHS, ¥ CNY) and select International Delivery at checkout — we ship across all 37 Nigerian states and internationally.",
+      a: "Yes! Switch currency anytime in the header (₦ NGN, $ USD, LD LYD, £ GBP, € EUR, ₵ GHS, ¥ CNY) and select International Delivery at checkout — we ship across all 37 Nigerian states and internationally.",
     },
     {
       q: "Can I reach your team directly with questions?",

@@ -816,7 +816,8 @@ export function SettingsForm({
                   </h2>
                   <p className="text-xs text-slate-600 dark:text-slate-300">
                     Official prices stay in Naira (₦). Shoppers abroad can
-                    toggle Dollars, LRD, Pounds, Euros, Cedis, or Yuan.
+                    toggle Dollars, Libyan Dinar (LYD), Pounds, Euros, Cedis, or
+                    Yuan.
                   </p>
                 </div>
               </div>
@@ -907,7 +908,7 @@ export function SettingsForm({
                   onChange={(e) =>
                     updateGlobalField("intl_payment_label", e.target.value)
                   }
-                  placeholder="e.g. Mobile Money (Liberia MoMo / Orange) • Zelle • PayPal"
+                  placeholder="e.g. Libya Transfer / Western Union / PayPal / Zelle"
                   className={inputClass}
                 />
               </div>

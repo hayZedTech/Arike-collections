@@ -39,7 +39,7 @@ export function CheckoutClient({ settings, deliveryZones = [] }) {
   const [customerEmail, setCustomerEmail] = useState("");
   const [deliveryMethod, setDeliveryMethod] = useState("delivery");
   const [deliveryRegion, setDeliveryRegion] = useState("nigeria");
-  const [deliveryCountry, setDeliveryCountry] = useState("Liberia");
+  const [deliveryCountry, setDeliveryCountry] = useState("Libya");
   const [customCountry, setCustomCountry] = useState("");
   const [deliveryCity, setDeliveryCity] = useState("");
   const [deliveryAddress, setDeliveryAddress] = useState("");
@@ -355,26 +355,26 @@ export function CheckoutClient({ settings, deliveryZones = [] }) {
                       <button
                         type="button"
                         onClick={() => setDeliveryRegion("nigeria")}
-                        className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        className={`flex items-center justify-center gap-1.5 py-2.5 px-2.5 sm:px-3 rounded-xl border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                           deliveryRegion === "nigeria"
                             ? "bg-[#0284C7] text-white border-[#0284C7] shadow-xs"
                             : "bg-sky-50/50 dark:bg-[#071124] border-sky-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
                         }`}
                       >
                         <Truck className="h-4 w-4 shrink-0" />
-                        <span>Nigeria (37 States)</span>
+                        <span className="truncate">Nigeria (37 States)</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setDeliveryRegion("international")}
-                        className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        className={`flex items-center justify-center gap-1.5 py-2.5 px-2.5 sm:px-3 rounded-xl border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                           deliveryRegion === "international"
                             ? "bg-[#0284C7] text-white border-[#0284C7] shadow-xs"
                             : "bg-sky-50/50 dark:bg-[#071124] border-sky-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
                         }`}
                       >
                         <Globe2 className="h-4 w-4 shrink-0" />
-                        <span>International / Other</span>
+                        <span className="truncate">International</span>
                       </button>
                     </div>
                   </div>
@@ -444,7 +444,7 @@ export function CheckoutClient({ settings, deliveryZones = [] }) {
                             type="text"
                             value={deliveryCity}
                             onChange={(e) => setDeliveryCity(e.target.value)}
-                            placeholder="e.g. Monrovia, Accra, London"
+                            placeholder="e.g. Tripoli, Benghazi, Accra, London"
                             className={inputClass}
                           />
                         </div>

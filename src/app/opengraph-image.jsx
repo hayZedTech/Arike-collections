@@ -137,7 +137,7 @@ export default function OpenGraphImage() {
               maxWidth: "820px",
             }}
           >
-            Retail &amp; Wholesale • NGN Default + USD, LRD, GBP &amp; Global
+            Retail &amp; Wholesale • NGN Default + USD, LYD, GBP &amp; Global
             Currencies • Nigeria &amp; Worldwide Delivery
           </div>
         </div>

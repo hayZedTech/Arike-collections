@@ -270,12 +270,12 @@ export function ShopCatalog({
                 <span>In stock</span>
               </label>
 
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-sky-200 dark:border-slate-700 bg-white dark:bg-[#0B172E] text-xs sm:text-sm">
-                <SlidersHorizontal className="h-4 w-4 text-[#0284C7] dark:text-sky-300" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-sky-200 dark:border-slate-700 bg-white dark:bg-[#0B172E] text-xs sm:text-sm max-w-full">
+                <SlidersHorizontal className="h-4 w-4 text-[#0284C7] dark:text-sky-300 shrink-0" />
                 <select
                   value={sort}
                   onChange={(e) => handleSortChange(e.target.value)}
-                  className="bg-transparent font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer"
+                  className="bg-transparent font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer min-w-0 max-w-full"
                 >
                   <option value="newest" className="dark:bg-[#0B172E]">
                     Newest Arrivals

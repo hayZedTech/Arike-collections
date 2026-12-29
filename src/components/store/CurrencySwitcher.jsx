@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Globe2 } from "lucide-react";
 import { useCurrency } from "@/context/CurrencyContext";
 
-export function CurrencySwitcher({ compact = false }) {
+export function CurrencySwitcher({ compact = false, variant = "auto" }) {
   const { currency, setCurrency, enabledCurrencies, switcherEnabled } =
     useCurrency();
   const [open, setOpen] = useState(false);
@@ -35,6 +35,8 @@ export function CurrencySwitcher({ compact = false }) {
   const activeObj =
     enabledCurrencies.find((c) => c.code === currency) || enabledCurrencies[0];
 
+  const isTopbar = variant === "topbar";
+
   return (
     <div ref={wrapRef} className="relative shrink-0">
       <button
@@ -42,8 +44,12 @@ export function CurrencySwitcher({ compact = false }) {
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Switch display currency"
         title={`Display Currency: ${activeObj.name} (Official currency is NGN ₦)`}
-        className={`inline-flex items-center gap-1.5 rounded-full border border-sky-200 dark:border-slate-700 bg-sky-50 dark:bg-slate-800 text-[#0284C7] dark:text-sky-300 hover:bg-sky-100 font-bold transition-colors cursor-pointer ${
-          compact ? "h-9 px-2.5 text-xs" : "h-9 sm:h-10 px-3 text-xs"
+        className={`inline-flex items-center gap-1 rounded-full border font-bold transition-colors cursor-pointer whitespace-nowrap ${
+          isTopbar
+            ? "h-7 px-2.5 text-[11px] bg-white/15 hover:bg-white/25 border-white/30 text-white"
+            : compact
+              ? "h-9 px-2.5 text-xs border-sky-200 dark:border-slate-700 bg-sky-50 dark:bg-slate-800 text-[#0284C7] dark:text-sky-300 hover:bg-sky-100"
+              : "h-9 sm:h-10 px-3 text-xs border-sky-200 dark:border-slate-700 bg-sky-50 dark:bg-slate-800 text-[#0284C7] dark:text-sky-300 hover:bg-sky-100"
         }`}
       >
         <Globe2 className="h-3.5 w-3.5 shrink-0" />
@@ -51,12 +57,12 @@ export function CurrencySwitcher({ compact = false }) {
           {activeObj.symbol} {activeObj.code}
         </span>
         <ChevronDown
-          className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`h-3 w-3 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50">
+        <div className="absolute right-0 mt-2 w-56 max-w-[calc(100vw-1rem)] rounded-2xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50">
           <div className="px-3.5 py-2 border-b border-sky-100 dark:border-slate-800 bg-sky-50/70 dark:bg-[#071124]">
             <p className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7] dark:text-sky-300">
               Shop Currency View

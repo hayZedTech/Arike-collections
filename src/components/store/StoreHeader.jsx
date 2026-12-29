@@ -63,42 +63,46 @@ export function StoreHeader({ settings }) {
   return (
     <header className="sticky top-0 z-40 w-full">
       {/* Vibrant Sky Blue Top Strip */}
-      <div className="bg-gradient-to-r from-[#0369A1] via-[#0284C7] to-[#0EA5E9] text-white text-[11px] sm:text-xs py-2 px-3 sm:px-6">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <p className="truncate font-semibold tracking-wide text-white">
+      <div className="bg-gradient-to-r from-[#0369A1] via-[#0284C7] to-[#0EA5E9] text-white text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-6">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2.5 sm:gap-4">
+          <p className="min-w-0 flex-1 truncate font-semibold tracking-wide text-white">
             {settings.announcement_text ||
               "New Arrivals Weekly • Curated Fashion, Bags, Beauty & Lifestyle • Fast Delivery Nationwide"}
           </p>
-          <div className="hidden md:flex items-center gap-4 shrink-0">
-            <Link
-              href="/track-order"
-              className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-sky-100 transition-colors"
-            >
-              <PackageSearch className="h-3.5 w-3.5" />
-              <span>Track Order</span>
-            </Link>
-            <span className="text-white/40">|</span>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-sky-100 transition-colors"
-            >
-              <MessageCircle className="h-3.5 w-3.5 text-emerald-200" />
-              <span>{settings.whatsapp_number}</span>
-            </a>
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <CurrencySwitcher variant="topbar" compact />
+            <div className="hidden md:flex items-center gap-3 shrink-0">
+              <span className="text-white/40">|</span>
+              <Link
+                href="/track-order"
+                className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-sky-100 whitespace-nowrap transition-colors"
+              >
+                <PackageSearch className="h-3.5 w-3.5 shrink-0" />
+                <span>Track Order</span>
+              </Link>
+              <span className="text-white/40">|</span>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-sky-100 whitespace-nowrap transition-colors"
+              >
+                <MessageCircle className="h-3.5 w-3.5 text-emerald-200 shrink-0" />
+                <span>{settings.whatsapp_number}</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Crisp Pure White Header */}
       <div className="bg-white/95 dark:bg-[#071124]/95 backdrop-blur-lg border-b border-sky-200/80 dark:border-slate-800 shadow-xs transition-colors">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-19 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-19 flex items-center justify-between gap-2 sm:gap-3">
           <Link href="/" className="shrink-0 focus:outline-none">
             <BrandLogo />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
             {navLinks.map((link) => {
               const active = isLinkActive(link.href);
               return (
@@ -106,7 +110,7 @@ export function StoreHeader({ settings }) {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`px-3.5 py-2 rounded-full text-sm font-bold transition-all ${
+                  className={`px-2.5 xl:px-3.5 py-2 rounded-full text-[13px] xl:text-sm font-bold whitespace-nowrap shrink-0 transition-all ${
                     active
                       ? "bg-[#0284C7] text-white shadow-sm shadow-sky-500/25"
                       : "text-slate-700 dark:text-slate-200 hover:text-[#0284C7] dark:hover:text-sky-300 hover:bg-sky-50 dark:hover:bg-slate-800/60"
@@ -121,7 +125,7 @@ export function StoreHeader({ settings }) {
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <form
               onSubmit={handleSearchSubmit}
-              className="hidden xl:flex items-center relative w-52"
+              className="hidden 2xl:flex items-center relative w-48"
             >
               <Search className="h-4 w-4 text-[#0284C7] dark:text-sky-300 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -139,14 +143,13 @@ export function StoreHeader({ settings }) {
                 setMobileSearchOpen((prev) => !prev);
                 setMobileMenuOpen(false);
               }}
-              className="xl:hidden h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center border border-sky-200 dark:border-slate-700 bg-sky-50 dark:bg-slate-800 text-[#0284C7] dark:text-sky-300 hover:bg-sky-100 transition-colors cursor-pointer shrink-0"
+              className="2xl:hidden h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center border border-sky-200 dark:border-slate-700 bg-sky-50 dark:bg-slate-800 text-[#0284C7] dark:text-sky-300 hover:bg-sky-100 transition-colors cursor-pointer shrink-0"
               aria-label="Search products"
             >
               <Search className="h-4.5 w-4.5" />
             </button>
 
-            <div className="hidden sm:flex items-center gap-1.5">
-              <CurrencySwitcher compact />
+            <div className="hidden sm:flex items-center">
               <ThemeToggle />
             </div>
 
@@ -172,10 +175,10 @@ export function StoreHeader({ settings }) {
               initial={cartBump > 0 ? { scale: 1.15 } : false}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 500, damping: 20 }}
-              className="relative inline-flex items-center justify-center gap-1.5 h-9 px-3 sm:h-10 sm:px-4 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/25 transition-colors cursor-pointer shrink-0"
+              className="relative inline-flex items-center justify-center gap-1.5 h-9 px-3 sm:h-10 sm:px-4 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-bold whitespace-nowrap shadow-md shadow-sky-500/25 transition-colors cursor-pointer shrink-0"
               aria-label="Open shopping bag"
             >
-              <ShoppingBag className="h-4 w-4" />
+              <ShoppingBag className="h-4 w-4 shrink-0" />
               <span className="hidden sm:inline">Bag</span>
               {totalItems > 0 && (
                 <span className="inline-flex items-center justify-center min-w-4.5 h-4.5 px-1 rounded-full bg-white text-[#0284C7] text-[11px] font-extrabold">
@@ -204,7 +207,7 @@ export function StoreHeader({ settings }) {
         </div>
 
         {mobileSearchOpen && (
-          <div className="xl:hidden border-t border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-[#0B1528] px-3 sm:px-4 py-3">
+          <div className="2xl:hidden border-t border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-[#0B1528] px-3 sm:px-4 py-3">
             <form
               onSubmit={handleSearchSubmit}
               className="max-w-2xl mx-auto flex items-center gap-2"
@@ -252,7 +255,9 @@ export function StoreHeader({ settings }) {
             })}
 
             <div className="pt-2 mt-2 border-t border-sky-100 dark:border-slate-800 flex items-center justify-between gap-3 px-2">
-              <CurrencySwitcher compact />
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-200">
+                Appearance
+              </span>
               <ThemeToggle />
             </div>
 

@@ -4,10 +4,10 @@ export function BrandLogo({ variant = "auto", compact = false }) {
   const isAlwaysLight = variant === "light";
 
   return (
-    <div className="inline-flex items-center gap-2.5 select-none shrink-0 group">
+    <div className="inline-flex items-center gap-2 sm:gap-2.5 select-none shrink-0 group">
       <div
         className={`relative flex items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-[1.03] shrink-0 overflow-hidden ${
-          compact ? "h-9 w-9" : "h-10 w-10 sm:h-11 sm:w-11"
+          compact ? "h-8.5 w-8.5 sm:h-9 sm:w-9" : "h-8.5 w-8.5 sm:h-10.5 sm:w-10.5"
         } ${
           isAlwaysLight
             ? "bg-white text-[#0284C7] shadow-lg shadow-sky-950/20"
@@ -18,7 +18,7 @@ export function BrandLogo({ variant = "auto", compact = false }) {
           viewBox="0 0 64 64"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className={compact ? "h-6 w-6" : "h-6.5 w-6.5 sm:h-7 sm:w-7"}
+          className={compact ? "h-5.5 w-5.5 sm:h-6 sm:w-6" : "h-5.5 w-5.5 sm:h-6.5 sm:w-6.5"}
           aria-hidden="true"
         >
           {/* Tote Handle */}
@@ -63,17 +63,17 @@ export function BrandLogo({ variant = "auto", compact = false }) {
       </div>
 
       <div className="flex flex-col leading-none">
-        <div className="flex items-baseline gap-0.5">
+        <div className="flex items-baseline gap-0.5 whitespace-nowrap">
           <span
             className={`font-display font-bold tracking-tight ${
-              compact ? "text-xl sm:text-2xl" : "text-xl sm:text-2xl"
+              compact ? "text-lg sm:text-xl" : "text-lg sm:text-2xl"
             } ${isAlwaysLight ? "text-white" : "text-slate-900 dark:text-white"}`}
           >
             Arike
           </span>
           <span
             className={`font-bold tracking-tight ${
-              compact ? "text-sm sm:text-base" : "text-sm sm:text-base"
+              compact ? "text-xs sm:text-sm" : "text-xs sm:text-base"
             } ${
               isAlwaysLight
                 ? "text-sky-100"
@@ -84,7 +84,7 @@ export function BrandLogo({ variant = "auto", compact = false }) {
           </span>
         </div>
         <span
-          className={`text-[9px] font-semibold tracking-[0.22em] uppercase mt-0.5 ${
+          className={`hidden sm:block text-[9px] font-semibold tracking-[0.2em] uppercase mt-0.5 whitespace-nowrap ${
             isAlwaysLight
               ? "text-white/90"
               : "text-slate-500 dark:text-sky-200/80"

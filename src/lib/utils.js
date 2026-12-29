@@ -1,7 +1,7 @@
 export const SUPPORTED_CURRENCIES = [
   { code: "NGN", symbol: "₦", name: "Nigerian Naira", short: "NGN ₦" },
   { code: "USD", symbol: "$", name: "US Dollar", short: "USD $" },
-  { code: "LRD", symbol: "L$", name: "Liberian Dollar", short: "LRD L$" },
+  { code: "LYD", symbol: "LD", name: "Libyan Dinar", short: "LYD LD" },
   { code: "GBP", symbol: "£", name: "British Pound", short: "GBP £" },
   { code: "EUR", symbol: "€", name: "Euro", short: "EUR €" },
   { code: "GHS", symbol: "₵", name: "Ghana Cedi", short: "GHS ₵" },
@@ -10,11 +10,11 @@ export const SUPPORTED_CURRENCIES = [
 
 export const DEFAULT_GLOBAL_CONFIG = {
   currency_switcher_enabled: true,
-  enabled_currencies: ["NGN", "USD", "LRD", "GBP", "EUR", "GHS", "CNY"],
+  enabled_currencies: ["NGN", "USD", "LYD", "GBP", "EUR", "GHS", "CNY"],
   rates: {
     NGN: 1,
     USD: 1600,
-    LRD: 8.5,
+    LYD: 330,
     GBP: 2020,
     EUR: 1740,
     GHS: 105,
@@ -26,14 +26,14 @@ export const DEFAULT_GLOBAL_CONFIG = {
 };
 
 export const INTERNATIONAL_COUNTRIES = [
-  "Liberia",
+  "Libya",
   "Ghana",
   "United Kingdom",
   "United States",
   "Canada",
-  "Sierra Leone",
-  "South Africa",
   "United Arab Emirates",
+  "Egypt",
+  "South Africa",
   "China",
   "Germany",
   "France",
@@ -125,10 +125,9 @@ export function formatCurrency(
   }
 
   const converted = nairaVal / rate;
-  const zeroDecimal = currencyCode === "LRD";
   const formatted = converted.toLocaleString("en-US", {
-    minimumFractionDigits: zeroDecimal ? 0 : converted < 100 ? 2 : 2,
-    maximumFractionDigits: zeroDecimal ? 0 : 2,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   });
 
   return `${meta.symbol}${formatted}`;
