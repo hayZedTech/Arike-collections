@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a2540;
+  --brand-sapphire: #0f4c81;
+  --brand-sapphire-deep: #093258;
+  --brand-cobalt: #1d4ed8;
+  --brand-azure: #0ea5e9;
+  --brand-frost: #f4f8ff;
+  --brand-ice: #e0eeff;
+}
+
+.dark {
+  --background: #050c1a;
+  --foreground: #f8fafc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-sapphire: var(--brand-sapphire);
+  --color-brand-sapphire-deep: var(--brand-sapphire-deep);
+  --color-brand-cobalt: var(--brand-cobalt);
+  --color-brand-azure: var(--brand-azure);
+  --color-brand-frost: var(--brand-frost);
+  --color-brand-ice: var(--brand-ice);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f8ff;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #081326;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bfdbfe;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1e3a5f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #60a5fa;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
