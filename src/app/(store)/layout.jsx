@@ -2,6 +2,7 @@ import React from "react";
 import { MessageCircle } from "lucide-react";
 import { getStoreSettings } from "@/lib/data";
 import { normalizeWhatsAppNumber } from "@/lib/utils";
+import { CurrencyProvider } from "@/context/CurrencyContext";
 import { StoreHeader } from "@/components/store/StoreHeader";
 import { StoreFooter } from "@/components/store/StoreFooter";
 import { CartDrawer } from "@/components/store/CartDrawer";
@@ -18,24 +19,26 @@ export default async function StoreLayout({ children }) {
   )}`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-[#050C1A] text-[#0A2540] dark:text-white transition-colors">
-      <StoreHeader settings={settings} />
-      <main className="flex-1">{children}</main>
-      <StoreFooter settings={settings} />
-      <CartDrawer />
-      <WishlistDrawer />
+    <CurrencyProvider globalConfig={settings.global_config}>
+      <div className="min-h-screen flex flex-col bg-white dark:bg-[#040B16] text-slate-900 dark:text-white transition-colors">
+        <StoreHeader settings={settings} />
+        <main className="flex-1">{children}</main>
+        <StoreFooter settings={settings} />
+        <CartDrawer />
+        <WishlistDrawer />
 
-      <a
-        href={floatingWaUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        title={`Chat with ${settings.store_name} on WhatsApp`}
-        className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 p-3.5 sm:px-4.5 sm:py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm shadow-xl shadow-emerald-950/25 hover:scale-105 transition-all"
-      >
-        <MessageCircle className="h-5 w-5" />
-        <span className="hidden sm:inline">WhatsApp Concierge</span>
-      </a>
-    </div>
+        <a
+          href={floatingWaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          title={`Chat with ${settings.store_name} on WhatsApp`}
+          className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 p-3.5 sm:px-4.5 sm:py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm shadow-xl shadow-emerald-950/25 hover:scale-105 transition-all"
+        >
+          <MessageCircle className="h-5 w-5" />
+          <span className="hidden sm:inline">WhatsApp Us</span>
+        </a>
+      </div>
+    </CurrencyProvider>
   );
 }

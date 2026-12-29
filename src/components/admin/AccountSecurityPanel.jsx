@@ -33,7 +33,7 @@ export function AccountSecurityPanel({ currentUserEmail }) {
   const [sendingReset, setSendingReset] = useState(false);
 
   const inputClass =
-    "w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30 focus:border-[#0F4C81]";
+    "w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]";
 
   async function handleChangeEmail(e) {
     e.preventDefault();
@@ -194,14 +194,14 @@ export function AccountSecurityPanel({ currentUserEmail }) {
     <div className="space-y-6">
       <form
         onSubmit={handleChangeEmail}
-        className="bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 p-6 shadow-xs space-y-4"
+        className="bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 p-6 shadow-xs space-y-4"
       >
         <div className="flex items-start gap-3">
-          <div className="h-10 w-10 rounded-xl bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 text-[#0F4C81] dark:text-sky-300 flex items-center justify-center shrink-0">
+          <div className="h-10 w-10 rounded-xl bg-sky-50 dark:bg-[#0284C7]/20 text-[#0284C7] dark:text-sky-300 flex items-center justify-center shrink-0">
             <Mail className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               Admin Login Email
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
@@ -220,7 +220,7 @@ export function AccountSecurityPanel({ currentUserEmail }) {
               type="email"
               readOnly
               value={currentUserEmail || ""}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#F4F8FF] dark:bg-slate-800/70 border border-blue-100 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-sm cursor-not-allowed"
+              className="w-full px-4 py-2.5 rounded-xl bg-sky-50/70 dark:bg-slate-800/70 border border-sky-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-sm cursor-not-allowed"
             />
           </div>
 
@@ -253,7 +253,7 @@ export function AccountSecurityPanel({ currentUserEmail }) {
           <button
             type="submit"
             disabled={emailSaving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] hover:bg-[#093258] disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/20 transition-all cursor-pointer"
           >
             {emailSaving ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -267,7 +267,7 @@ export function AccountSecurityPanel({ currentUserEmail }) {
 
       <form
         onSubmit={handleChangePassword}
-        className="bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 p-6 shadow-xs space-y-4"
+        className="bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 p-6 shadow-xs space-y-4"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
@@ -275,7 +275,7 @@ export function AccountSecurityPanel({ currentUserEmail }) {
               <Lock className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
                 Change Password
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
@@ -288,7 +288,7 @@ export function AccountSecurityPanel({ currentUserEmail }) {
           <button
             type="button"
             onClick={() => setShowPasswords((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-blue-100 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-200 hover:bg-[#F4F8FF] cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-sky-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-200 hover:bg-sky-50 cursor-pointer shrink-0"
           >
             {showPasswords ? (
               <>
@@ -366,18 +366,18 @@ export function AccountSecurityPanel({ currentUserEmail }) {
         </div>
       </form>
 
-      <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
           <div className="h-10 w-10 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
             <KeyRound className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               Reset Password via Email
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
               Send a one-time reset link directly to{" "}
-              <span className="font-semibold text-[#0A2540] dark:text-white">
+              <span className="font-semibold text-slate-900 dark:text-white">
                 {currentUserEmail || "your admin email"}
               </span>
               .
@@ -389,7 +389,7 @@ export function AccountSecurityPanel({ currentUserEmail }) {
           type="button"
           onClick={handleSendResetEmail}
           disabled={sendingReset || !currentUserEmail}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-blue-100 dark:border-slate-700 hover:bg-[#F4F8FF] dark:hover:bg-slate-800 text-[#0A2540] dark:text-white text-xs sm:text-sm font-bold transition-colors disabled:opacity-50 cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-sky-200 dark:border-slate-700 hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm font-bold transition-colors disabled:opacity-50 cursor-pointer shrink-0"
         >
           {sendingReset ? (
             <Loader2 className="h-4 w-4 animate-spin" />

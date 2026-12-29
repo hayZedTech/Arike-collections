@@ -40,7 +40,7 @@ export function SupportForm({ settings }) {
   )}`;
 
   const inputClass =
-    "w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30 focus:border-[#0F4C81]";
+    "w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]";
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -83,11 +83,11 @@ export function SupportForm({ settings }) {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <div className="text-center max-w-2xl mx-auto mb-10">
-        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 text-[#0F4C81] dark:text-sky-300 border border-blue-100 dark:border-sky-500/30 text-xs font-bold uppercase tracking-wider mb-3">
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sky-50 dark:bg-[#0284C7]/20 text-[#0284C7] dark:text-sky-300 border border-sky-200 dark:border-sky-500/30 text-xs font-bold uppercase tracking-wider mb-3">
           <Headphones className="h-3.5 w-3.5" />
           Customer Care &amp; Concierge
         </span>
-        <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#0A2540] dark:text-white tracking-tight">
+        <h1 className="font-display text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">
           How Can We Help You?
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
@@ -97,19 +97,19 @@ export function SupportForm({ settings }) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-8 bg-white dark:bg-[#0B172E] rounded-3xl border border-blue-100 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div className="lg:col-span-8 bg-white dark:bg-[#0B172E] rounded-3xl border border-sky-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm shadow-sky-500/5">
           {ticketId ? (
             <div className="py-8 text-center space-y-4">
               <div className="mx-auto h-16 w-16 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                 <CheckCircle2 className="h-9 w-9" />
               </div>
               <div className="space-y-1.5">
-                <h2 className="text-xl font-bold text-[#0A2540] dark:text-white">
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">
                   Support Ticket Received!
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-300">
                   Your Ticket ID is{" "}
-                  <span className="font-mono font-bold text-[#0F4C81] dark:text-sky-300">
+                  <span className="font-mono font-bold text-[#0284C7] dark:text-sky-300">
                     {ticketId}
                   </span>
                   . Our team has received your request and will get back to you
@@ -119,7 +119,7 @@ export function SupportForm({ settings }) {
               <button
                 type="button"
                 onClick={() => setTicketId("")}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] hover:bg-[#093258] text-white text-sm font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white text-sm font-bold shadow-md shadow-sky-500/20 transition-all cursor-pointer"
               >
                 Send Another Message
               </button>
@@ -127,7 +127,7 @@ export function SupportForm({ settings }) {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block text-sm font-semibold text-[#0A2540] dark:text-white mb-2">
+                <label className="block text-sm font-semibold text-slate-900 dark:text-white mb-2">
                   What is this about?
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -138,8 +138,8 @@ export function SupportForm({ settings }) {
                       onClick={() => setTopic(t)}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
                         topic === t
-                          ? "bg-[#0F4C81] dark:bg-[#1D4ED8] text-white border-[#0F4C81]"
-                          : "bg-[#F8FBFF] dark:bg-[#071124] text-slate-700 dark:text-slate-200 border-blue-100 dark:border-slate-700 hover:border-[#0F4C81]"
+                          ? "bg-[#0284C7] text-white border-[#0284C7] shadow-xs shadow-sky-500/20"
+                          : "bg-sky-50/50 dark:bg-[#071124] text-slate-700 dark:text-slate-200 border-sky-200 dark:border-slate-700 hover:border-[#0284C7]"
                       }`}
                     >
                       {t}
@@ -238,7 +238,7 @@ export function SupportForm({ settings }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] hover:bg-[#093258] disabled:opacity-60 text-white font-bold text-sm shadow-md shadow-blue-900/15 transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] disabled:opacity-60 text-white font-bold text-sm shadow-lg shadow-sky-500/25 transition-all cursor-pointer"
               >
                 {submitting ? (
                   <>
@@ -257,11 +257,11 @@ export function SupportForm({ settings }) {
         </div>
 
         <div className="lg:col-span-4 space-y-4">
-          <div className="bg-gradient-to-br from-[#093258] via-[#0F4C81] to-[#1D4ED8] text-white rounded-3xl p-6 space-y-4 shadow-md">
+          <div className="bg-gradient-to-br from-[#0369A1] via-[#0284C7] to-[#0EA5E9] text-white rounded-3xl p-6 space-y-4 shadow-lg shadow-sky-600/20">
             <h2 className="font-display text-2xl font-bold">
               Direct WhatsApp Care
             </h2>
-            <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+            <p className="text-xs sm:text-sm text-white/95 leading-relaxed">
               Chat directly with our concierge team on WhatsApp for payment
               confirmations, sizing advice, or dispatch updates.
             </p>
@@ -276,7 +276,7 @@ export function SupportForm({ settings }) {
             </a>
           </div>
 
-          <div className="bg-white dark:bg-[#0B172E] rounded-3xl border border-blue-100 dark:border-slate-800 p-6 space-y-4">
+          <div className="bg-white dark:bg-[#0B172E] rounded-3xl border border-sky-200/80 dark:border-slate-800 p-6 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-300">
               Direct Channels
             </h3>
@@ -285,7 +285,7 @@ export function SupportForm({ settings }) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-[#0A2540] dark:text-slate-100 hover:text-[#0F4C81]"
+                className="flex items-center gap-3 text-slate-900 dark:text-slate-100 hover:text-[#0284C7]"
               >
                 <span className="h-9 w-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <MessageCircle className="h-4 w-4" />
@@ -301,9 +301,9 @@ export function SupportForm({ settings }) {
               {settings.secondary_phone && (
                 <a
                   href={`tel:${settings.secondary_phone}`}
-                  className="flex items-center gap-3 text-[#0A2540] dark:text-slate-100 hover:text-[#0F4C81]"
+                  className="flex items-center gap-3 text-slate-900 dark:text-slate-100 hover:text-[#0284C7]"
                 >
-                  <span className="h-9 w-9 rounded-xl bg-[#F0F6FF] dark:bg-blue-500/15 text-[#0F4C81] dark:text-sky-300 flex items-center justify-center shrink-0">
+                  <span className="h-9 w-9 rounded-xl bg-sky-50 dark:bg-[#0284C7]/20 text-[#0284C7] dark:text-sky-300 flex items-center justify-center shrink-0">
                     <Phone className="h-4 w-4" />
                   </span>
                   <div>
@@ -316,8 +316,8 @@ export function SupportForm({ settings }) {
               )}
 
               {settings.contact_email && (
-                <div className="flex items-center gap-3 text-[#0A2540] dark:text-slate-100">
-                  <span className="h-9 w-9 rounded-xl bg-[#F0F6FF] dark:bg-blue-500/15 text-[#0F4C81] dark:text-sky-300 flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3 text-slate-900 dark:text-slate-100">
+                  <span className="h-9 w-9 rounded-xl bg-sky-50 dark:bg-[#0284C7]/20 text-[#0284C7] dark:text-sky-300 flex items-center justify-center shrink-0">
                     <Mail className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">

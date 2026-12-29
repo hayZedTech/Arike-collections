@@ -1,3 +1,104 @@
+export const SUPPORTED_CURRENCIES = [
+  { code: "NGN", symbol: "₦", name: "Nigerian Naira", short: "NGN ₦" },
+  { code: "USD", symbol: "$", name: "US Dollar", short: "USD $" },
+  { code: "LRD", symbol: "L$", name: "Liberian Dollar", short: "LRD L$" },
+  { code: "GBP", symbol: "£", name: "British Pound", short: "GBP £" },
+  { code: "EUR", symbol: "€", name: "Euro", short: "EUR €" },
+  { code: "GHS", symbol: "₵", name: "Ghana Cedi", short: "GHS ₵" },
+  { code: "CNY", symbol: "¥", name: "Chinese Yuan", short: "CNY ¥" },
+];
+
+export const DEFAULT_GLOBAL_CONFIG = {
+  currency_switcher_enabled: true,
+  enabled_currencies: ["NGN", "USD", "LRD", "GBP", "EUR", "GHS", "CNY"],
+  rates: {
+    NGN: 1,
+    USD: 1600,
+    LRD: 8.5,
+    GBP: 2020,
+    EUR: 1740,
+    GHS: 105,
+    CNY: 220,
+  },
+  intl_shipping_fee: 0,
+  intl_payment_label: "",
+  intl_payment_details: "",
+};
+
+export const INTERNATIONAL_COUNTRIES = [
+  "Liberia",
+  "Ghana",
+  "United Kingdom",
+  "United States",
+  "Canada",
+  "Sierra Leone",
+  "South Africa",
+  "United Arab Emirates",
+  "China",
+  "Germany",
+  "France",
+  "Cameroon",
+  "Kenya",
+];
+
+export const UNIT_LABELS = [
+  "Piece",
+  "Set",
+  "Pack",
+  "Dozen",
+  "Pair",
+  "Carton",
+  "Box",
+];
+
+export const DEFAULT_PRODUCT_META = {
+  sourcing: "in_stock",
+  lead_time: "",
+  unit_label: "Piece",
+  wholesale_min_qty: null,
+  wholesale_price: null,
+};
+
+export function resolveProductMeta(raw) {
+  const sourcing =
+    raw?.sourcing === "china_preorder" ? "china_preorder" : "in_stock";
+  const lead_time = String(raw?.lead_time || "").trim();
+  const unit_label = String(raw?.unit_label || "Piece").trim() || "Piece";
+  const rawMin = Number(raw?.wholesale_min_qty);
+  const rawWholesale = Number(raw?.wholesale_price);
+  const hasWholesale =
+    !Number.isNaN(rawMin) &&
+    rawMin >= 2 &&
+    !Number.isNaN(rawWholesale) &&
+    rawWholesale > 0;
+
+  return {
+    sourcing,
+    lead_time,
+    unit_label,
+    wholesale_min_qty: hasWholesale ? Math.floor(rawMin) : null,
+    wholesale_price: hasWholesale ? rawWholesale : null,
+  };
+}
+
+export function getEffectiveUnitPrice(productOrItem, quantity = 1) {
+  const basePrice = Number(productOrItem?.price || 0);
+  const meta = resolveProductMeta(
+    productOrItem?.market_meta || {
+      wholesale_min_qty: productOrItem?.wholesaleMinQty,
+      wholesale_price: productOrItem?.wholesalePrice,
+    }
+  );
+  if (
+    meta.wholesale_min_qty &&
+    meta.wholesale_price &&
+    Number(quantity) >= meta.wholesale_min_qty
+  ) {
+    return meta.wholesale_price;
+  }
+  return basePrice;
+}
+
 export function formatNaira(amount) {
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
@@ -5,6 +106,32 @@ export function formatNaira(amount) {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(amount || 0);
+}
+
+export function formatCurrency(
+  amountNgn,
+  currencyCode = "NGN",
+  rates = DEFAULT_GLOBAL_CONFIG.rates
+) {
+  const nairaVal = Number(amountNgn || 0);
+  if (!currencyCode || currencyCode === "NGN") {
+    return formatNaira(nairaVal);
+  }
+
+  const meta = SUPPORTED_CURRENCIES.find((c) => c.code === currencyCode);
+  const rate = Number(rates?.[currencyCode] || DEFAULT_GLOBAL_CONFIG.rates[currencyCode] || 0);
+  if (!meta || !rate || rate <= 0) {
+    return formatNaira(nairaVal);
+  }
+
+  const converted = nairaVal / rate;
+  const zeroDecimal = currencyCode === "LRD";
+  const formatted = converted.toLocaleString("en-US", {
+    minimumFractionDigits: zeroDecimal ? 0 : converted < 100 ? 2 : 2,
+    maximumFractionDigits: zeroDecimal ? 0 : 2,
+  });
+
+  return `${meta.symbol}${formatted}`;
 }
 
 export function slugify(text) {
@@ -326,6 +453,8 @@ export const CATEGORY_LIBRARY = [
   { name: "Travel & Luggage", slug: "travel-and-luggage", description: "Suitcases, duffel bags, travel organizers, and neck pillows.", display_order: 18 },
   { name: "Stationery & Office", slug: "stationery-and-office", description: "Notebooks, desk organizers, office tools, and school supplies.", display_order: 19 },
   { name: "Gift Sets & Combos", slug: "gift-sets-and-combos", description: "Curated gift boxes, value bundles, and special occasion sets.", display_order: 20 },
+  { name: "Wholesale & Bulk Lots", slug: "wholesale-and-bulk", description: "Carton deals, dozen packs, and wholesale China market stock.", display_order: 21 },
+  { name: "Solar & Power Solutions", slug: "solar-and-power", description: "Solar lights, rechargeable fans, inverters, and high-capacity power banks.", display_order: 22 },
 ];
 
 export const FLYER_DEFAULT_CATEGORIES = CATEGORY_LIBRARY.slice(0, 10);

@@ -18,40 +18,46 @@ export default function AppleIcon() {
           alignItems: "center",
           justifyContent: "center",
           background:
-            "linear-gradient(135deg, #093258 0%, #0F4C81 55%, #1D4ED8 100%)",
+            "linear-gradient(135deg, #0369A1 0%, #0284C7 52%, #0EA5E9 100%)",
           borderRadius: "42px",
         }}
       >
         <svg
-          width="124"
-          height="124"
+          width="136"
+          height="136"
           viewBox="0 0 64 64"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
           <path
-            d="M32 9L54 31.5L32 55L10 31.5L32 9Z"
-            stroke="rgba(186,230,253,0.4)"
-            strokeWidth="2"
+            d="M23 23.5V19C23 14 27 10.5 32 10.5C37 10.5 41 14 41 19V23.5"
+            stroke="#FFFFFF"
+            strokeWidth="3.8"
+            strokeLinecap="round"
           />
           <path
-            d="M19 44L28 20L37 44"
+            d="M16 23.5H48L51.5 49.5C51.8 52 49.9 54 47.4 54H16.6C14.1 54 12.2 52 12.5 49.5L16 23.5Z"
+            fill="rgba(255,255,255,0.16)"
             stroke="#FFFFFF"
-            strokeWidth="4.2"
+            strokeWidth="3.4"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M24.2 46.5L32 29.5L39.8 46.5"
+            stroke="#FFFFFF"
+            strokeWidth="3.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
-            d="M22.2 36.5H33.8"
+            d="M27 41.2H37"
             stroke="#FFFFFF"
-            strokeWidth="3.6"
+            strokeWidth="3.4"
             strokeLinecap="round"
           />
           <path
-            d="M46.5 25.5C44.4 22.8 40.6 23.2 39.1 26.8C37.6 30.6 37.9 36.2 39.9 39.6C41.8 42.6 45.2 42.5 47.4 39.8"
-            stroke="#7DD3FC"
-            strokeWidth="4"
-            strokeLinecap="round"
+            d="M50 8.5L51.4 12.1L55 13.5L51.4 14.9L50 18.5L48.6 14.9L45 13.5L48.6 12.1L50 8.5Z"
+            fill="#FFFFFF"
           />
         </svg>
       </div>

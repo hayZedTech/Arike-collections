@@ -24,7 +24,7 @@ export function HomeCategoryDropdown({ categories = [] }) {
     : categories;
 
   return (
-    <section className="bg-white dark:bg-[#071124] border-y border-blue-100/90 dark:border-slate-800">
+    <section className="bg-white dark:bg-[#071124] border-y border-sky-200/80 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex items-center gap-3">
           <button
@@ -33,8 +33,8 @@ export function HomeCategoryDropdown({ categories = [] }) {
             aria-expanded={open}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer ${
               open
-                ? "bg-[#0F4C81] dark:bg-[#1D4ED8] text-white shadow-sm"
-                : "bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 text-[#0F4C81] dark:text-sky-200 border border-blue-100 dark:border-sky-500/30 hover:bg-[#0F4C81] hover:text-white"
+                ? "bg-[#0284C7] text-white shadow-sm shadow-sky-500/25"
+                : "bg-sky-50 dark:bg-sky-500/15 text-[#0284C7] dark:text-sky-300 border border-sky-200 dark:border-sky-500/30 hover:bg-[#0284C7] hover:text-white"
             }`}
           >
             <LayoutGrid className="h-4 w-4 shrink-0" />
@@ -54,12 +54,12 @@ export function HomeCategoryDropdown({ categories = [] }) {
               <Link
                 key={cat.id}
                 href={`/shop?category=${cat.slug}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F8FBFF] dark:bg-[#0B172E] hover:bg-[#EBF3FF] dark:hover:bg-slate-800 border border-blue-100/80 dark:border-slate-800 text-xs font-semibold text-[#0A2540] dark:text-slate-100 hover:text-[#0F4C81] whitespace-nowrap transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sky-50/70 dark:bg-[#0B172E] hover:bg-[#0284C7] border border-sky-200/80 dark:border-slate-800 text-xs font-bold text-slate-800 dark:text-slate-100 hover:text-white whitespace-nowrap transition-colors shrink-0"
               >
                 <CategoryIcon
                   slug={cat.slug}
                   name={cat.name}
-                  className="h-3.5 w-3.5 text-[#0F4C81] dark:text-sky-300 shrink-0"
+                  className="h-3.5 w-3.5 text-current shrink-0"
                 />
                 <span>{cat.name}</span>
               </Link>
@@ -67,7 +67,7 @@ export function HomeCategoryDropdown({ categories = [] }) {
 
             <Link
               href="/categories"
-              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-xs font-bold text-[#0F4C81] dark:text-sky-300 hover:underline whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-xs font-bold text-[#0284C7] dark:text-sky-300 hover:underline whitespace-nowrap shrink-0"
             >
               <span>All {categories.length}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -76,25 +76,25 @@ export function HomeCategoryDropdown({ categories = [] }) {
         </div>
 
         {open && (
-          <div className="mt-4 pt-4 border-t border-blue-100 dark:border-slate-800 space-y-4">
+          <div className="mt-4 pt-4 border-t border-sky-100 dark:border-slate-800 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0F4C81] dark:text-sky-300">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-sky-300">
                   Browse All Shopping Departments
                 </p>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  Select a department to jump directly into curated pieces.
+                  Pick any department to filter products immediately.
                 </p>
               </div>
 
               <div className="relative w-full sm:w-64">
-                <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="h-3.5 w-3.5 text-[#0284C7] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filter departments..."
-                  className="w-full pl-8 pr-7 py-2 rounded-full bg-[#F4F8FF] dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 text-xs text-[#0A2540] dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                  className="w-full pl-8 pr-7 py-2 rounded-full bg-sky-50/70 dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/40"
                 />
                 {query && (
                   <button
@@ -109,7 +109,7 @@ export function HomeCategoryDropdown({ categories = [] }) {
             </div>
 
             {filtered.length === 0 ? (
-              <p className="text-xs text-slate-500 dark:text-slate-300 py-4 text-center">
+              <p className="text-xs text-slate-500 py-4 text-center">
                 No department matches &quot;{query}&quot;
               </p>
             ) : (
@@ -119,16 +119,16 @@ export function HomeCategoryDropdown({ categories = [] }) {
                     key={category.id}
                     href={`/shop?category=${category.slug}`}
                     onClick={() => setOpen(false)}
-                    className="group flex items-center gap-2.5 p-2.5 rounded-2xl border border-blue-100 dark:border-slate-800 bg-[#F8FBFF] dark:bg-[#0B172E] hover:border-[#0F4C81]/50 hover:bg-[#EBF3FF] dark:hover:bg-slate-800 transition-all"
+                    className="group flex items-center gap-2.5 p-2.5 rounded-2xl border border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-[#0B172E] hover:border-[#0EA5E9] hover:bg-sky-50 transition-all"
                   >
-                    <div className="h-9 w-9 rounded-xl bg-white dark:bg-[#1D4ED8]/25 text-[#0F4C81] dark:text-sky-300 flex items-center justify-center shrink-0 shadow-2xs">
+                    <div className="h-9 w-9 rounded-xl bg-white dark:bg-sky-500/20 text-[#0284C7] dark:text-sky-300 flex items-center justify-center shrink-0 shadow-2xs">
                       <CategoryIcon
                         slug={category.slug}
                         name={category.name}
                         className="h-4.5 w-4.5"
                       />
                     </div>
-                    <span className="text-xs font-bold text-[#0A2540] dark:text-white group-hover:text-[#0F4C81] dark:group-hover:text-sky-300 line-clamp-2 leading-tight">
+                    <span className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#0284C7] line-clamp-2 leading-tight">
                       {category.name}
                     </span>
                   </Link>

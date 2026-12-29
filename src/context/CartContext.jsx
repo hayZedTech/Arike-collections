@@ -12,6 +12,7 @@ import React, {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { getEffectiveUnitPrice } from "@/lib/utils";
 
 const STORAGE_KEY = "arike_collections_cart_v1";
 const CART_EVENT = "arike-cart-updated";
@@ -159,7 +160,12 @@ export function CartProvider({ children }) {
   );
 
   const subtotal = useMemo(
-    () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    () =>
+      items.reduce(
+        (sum, item) =>
+          sum + getEffectiveUnitPrice(item, item.quantity) * item.quantity,
+        0
+      ),
     [items]
   );
 
@@ -207,9 +213,9 @@ export function CartProvider({ children }) {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ type: "spring", stiffness: 420, damping: 26 }}
-              className="flex flex-col items-center text-center bg-white/95 dark:bg-[#0B172E]/95 text-slate-900 dark:text-white backdrop-blur-md border border-blue-200 dark:border-sky-500/30 rounded-3xl px-7 py-5 shadow-2xl max-w-[260px]"
+              className="flex flex-col items-center text-center bg-white/95 dark:bg-[#0B172E]/95 text-slate-900 dark:text-white backdrop-blur-md border border-sky-200 dark:border-sky-500/30 rounded-3xl px-7 py-5 shadow-2xl max-w-[260px]"
             >
-              <div className="h-12 w-12 rounded-full bg-[#0F4C81] text-white flex items-center justify-center shadow-lg shadow-blue-900/25 mb-2.5">
+              <div className="h-12 w-12 rounded-full bg-[#0284C7] text-white flex items-center justify-center shadow-lg shadow-sky-500/30 mb-2.5">
                 <Check className="h-7 w-7 stroke-[3]" />
               </div>
               <p className="text-sm font-bold tracking-wide">

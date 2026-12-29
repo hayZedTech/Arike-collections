@@ -44,7 +44,7 @@ export default async function AdminDashboardLayout({ children }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FBFF] dark:bg-[#050C1A] text-[#0A2540] dark:text-white flex flex-col lg:flex-row transition-colors">
+    <div className="min-h-screen bg-sky-50/30 dark:bg-[#040B16] text-slate-900 dark:text-white flex flex-col lg:flex-row transition-colors">
       <AdminSidebar
         userEmail={userEmail}
         pendingOrdersCount={pendingOrdersCount}

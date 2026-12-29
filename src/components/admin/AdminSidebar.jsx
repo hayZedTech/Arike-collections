@@ -9,9 +9,7 @@ import {
   Headphones,
   LayoutDashboard,
   LogOut,
-  MailCheck,
   Menu,
-  MessageSquareHeart,
   Package,
   PanelLeftClose,
   PanelLeftOpen,
@@ -98,8 +96,8 @@ export function AdminSidebar({
   }, [router]);
 
   const navItems = [
-    { href: "/admin", label: "Overview & Analytics", icon: LayoutDashboard },
-    { href: "/admin/products", label: "Products", icon: Package },
+    { href: "/admin", label: "Overview", icon: LayoutDashboard },
+    { href: "/admin/products", label: "Products & Reviews", icon: Package },
     { href: "/admin/categories", label: "Departments", icon: FolderKanban },
     {
       href: "/admin/orders",
@@ -108,15 +106,13 @@ export function AdminSidebar({
       badge: pendingOrdersCount,
     },
     { href: "/admin/promotions", label: "Promos & Shipping", icon: Tag },
-    { href: "/admin/reviews", label: "Reviews", icon: MessageSquareHeart },
     {
       href: "/admin/support",
-      label: "Support Inbox",
+      label: "Support",
       icon: Headphones,
       badge: openTicketsCount,
     },
-    { href: "/admin/subscribers", label: "VIP Mailing List", icon: MailCheck },
-    { href: "/admin/settings", label: "Storefront & Settings", icon: Settings },
+    { href: "/admin/settings", label: "Settings", icon: Settings },
   ];
 
   async function handleSignOut() {
@@ -140,9 +136,9 @@ export function AdminSidebar({
 
   function renderSidebarContent(isCollapsed) {
     return (
-      <div className="flex flex-col h-full bg-white dark:bg-[#071124] text-[#0A2540] dark:text-white border-r border-blue-100 dark:border-slate-800">
+      <div className="flex flex-col h-full bg-white dark:bg-[#071124] text-slate-900 dark:text-white border-r border-sky-100 dark:border-slate-800">
         <div
-          className={`border-b border-blue-100 dark:border-slate-800 transition-all ${
+          className={`border-b border-sky-100 dark:border-slate-800 transition-all ${
             isCollapsed
               ? "px-3 py-4 flex flex-col items-center gap-3"
               : "px-5 py-5 flex items-start justify-between gap-2"
@@ -153,7 +149,7 @@ export function AdminSidebar({
               <Link
                 href="/admin"
                 title="ArikeCollections Admin"
-                className="h-10 w-10 rounded-xl bg-[#0F4C81] text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm"
+                className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#0284C7] to-[#0EA5E9] text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm shadow-sky-500/20"
               >
                 AC
               </Link>
@@ -162,7 +158,7 @@ export function AdminSidebar({
                 onClick={toggleCollapsed}
                 title="Expand sidebar"
                 aria-label="Expand sidebar"
-                className="h-9 w-9 rounded-xl bg-[#F4F8FF] dark:bg-slate-800 border border-blue-100 dark:border-slate-700 flex items-center justify-center text-[#0F4C81] dark:text-sky-300 cursor-pointer"
+                className="h-9 w-9 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 flex items-center justify-center text-[#0284C7] dark:text-sky-300 cursor-pointer"
               >
                 <PanelLeftOpen className="h-4.5 w-4.5" />
               </button>
@@ -173,8 +169,8 @@ export function AdminSidebar({
                 <Link href="/admin" onClick={() => setMobileOpen(false)}>
                   <BrandLogo compact />
                 </Link>
-                <p className="text-[11px] uppercase tracking-widest text-[#0F4C81] dark:text-sky-300 font-bold mt-2.5">
-                  Merchant Workspace
+                <p className="text-[11px] uppercase tracking-widest text-[#0284C7] dark:text-sky-300 font-bold mt-2.5">
+                  Admin Workspace
                 </p>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
@@ -184,7 +180,7 @@ export function AdminSidebar({
                   onClick={toggleCollapsed}
                   title="Collapse sidebar"
                   aria-label="Collapse sidebar"
-                  className="hidden lg:inline-flex h-9 w-9 rounded-xl bg-[#F4F8FF] dark:bg-slate-800 border border-blue-100 dark:border-slate-700 items-center justify-center text-[#0F4C81] dark:text-sky-300 cursor-pointer"
+                  className="hidden lg:inline-flex h-9 w-9 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 items-center justify-center text-[#0284C7] dark:text-sky-300 cursor-pointer"
                 >
                   <PanelLeftClose className="h-4.5 w-4.5" />
                 </button>
@@ -216,8 +212,8 @@ export function AdminSidebar({
                     : "justify-between gap-2 px-3.5 py-2.5"
                 } ${
                   isActive
-                    ? "bg-[#0F4C81] dark:bg-[#1D4ED8] text-white shadow-sm shadow-blue-900/15"
-                    : "text-slate-700 dark:text-slate-200 hover:bg-[#F4F8FF] dark:hover:bg-slate-800/70 hover:text-[#0F4C81] dark:hover:text-sky-300"
+                    ? "bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] text-white shadow-md shadow-sky-500/20"
+                    : "text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800/70 hover:text-[#0284C7] dark:hover:text-sky-300"
                 }`}
               >
                 <span className="flex items-center gap-3 min-w-0">
@@ -231,7 +227,7 @@ export function AdminSidebar({
                   <span
                     className={`px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${
                       isActive
-                        ? "bg-white text-[#0F4C81]"
+                        ? "bg-white text-[#0284C7]"
                         : "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
                     }`}
                   >
@@ -244,7 +240,7 @@ export function AdminSidebar({
         </nav>
 
         <div
-          className={`border-t border-blue-100 dark:border-slate-800 space-y-2 ${
+          className={`border-t border-sky-100 dark:border-slate-800 space-y-2 ${
             isCollapsed ? "p-2.5 flex flex-col items-center" : "p-4"
           }`}
         >
@@ -260,7 +256,7 @@ export function AdminSidebar({
             href="/"
             target="_blank"
             title={isCollapsed ? "View Live Store" : undefined}
-            className={`flex items-center rounded-xl text-xs font-semibold text-[#0F4C81] dark:text-sky-300 hover:bg-[#F4F8FF] dark:hover:bg-slate-800 transition-colors ${
+            className={`flex items-center rounded-xl text-xs font-semibold text-[#0284C7] dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-slate-800 transition-colors ${
               isCollapsed ? "justify-center p-2.5 w-full" : "gap-2.5 px-4 py-2.5"
             }`}
           >
@@ -294,7 +290,7 @@ export function AdminSidebar({
         {renderSidebarContent(collapsed)}
       </aside>
 
-      <div className="lg:hidden sticky top-0 z-30 bg-white dark:bg-[#071124] text-[#0A2540] dark:text-white px-3 py-2.5 flex items-center justify-between gap-2 shadow-xs border-b border-blue-100 dark:border-slate-800">
+      <div className="lg:hidden sticky top-0 z-30 bg-white dark:bg-[#071124] text-slate-900 dark:text-white px-3 py-2.5 flex items-center justify-between gap-2 shadow-xs border-b border-sky-100 dark:border-slate-800">
         <Link href="/admin" className="shrink-0">
           <BrandLogo compact />
         </Link>
@@ -303,7 +299,7 @@ export function AdminSidebar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="h-9 w-9 rounded-xl bg-[#F4F8FF] dark:bg-slate-800 border border-blue-100 dark:border-slate-700 flex items-center justify-center cursor-pointer"
+            className="h-9 w-9 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-[#0284C7] dark:text-sky-300 flex items-center justify-center cursor-pointer"
             aria-label="Toggle admin navigation"
           >
             {mobileOpen ? (

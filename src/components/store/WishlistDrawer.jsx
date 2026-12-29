@@ -9,11 +9,12 @@ import { ArrowRight, Check, Heart, ShoppingBag, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { useWishlist } from "@/context/WishlistContext";
 import { useCart } from "@/context/CartContext";
-import { formatNaira } from "@/lib/utils";
+import { useCurrency } from "@/context/CurrencyContext";
 import { confirmAction } from "@/lib/swal";
 
 export function WishlistDrawer() {
   const router = useRouter();
+  const { formatMoney } = useCurrency();
   const {
     items,
     count,
@@ -54,6 +55,9 @@ export function WishlistDrawer() {
       slug: item.slug,
       name: item.name,
       price: item.price,
+      wholesaleMinQty: item.wholesaleMinQty || null,
+      wholesalePrice: item.wholesalePrice || null,
+      unitLabel: item.unitLabel || "Piece",
       image: item.image,
       selectedSize: item.defaultSize ?? null,
       selectedColor: item.defaultColor ?? null,
@@ -83,6 +87,9 @@ export function WishlistDrawer() {
         slug: item.slug,
         name: item.name,
         price: item.price,
+        wholesaleMinQty: item.wholesaleMinQty || null,
+        wholesalePrice: item.wholesalePrice || null,
+        unitLabel: item.unitLabel || "Piece",
         image: item.image,
         selectedSize: item.defaultSize ?? null,
         selectedColor: item.defaultColor ?? null,
@@ -100,7 +107,7 @@ export function WishlistDrawer() {
   async function handleClearWishlist() {
     const confirmed = await confirmAction({
       title: "Clear your wishlist?",
-      text: `This will remove all ${count} saved ${count === 1 ? "item" : "items"} from your wishlist.`,
+      text: `This removes all ${count} saved ${count === 1 ? "item" : "items"}.`,
       confirmText: "Yes, clear all",
       icon: "warning",
       isDanger: true,
@@ -127,15 +134,15 @@ export function WishlistDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
-            className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-md bg-white dark:bg-[#081326] border-l border-blue-100 dark:border-slate-800 shadow-2xl flex flex-col"
+            className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-md bg-white dark:bg-[#081326] border-l border-sky-200 dark:border-slate-800 shadow-2xl flex flex-col"
           >
-            <div className="px-6 py-5 border-b border-blue-100 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div className="px-6 py-5 border-b border-sky-100 dark:border-slate-800 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                <div className="h-9 w-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
                   <Heart className="h-5 w-5 fill-current" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#0A2540] dark:text-white">
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                     Saved Wishlist
                   </h2>
                   <p className="text-xs text-slate-600 dark:text-slate-300">
@@ -149,7 +156,7 @@ export function WishlistDrawer() {
                   <button
                     type="button"
                     onClick={handleClearWishlist}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold text-rose-600 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 border border-rose-200/80 dark:border-rose-500/30 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Clear All</span>
@@ -159,7 +166,7 @@ export function WishlistDrawer() {
                 <button
                   type="button"
                   onClick={closeWishlist}
-                  className="p-2 rounded-full text-slate-500 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="p-2 rounded-full text-slate-500 hover:bg-sky-50 cursor-pointer"
                   aria-label="Close wishlist"
                 >
                   <X className="h-5 w-5" />
@@ -170,10 +177,10 @@ export function WishlistDrawer() {
             <div className="flex-1 overflow-y-auto px-6 py-4">
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
-                  <div className="h-16 w-16 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-500 flex items-center justify-center mb-4">
+                  <div className="h-16 w-16 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mb-4">
                     <Heart className="h-8 w-8" />
                   </div>
-                  <h3 className="text-base font-bold text-[#0A2540] dark:text-white">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
                     Your wishlist is empty
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-xs">
@@ -182,14 +189,14 @@ export function WishlistDrawer() {
                   <Link
                     href="/shop"
                     onClick={closeWishlist}
-                    className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] hover:bg-[#093258] text-white text-sm font-semibold transition-colors"
+                    className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-bold"
                   >
                     Explore Collection
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               ) : (
-                <ul className="divide-y divide-blue-50 dark:divide-slate-800">
+                <ul className="divide-y divide-sky-50 dark:divide-slate-800">
                   {items.map((item) => {
                     const inCartQty = getCartQty(item.id);
                     const isInCart = inCartQty > 0;
@@ -200,7 +207,7 @@ export function WishlistDrawer() {
                         <Link
                           href={`/product/${item.slug}`}
                           onClick={closeWishlist}
-                          className="relative h-20 w-20 rounded-xl bg-[#F4F8FF] dark:bg-[#0F1C34] overflow-hidden shrink-0 border border-blue-100 dark:border-slate-700"
+                          className="relative h-20 w-20 rounded-xl bg-sky-50/50 dark:bg-[#0F1C34] overflow-hidden shrink-0 border border-sky-100 dark:border-slate-700"
                         >
                           {item.image ? (
                             <Image
@@ -222,7 +229,7 @@ export function WishlistDrawer() {
                             <Link
                               href={`/product/${item.slug}`}
                               onClick={closeWishlist}
-                              className="text-sm font-bold text-[#0A2540] dark:text-white hover:text-[#0F4C81] dark:hover:text-sky-300 line-clamp-2"
+                              className="text-sm font-bold text-slate-900 dark:text-white hover:text-[#0284C7] line-clamp-2"
                             >
                               {item.name}
                             </Link>
@@ -236,18 +243,18 @@ export function WishlistDrawer() {
                             </button>
                           </div>
 
-                          <p className="text-sm font-bold text-[#0F4C81] dark:text-sky-300 mt-1">
-                            {formatNaira(item.price)}
+                          <p className="text-sm font-extrabold text-[#0284C7] dark:text-sky-300 mt-1">
+                            {formatMoney(item.price)}
                           </p>
 
                           <button
                             type="button"
                             onClick={() => handleAddToCart(item)}
                             disabled={outOfStock && !isInCart}
-                            className={`mt-2.5 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                            className={`mt-2.5 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer disabled:opacity-40 ${
                               isInCart
-                                ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs"
-                                : "bg-[#0F4C81] dark:bg-[#1D4ED8] hover:bg-[#093258] text-white shadow-xs"
+                                ? "bg-emerald-600 hover:bg-emerald-700 text-white"
+                                : "bg-[#0284C7] hover:bg-[#0369A1] text-white"
                             }`}
                           >
                             {isInCart ? (
@@ -273,13 +280,13 @@ export function WishlistDrawer() {
             </div>
 
             {items.length > 0 && (
-              <div className="border-t border-blue-100 dark:border-slate-800 px-6 py-4 bg-[#F8FBFF] dark:bg-[#060E1D] space-y-2.5">
+              <div className="border-t border-sky-100 dark:border-slate-800 px-6 py-4 bg-sky-50/50 dark:bg-[#060E1D]">
                 <button
                   type="button"
                   onClick={handleAddAllToCart}
                   className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold text-white shadow-sm transition-colors cursor-pointer ${
                     addableItems.length > 0
-                      ? "bg-[#0F4C81] dark:bg-[#1D4ED8] hover:bg-[#093258]"
+                      ? "bg-[#0284C7] hover:bg-[#0369A1]"
                       : "bg-emerald-600 hover:bg-emerald-700"
                   }`}
                 >

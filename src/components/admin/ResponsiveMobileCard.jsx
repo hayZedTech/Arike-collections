@@ -14,7 +14,7 @@ export function ResponsiveMobileCard({
   const [titleExpanded, setTitleExpanded] = useState(false);
 
   return (
-    <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 shadow-xs p-3.5 space-y-3">
+    <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 shadow-xs p-3.5 space-y-3">
       <div className="flex items-start justify-between gap-2.5">
         <div className="flex items-start gap-3 min-w-0 flex-1">
           {avatar && <div className="shrink-0">{avatar}</div>}
@@ -23,7 +23,7 @@ export function ResponsiveMobileCard({
               type="button"
               onClick={() => setTitleExpanded((prev) => !prev)}
               title={typeof title === "string" ? title : undefined}
-              className={`text-left text-sm font-bold text-[#0A2540] dark:text-white leading-snug block w-full cursor-pointer ${
+              className={`text-left text-sm font-bold text-slate-900 dark:text-white leading-snug block w-full cursor-pointer ${
                 titleExpanded ? "break-words" : "truncate"
               }`}
             >
@@ -41,7 +41,7 @@ export function ResponsiveMobileCard({
       </div>
 
       {rows.length > 0 && (
-        <div className="py-2.5 border-y border-dashed border-blue-100 dark:border-slate-700/80 space-y-1.5">
+        <div className="py-2.5 border-y border-dashed border-sky-100 dark:border-slate-700/80 space-y-1.5">
           {rows.map((row, idx) => (
             <div
               key={`${row.label}-${idx}`}
@@ -50,7 +50,7 @@ export function ResponsiveMobileCard({
               <span className="text-slate-500 dark:text-slate-300 shrink-0">
                 {row.label}
               </span>
-              <span className="font-bold text-[#0A2540] dark:text-white text-right truncate">
+              <span className="font-bold text-slate-900 dark:text-white text-right truncate">
                 {row.value}
               </span>
             </div>

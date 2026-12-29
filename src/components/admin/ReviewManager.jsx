@@ -13,7 +13,7 @@ import {
 import { toast } from "sonner";
 import { confirmAction } from "@/lib/swal";
 
-export function ReviewManager({ initialReviews = [] }) {
+export function ReviewManager({ initialReviews = [], embedded = false }) {
   const [reviews, setReviews] = useState(initialReviews);
 
   async function handleToggleApproved(review) {
@@ -53,21 +53,23 @@ export function ReviewManager({ initialReviews = [] }) {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      <div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0A2540] dark:text-white">
-          Customer Reviews
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
-          Moderate customer star ratings and feedback submitted on product
-          pages.
-        </p>
-      </div>
+    <div className={embedded ? "space-y-5" : "max-w-5xl mx-auto space-y-6"}>
+      {!embedded && (
+        <div>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+            Customer Reviews
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+            Moderate customer star ratings and feedback submitted on product
+            pages.
+          </p>
+        </div>
+      )}
 
       {reviews.length === 0 ? (
-        <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-blue-200 dark:border-slate-700 p-12 text-center">
-          <MessageSquareHeart className="h-11 w-11 text-[#0F4C81]/40 mx-auto mb-3" />
-          <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
+        <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-sky-200 dark:border-slate-700 p-12 text-center">
+          <MessageSquareHeart className="h-11 w-11 text-[#0284C7]/50 mx-auto mb-3" />
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
             No customer reviews yet
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -79,11 +81,11 @@ export function ReviewManager({ initialReviews = [] }) {
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 shadow-xs"
+              className="bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 shadow-xs"
             >
               <div className="space-y-2 flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-bold text-sm text-[#0A2540] dark:text-white">
+                  <span className="font-bold text-sm text-slate-900 dark:text-white">
                     {rev.reviewer_name}
                   </span>
                   {rev.is_verified_purchase && (
@@ -96,7 +98,7 @@ export function ReviewManager({ initialReviews = [] }) {
                     <Link
                       href={`/product/${rev.product.slug}`}
                       target="_blank"
-                      className="text-xs font-semibold text-[#0F4C81] dark:text-sky-300 hover:underline"
+                      className="text-xs font-semibold text-[#0284C7] dark:text-sky-300 hover:underline"
                     >
                       on {rev.product.name}
                     </Link>
@@ -120,7 +122,7 @@ export function ReviewManager({ initialReviews = [] }) {
                 </div>
 
                 {rev.title && (
-                  <p className="font-bold text-sm text-[#0A2540] dark:text-white">
+                  <p className="font-bold text-sm text-slate-900 dark:text-white">
                     {rev.title}
                   </p>
                 )}

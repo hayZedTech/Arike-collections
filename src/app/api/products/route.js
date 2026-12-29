@@ -4,7 +4,8 @@ import {
   createServerSupabaseClient,
   requireAdminUser,
 } from "@/lib/supabase/server";
-import { slugify } from "@/lib/utils";
+import { resolveProductMeta, slugify } from "@/lib/utils";
+import { upsertProductMarketMeta } from "@/lib/data";
 
 export async function GET(request) {
   const supabase = await createServerSupabaseClient();
@@ -117,8 +118,16 @@ export async function POST(request) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
 
+    const marketMeta = body.market_meta
+      ? await upsertProductMarketMeta(supabase, data.id, body.market_meta)
+      : resolveProductMeta(null);
+
     revalidateTag("products", { expire: 0 });
-    return NextResponse.json({ product: data }, { status: 201 });
+    revalidateTag("settings", { expire: 0 });
+    return NextResponse.json(
+      { product: { ...data, market_meta: marketMeta } },
+      { status: 201 }
+    );
   } catch (err) {
     const message =
       err instanceof Error ? err.message : "Failed to create product.";

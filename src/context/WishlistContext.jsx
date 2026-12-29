@@ -103,6 +103,9 @@ export function WishlistProvider({ children }) {
         ? Number(product.compare_at_price)
         : null,
       stock: product.stock,
+      wholesaleMinQty: product.market_meta?.wholesale_min_qty || null,
+      wholesalePrice: product.market_meta?.wholesale_price || null,
+      unitLabel: product.market_meta?.unit_label || "Piece",
       image: product.images?.[0]?.url ?? product.image ?? null,
       hasVariants: Boolean(
         (product.sizes && product.sizes.length > 0) ||

@@ -18,9 +18,6 @@ function getThemeColors() {
       };
 }
 
-/**
- * Reusable ArikeCollections SweetAlert2 confirmation dialog supporting Light & Dark modes.
- */
 export async function confirmAction({
   title = "Are you sure?",
   text = "This action cannot be undone.",
@@ -42,7 +39,7 @@ export async function confirmAction({
     focusCancel: isDanger,
     background: theme.background,
     color: theme.color,
-    confirmButtonColor: isDanger ? "#E11D48" : "#0F4C81",
+    confirmButtonColor: isDanger ? "#E11D48" : "#0284C7",
     cancelButtonColor: theme.cancelButtonColor,
     customClass: {
       popup: "!rounded-3xl !shadow-2xl",

@@ -1,6 +1,7 @@
 import React from "react";
 import {
   Baby,
+  Boxes,
   Briefcase,
   Dumbbell,
   Footprints,
@@ -16,12 +17,15 @@ import {
   ShoppingBag,
   Smartphone,
   Sparkles,
+  Sun,
   Tag,
   UtensilsCrossed,
   Wind,
 } from "lucide-react";
 
 const ICON_RULES = [
+  { keys: ["wholesale", "bulk", "lot", "carton"], Icon: Boxes },
+  { keys: ["solar", "power", "inverter", "battery"], Icon: Sun },
   { keys: ["women", "dress", "lady"], Icon: Shirt },
   { keys: ["men", "shirt", "polo"], Icon: Shirt },
   { keys: ["kid", "child"], Icon: Baby },

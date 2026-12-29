@@ -111,13 +111,13 @@ function wrapEmailLayout({ title, badge, bodyHtml, settings }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#f4f8ff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4f8ff;padding:28px 12px;">
+<body style="margin:0;padding:0;background-color:#f0f9ff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f0f9ff;padding:28px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background-color:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #dbeafe;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background-color:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #bae6fd;">
           <tr>
-            <td style="background:linear-gradient(135deg,#0B3263 0%,#0F4C81 55%,#1D4ED8 100%);padding:28px;color:#ffffff;">
+            <td style="background:linear-gradient(135deg,#0369A1 0%,#0284C7 55%,#0EA5E9 100%);padding:28px;color:#ffffff;">
               <p style="margin:0;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#bae6fd;font-weight:700;">${escapeHtml(badge || storeName)}</p>
               <h1 style="margin:8px 0 0;font-size:22px;line-height:1.3;font-weight:800;color:#ffffff;">${escapeHtml(title)}</h1>
             </td>
@@ -128,8 +128,8 @@ function wrapEmailLayout({ title, badge, bodyHtml, settings }) {
             </td>
           </tr>
           <tr>
-            <td style="background-color:#f8fbff;padding:18px 28px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
-              <p style="margin:0 0 4px;font-weight:700;color:#0F4C81;">${storeName}</p>
+            <td style="background-color:#f0f9ff;padding:18px 28px;border-top:1px solid #e0f2fe;font-size:12px;color:#475569;">
+              <p style="margin:0 0 4px;font-weight:700;color:#0284C7;">${storeName}</p>
               <p style="margin:0;">Need quick assistance? Message us on WhatsApp at <strong>${whatsapp}</strong>.</p>
             </td>
           </tr>
@@ -154,7 +154,7 @@ function buildItemsTableHtml(order) {
           ${variants ? `<div style="font-size:12px;color:#64748b;">${escapeHtml(variants)}</div>` : ""}
         </td>
         <td align="center" style="padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#334155;">×${Number(item.quantity) || 1}</td>
-        <td align="right" style="padding:10px 8px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0F4C81;">${formatNairaEmail(item.line_total)}</td>
+        <td align="right" style="padding:10px 8px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0284C7;">${formatNairaEmail(item.line_total)}</td>
       </tr>`;
     })
     .join("");
@@ -176,10 +176,10 @@ function buildItemsTableHtml(order) {
 
   return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:14px 0;font-size:13px;">
     <thead>
-      <tr style="background-color:#f8fbff;">
-        <th align="left" style="padding:9px 8px;border-bottom:2px solid #bfdbfe;color:#475569;font-size:11px;text-transform:uppercase;">Item</th>
-        <th align="center" style="padding:9px 8px;border-bottom:2px solid #bfdbfe;color:#475569;font-size:11px;text-transform:uppercase;">Qty</th>
-        <th align="right" style="padding:9px 8px;border-bottom:2px solid #bfdbfe;color:#475569;font-size:11px;text-transform:uppercase;">Amount</th>
+      <tr style="background-color:#f0f9ff;">
+        <th align="left" style="padding:9px 8px;border-bottom:2px solid #bae6fd;color:#475569;font-size:11px;text-transform:uppercase;">Item</th>
+        <th align="center" style="padding:9px 8px;border-bottom:2px solid #bae6fd;color:#475569;font-size:11px;text-transform:uppercase;">Qty</th>
+        <th align="right" style="padding:9px 8px;border-bottom:2px solid #bae6fd;color:#475569;font-size:11px;text-transform:uppercase;">Amount</th>
       </tr>
     </thead>
     <tbody>
@@ -194,8 +194,8 @@ function buildItemsTableHtml(order) {
         <td align="right" style="padding:4px 8px 8px;font-weight:600;color:#0f172a;">${deliveryText}</td>
       </tr>
       <tr>
-        <td colspan="2" align="right" style="padding:10px 8px;border-top:2px solid #dbeafe;font-weight:800;font-size:15px;color:#0f172a;">Total</td>
-        <td align="right" style="padding:10px 8px;border-top:2px solid #dbeafe;font-weight:800;font-size:16px;color:#0F4C81;">${formatNairaEmail(order.total)}</td>
+        <td colspan="2" align="right" style="padding:10px 8px;border-top:2px solid #bae6fd;font-weight:800;font-size:15px;color:#0f172a;">Total</td>
+        <td align="right" style="padding:10px 8px;border-top:2px solid #bae6fd;font-weight:800;font-size:16px;color:#0284C7;">${formatNairaEmail(order.total)}</td>
       </tr>
     </tbody>
   </table>`;
@@ -208,7 +208,7 @@ export async function sendNewOrderEmails(order, settings) {
 
   const adminBody = `
     <p style="margin:0 0 12px;">A new order has been placed on <strong>${escapeHtml(storeName)}</strong>!</p>
-    <div style="background:#f8fbff;border:1px solid #dbeafe;border-radius:12px;padding:14px 16px;margin-bottom:16px;">
+    <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:14px 16px;margin-bottom:16px;">
       <p style="margin:0 0 6px;"><strong>Order Number:</strong> ${escapeHtml(order.order_number)}</p>
       <p style="margin:0 0 6px;"><strong>Customer:</strong> ${escapeHtml(order.customer_name)}</p>
       <p style="margin:0 0 6px;"><strong>Phone:</strong> ${escapeHtml(order.customer_phone)}</p>
@@ -243,19 +243,27 @@ export async function sendNewOrderEmails(order, settings) {
   if (order.customer_email) {
     const bankBlock =
       settings?.bank_name && settings?.account_number
-        ? `<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin:16px 0;">
-            <p style="margin:0 0 6px;font-weight:700;color:#0F4C81;">Bank Transfer Details</p>
+        ? `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:14px 16px;margin:16px 0;">
+            <p style="margin:0 0 6px;font-weight:700;color:#0284C7;">Bank Transfer Details (NGN)</p>
             <p style="margin:0 0 4px;"><strong>Bank:</strong> ${escapeHtml(settings.bank_name)}</p>
             <p style="margin:0 0 4px;"><strong>Account Name:</strong> ${escapeHtml(settings.account_name || storeName)}</p>
             <p style="margin:0;"><strong>Account Number:</strong> ${escapeHtml(settings.account_number)}</p>
           </div>`
         : "";
 
+    const intlPayBlock = settings?.global_config?.intl_payment_details
+      ? `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:14px 16px;margin:16px 0;">
+          <p style="margin:0 0 6px;font-weight:700;color:#0284C7;">${escapeHtml(settings.global_config.intl_payment_label || "International / Mobile Money Option")}</p>
+          <p style="margin:0;white-space:pre-line;">${escapeHtml(settings.global_config.intl_payment_details)}</p>
+        </div>`
+      : "";
+
     const customerBody = `
       <p style="margin:0 0 12px;">Hi <strong>${escapeHtml(order.customer_name)}</strong>,</p>
       <p style="margin:0 0 12px;">Thank you for shopping with <strong>${escapeHtml(storeName)}</strong>! We have received your order <strong>${escapeHtml(order.order_number)}</strong>.</p>
       ${itemsHtml}
       ${bankBlock}
+      ${intlPayBlock}
       <p style="margin:0;">Once you complete your bank transfer, you can upload your receipt directly on your order page or send it on WhatsApp to <strong>${escapeHtml(settings?.whatsapp_number || "+2349015151503")}</strong> with order reference <strong>${escapeHtml(order.order_number)}</strong>.</p>
     `;
 
@@ -286,13 +294,13 @@ export async function sendPaymentProofUploadedEmail(order, settings) {
 
   const bodyHtml = `
     <p style="margin:0 0 12px;">Customer <strong>${escapeHtml(order.customer_name)}</strong> uploaded a bank transfer receipt for order <strong>${escapeHtml(order.order_number)}</strong>.</p>
-    <div style="background:#f8fbff;border:1px solid #dbeafe;border-radius:12px;padding:14px 16px;margin-bottom:14px;">
+    <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:14px 16px;margin-bottom:14px;">
       <p style="margin:0 0 6px;"><strong>Order Number:</strong> ${escapeHtml(order.order_number)}</p>
       <p style="margin:0 0 6px;"><strong>Amount Due:</strong> ${formatNairaEmail(order.total)}</p>
       <p style="margin:0 0 6px;"><strong>Customer Phone:</strong> ${escapeHtml(order.customer_phone)}</p>
       ${order.payment_reference ? `<p style="margin:0;"><strong>Transfer Reference / Note:</strong> ${escapeHtml(order.payment_reference)}</p>` : ""}
     </div>
-    ${order.payment_proof_url ? `<p style="margin:0 0 14px;"><a href="${escapeHtml(order.payment_proof_url)}" style="display:inline-block;padding:11px 22px;border-radius:999px;background-color:#0F4C81;color:#ffffff;font-weight:700;text-decoration:none;">View Uploaded Receipt</a></p>` : ""}
+    ${order.payment_proof_url ? `<p style="margin:0 0 14px;"><a href="${escapeHtml(order.payment_proof_url)}" style="display:inline-block;padding:11px 22px;border-radius:999px;background-color:#0284C7;color:#ffffff;font-weight:700;text-decoration:none;">View Uploaded Receipt</a></p>` : ""}
     <p style="margin:0;font-size:12px;color:#64748b;">Sign in to your ${escapeHtml(storeName)} Admin Orders page to verify and update the order status.</p>
   `;
 
@@ -364,7 +372,7 @@ export async function sendOrderStatusEmail(order, status, settings) {
   const bodyHtml = `
     <p style="margin:0 0 12px;">Hi <strong>${escapeHtml(order.customer_name)}</strong>,</p>
     <p style="margin:0 0 16px;">${escapeHtml(copy.message)}</p>
-    <div style="background:#f8fbff;border:1px solid #dbeafe;border-radius:12px;padding:14px 16px;margin-bottom:14px;">
+    <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:14px 16px;margin-bottom:14px;">
       <p style="margin:0 0 6px;"><strong>Order Number:</strong> ${escapeHtml(order.order_number)}</p>
       <p style="margin:0 0 6px;"><strong>Delivery:</strong> ${order.delivery_method === "pickup" ? "Store Pickup" : `${escapeHtml(order.delivery_address)}, ${escapeHtml(order.delivery_state)}`}</p>
       <p style="margin:0;"><strong>Order Total:</strong> ${formatNairaEmail(order.total)}</p>
@@ -392,7 +400,7 @@ export async function sendSupportMessageEmails(ticket, settings) {
 
   const adminBody = `
     <p style="margin:0 0 12px;">A customer submitted a support message on <strong>${escapeHtml(storeName)}</strong>.</p>
-    <div style="background:#f8fbff;border:1px solid #dbeafe;border-radius:12px;padding:14px 16px;margin-bottom:16px;">
+    <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:14px 16px;margin-bottom:16px;">
       <p style="margin:0 0 6px;"><strong>Ticket ID:</strong> ${escapeHtml(ticket.ticketId)}</p>
       <p style="margin:0 0 6px;"><strong>Topic:</strong> ${escapeHtml(ticket.topic)}</p>
       <p style="margin:0 0 6px;"><strong>Customer Name:</strong> ${escapeHtml(ticket.name)}</p>
@@ -407,7 +415,7 @@ export async function sendSupportMessageEmails(ticket, settings) {
   const customerBody = `
     <p style="margin:0 0 12px;">Hi <strong>${escapeHtml(ticket.name)}</strong>,</p>
     <p style="margin:0 0 14px;">We have received your message and our support team will reply promptly.</p>
-    <div style="background:#f8fbff;border:1px solid #dbeafe;border-radius:12px;padding:14px 16px;margin-bottom:14px;">
+    <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:14px 16px;margin-bottom:14px;">
       <p style="margin:0 0 6px;"><strong>Ticket ID:</strong> ${escapeHtml(ticket.ticketId)}</p>
       <p style="margin:0 0 6px;"><strong>Topic:</strong> ${escapeHtml(ticket.topic)}</p>
       ${ticket.orderNumber ? `<p style="margin:0 0 6px;"><strong>Order Number:</strong> ${escapeHtml(ticket.orderNumber)}</p>` : ""}
@@ -453,12 +461,12 @@ export async function sendAdminPasswordResetEmail({ email, resetUrl, settings })
     <p style="margin:0 0 12px;">Hello,</p>
     <p style="margin:0 0 16px;">We received a request to reset the password for your <strong>${escapeHtml(storeName)} Admin Portal</strong> account (<strong>${escapeHtml(email)}</strong>).</p>
     <div style="text-align:center;margin:22px 0;">
-      <a href="${escapeHtml(resetUrl)}" style="display:inline-block;padding:13px 28px;border-radius:999px;background-color:#0F4C81;color:#ffffff;font-weight:700;font-size:14px;text-decoration:none;">
+      <a href="${escapeHtml(resetUrl)}" style="display:inline-block;padding:13px 28px;border-radius:999px;background-color:#0284C7;color:#ffffff;font-weight:700;font-size:14px;text-decoration:none;">
         Reset Admin Password
       </a>
     </div>
     <p style="margin:0 0 10px;font-size:12px;color:#64748b;">If the button doesn&apos;t work, copy and paste this link into your browser:</p>
-    <p style="margin:0 0 16px;font-size:12px;word-break:break-all;color:#1D4ED8;">${escapeHtml(resetUrl)}</p>
+    <p style="margin:0 0 16px;font-size:12px;word-break:break-all;color:#0284C7;">${escapeHtml(resetUrl)}</p>
     <p style="margin:0;font-size:12px;color:#64748b;">If you did not request a password reset, you can safely ignore this email.</p>
   `;
 
@@ -487,12 +495,12 @@ export async function sendAdminEmailChangeEmail({
     <p style="margin:0 0 12px;">Hello,</p>
     <p style="margin:0 0 16px;">A request was made to change your <strong>${escapeHtml(storeName)} Admin Portal</strong> login email to <strong>${escapeHtml(newEmail)}</strong>.</p>
     <div style="text-align:center;margin:22px 0;">
-      <a href="${escapeHtml(confirmUrl)}" style="display:inline-block;padding:13px 28px;border-radius:999px;background-color:#0F4C81;color:#ffffff;font-weight:700;font-size:14px;text-decoration:none;">
+      <a href="${escapeHtml(confirmUrl)}" style="display:inline-block;padding:13px 28px;border-radius:999px;background-color:#0284C7;color:#ffffff;font-weight:700;font-size:14px;text-decoration:none;">
         Confirm New Admin Email
       </a>
     </div>
     <p style="margin:0 0 10px;font-size:12px;color:#64748b;">If the button doesn&apos;t work, copy and paste this link into your browser:</p>
-    <p style="margin:0 0 16px;font-size:12px;word-break:break-all;color:#1D4ED8;">${escapeHtml(confirmUrl)}</p>
+    <p style="margin:0 0 16px;font-size:12px;word-break:break-all;color:#0284C7;">${escapeHtml(confirmUrl)}</p>
   `;
 
   const confirmPromise = sendBrevoEmail({

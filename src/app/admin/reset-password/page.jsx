@@ -100,18 +100,18 @@ export default function AdminResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#F4F8FF] via-white to-[#E2EEFF] dark:from-[#040B18] dark:via-[#071631] dark:to-[#0C214A] flex flex-col items-center justify-center p-4 relative">
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-sky-100/70 dark:from-[#040B16] dark:via-[#071631] dark:to-[#0C214A] flex flex-col items-center justify-center p-4 relative">
       <div className="absolute top-5 right-5">
         <ThemeToggle />
       </div>
 
-      <div className="w-full max-w-md bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-800 rounded-3xl shadow-2xl p-8 sm:p-10 space-y-6">
+      <div className="w-full max-w-md bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-800 rounded-3xl shadow-2xl shadow-sky-500/10 p-8 sm:p-10 space-y-6">
         <div className="text-center space-y-3">
           <div className="flex justify-center">
             <BrandLogo />
           </div>
           <div>
-            <h1 className="font-display text-3xl font-bold text-[#0A2540] dark:text-white">
+            <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
               Set New Password
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -123,7 +123,7 @@ export default function AdminResetPasswordPage() {
 
         {checkingSession ? (
           <div className="py-10 flex flex-col items-center justify-center gap-3 text-slate-500">
-            <Loader2 className="h-6 w-6 animate-spin text-[#0F4C81]" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#0284C7]" />
             <p className="text-xs font-semibold">Verifying reset link...</p>
           </div>
         ) : done ? (
@@ -131,7 +131,7 @@ export default function AdminResetPasswordPage() {
             <div className="mx-auto h-14 w-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <CheckCircle2 className="h-8 w-8" />
             </div>
-            <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               Password Updated!
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-300">
@@ -146,7 +146,7 @@ export default function AdminResetPasswordPage() {
             </div>
             <Link
               href="/admin/forgot-password"
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0F4C81] text-white font-bold text-sm"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-sm"
             >
               <KeyRound className="h-4 w-4" />
               <span>Request New Reset Link</span>
@@ -167,7 +167,7 @@ export default function AdminResetPasswordPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 8 characters"
-                  className="w-full pl-10 pr-11 py-3 rounded-xl bg-[#F8FBFF] dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                  className="w-full pl-10 pr-11 py-3 rounded-xl bg-sky-50/40 dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                 />
                 <button
                   type="button"
@@ -196,7 +196,7 @@ export default function AdminResetPasswordPage() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Repeat new password"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#F8FBFF] dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-sky-50/40 dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                 />
               </div>
             </div>
@@ -204,7 +204,7 @@ export default function AdminResetPasswordPage() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] hover:bg-[#093258] disabled:opacity-60 text-white font-bold text-sm cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] disabled:opacity-60 text-white font-bold text-sm shadow-lg shadow-sky-500/25 cursor-pointer"
             >
               {saving ? (
                 <>
@@ -221,7 +221,7 @@ export default function AdminResetPasswordPage() {
         <div className="text-center pt-2">
           <Link
             href="/admin/login"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0F4C81]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0284C7]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Admin Sign In</span>

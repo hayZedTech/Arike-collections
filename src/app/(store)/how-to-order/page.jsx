@@ -73,8 +73,8 @@ export default async function HowToOrderPage() {
       a: "Visit our Track Order page anytime and enter your AC- order reference alongside your checkout phone number to view your live status timeline.",
     },
     {
-      q: "Do you deliver across all states in Nigeria?",
-      a: "Yes! We deliver nationwide across all 37 Nigerian states. Applicable delivery fees and estimated transit times appear cleanly during checkout.",
+      q: "Can international customers order outside Nigeria?",
+      a: "Yes! Switch currency anytime in the header (₦ NGN, $ USD, L$ LRD, £ GBP, € EUR, ₵ GHS, ¥ CNY) and select International Delivery at checkout — we ship across all 37 Nigerian states and internationally.",
     },
     {
       q: "Can I reach your team directly with questions?",
@@ -83,16 +83,16 @@ export default async function HowToOrderPage() {
   ];
 
   return (
-    <div className="bg-[#F8FBFF] dark:bg-[#050C1A] min-h-[75vh]">
-      <div className="bg-gradient-to-br from-[#F4F8FF] via-white to-[#E8F1FF] dark:from-[#061126] dark:via-[#081733] dark:to-[#0C214A] border-b border-blue-100 dark:border-slate-800 py-12 sm:py-16">
+    <div className="bg-white dark:bg-[#040B16] min-h-[75vh]">
+      <div className="bg-gradient-to-r from-[#0369A1] via-[#0284C7] to-[#0EA5E9] text-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0F4C81] dark:text-sky-300 mb-2">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-100 mb-2">
             Seamless Ordering Guide
           </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#0A2540] dark:text-white">
+          <h1 className="font-display text-3xl sm:text-5xl font-bold text-white">
             How to Order &amp; Pay
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2.5 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-white/90 mt-2.5 max-w-2xl leading-relaxed">
             Shopping with {settings.store_name || "ArikeCollections"} is smooth,
             transparent, and built around fast transfer verification and live
             tracking.
@@ -105,17 +105,17 @@ export default async function HowToOrderPage() {
           {steps.map((step) => (
             <div
               key={step.number}
-              className="rounded-3xl border border-blue-100 dark:border-slate-800 bg-white dark:bg-[#0B172E] p-7 shadow-xs flex flex-col"
+              className="rounded-3xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-[#0B172E] p-7 shadow-xs flex flex-col"
             >
               <div className="flex items-center justify-between mb-5">
-                <div className="h-12 w-12 rounded-2xl bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 text-[#0F4C81] dark:text-sky-300 flex items-center justify-center">
+                <div className="h-12 w-12 rounded-2xl bg-sky-50 dark:bg-[#0284C7]/20 text-[#0284C7] dark:text-sky-300 flex items-center justify-center">
                   <step.icon className="h-6 w-6" />
                 </div>
-                <span className="font-display text-3xl font-bold text-blue-100 dark:text-slate-700">
+                <span className="font-display text-3xl font-bold text-sky-200 dark:text-slate-700">
                   {step.number}
                 </span>
               </div>
-              <h2 className="text-lg font-bold text-[#0A2540] dark:text-white mb-2">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
                 {step.title}
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -125,13 +125,13 @@ export default async function HowToOrderPage() {
           ))}
         </div>
 
-        <div className="rounded-3xl bg-gradient-to-br from-[#093258] via-[#0F4C81] to-[#1D4ED8] text-white p-8 sm:p-10 shadow-lg">
+        <div className="rounded-3xl bg-gradient-to-br from-[#0369A1] via-[#0284C7] to-[#0EA5E9] text-white p-8 sm:p-10 shadow-xl shadow-sky-600/20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-3">
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
                 Curated Style, Delivered Nationwide
               </h2>
-              <p className="text-sm sm:text-base text-white/90 leading-relaxed">
+              <p className="text-sm sm:text-base text-white/95 leading-relaxed">
                 Every transfer is verified promptly by our team so your package
                 leaves right on schedule — with live updates on your Order
                 Tracking page.
@@ -139,7 +139,7 @@ export default async function HowToOrderPage() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/shop"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#0F4C81] hover:bg-sky-50 text-sm font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#0284C7] hover:bg-sky-50 text-sm font-bold transition-colors"
                 >
                   <ShoppingBag className="h-4 w-4" />
                   <span>Start Shopping</span>
@@ -147,7 +147,7 @@ export default async function HowToOrderPage() {
                 </Link>
                 <Link
                   href="/track-order"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-sm font-bold transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-bold transition-colors"
                 >
                   <PackageSearch className="h-4 w-4" />
                   <span>Track an Order</span>
@@ -178,8 +178,8 @@ export default async function HowToOrderPage() {
                 },
                 {
                   icon: Truck,
-                  title: "All 37 States",
-                  text: "Reliable nationwide logistics",
+                  title: "Nigeria & Global",
+                  text: "37 states + international orders",
                 },
                 {
                   icon: MessageCircle,
@@ -189,9 +189,9 @@ export default async function HowToOrderPage() {
               ].map((card) => (
                 <div
                   key={card.title}
-                  className="rounded-2xl bg-white/12 border border-white/20 p-4 space-y-1"
+                  className="rounded-2xl bg-white/15 border border-white/25 p-4 space-y-1"
                 >
-                  <card.icon className="h-5 w-5 text-sky-200" />
+                  <card.icon className="h-5 w-5 text-white" />
                   <h3 className="text-sm font-bold text-white">{card.title}</h3>
                   <p className="text-xs text-white/90">{card.text}</p>
                 </div>
@@ -202,8 +202,8 @@ export default async function HowToOrderPage() {
 
         <div className="space-y-6">
           <div className="flex items-center gap-2.5">
-            <HelpCircle className="h-6 w-6 text-[#0F4C81] dark:text-sky-300" />
-            <h2 className="font-display text-3xl font-bold text-[#0A2540] dark:text-white">
+            <HelpCircle className="h-6 w-6 text-[#0284C7] dark:text-sky-300" />
+            <h2 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
               Frequently Asked Questions
             </h2>
           </div>
@@ -212,9 +212,9 @@ export default async function HowToOrderPage() {
             {faqs.map((faq) => (
               <div
                 key={faq.q}
-                className="rounded-2xl border border-blue-100 dark:border-slate-800 bg-white dark:bg-[#0B172E] p-6 space-y-2"
+                className="rounded-2xl border border-sky-100 dark:border-slate-800 bg-white dark:bg-[#0B172E] p-6 space-y-2"
               >
-                <h3 className="text-base font-bold text-[#0A2540] dark:text-white">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   {faq.q}
                 </h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">

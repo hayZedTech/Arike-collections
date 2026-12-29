@@ -81,7 +81,7 @@ export function SupportManager({ initialTickets = [] }) {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       <div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0A2540] dark:text-white">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
           Support Inbox
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -112,8 +112,8 @@ export function SupportManager({ initialTickets = [] }) {
             onClick={() => setFilter(tab.id)}
             className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer ${
               filter === tab.id
-                ? "bg-[#0F4C81] dark:bg-[#1D4ED8] text-white"
-                : "bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+                ? "bg-[#0284C7] text-white shadow-xs shadow-sky-500/20"
+                : "bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0284C7]"
             }`}
           >
             {tab.label}
@@ -122,9 +122,9 @@ export function SupportManager({ initialTickets = [] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-blue-200 dark:border-slate-700 p-12 text-center">
-          <Headphones className="h-11 w-11 text-[#0F4C81]/40 mx-auto mb-3" />
-          <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
+        <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-sky-200 dark:border-slate-700 p-12 text-center">
+          <Headphones className="h-11 w-11 text-[#0284C7]/50 mx-auto mb-3" />
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
             No tickets in this view
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -142,15 +142,15 @@ export function SupportManager({ initialTickets = [] }) {
             return (
               <div
                 key={ticket.id}
-                className="bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 p-5 sm:p-6 shadow-xs space-y-4"
+                className="bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 p-5 sm:p-6 shadow-xs space-y-4"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono text-xs font-bold text-[#0F4C81] dark:text-sky-300">
+                      <span className="font-mono text-xs font-bold text-[#0284C7] dark:text-sky-300">
                         {ticket.ticket_number}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#F0F6FF] dark:bg-slate-800 text-[#0F4C81] dark:text-sky-200 text-[11px] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-slate-800 text-[#0284C7] dark:text-sky-200 text-[11px] font-bold">
                         {ticket.topic}
                       </span>
                       {ticket.order_number && (
@@ -159,7 +159,7 @@ export function SupportManager({ initialTickets = [] }) {
                         </span>
                       )}
                     </div>
-                    <h3 className="text-base font-bold text-[#0A2540] dark:text-white mt-1.5">
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white mt-1.5">
                       {ticket.subject}
                     </h3>
                     <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
@@ -196,7 +196,7 @@ export function SupportManager({ initialTickets = [] }) {
                   </div>
                 </div>
 
-                <p className="text-sm text-slate-700 dark:text-slate-200 bg-[#F8FBFF] dark:bg-[#071124] rounded-xl p-4 border border-blue-50 dark:border-slate-800 whitespace-pre-line">
+                <p className="text-sm text-slate-700 dark:text-slate-200 bg-sky-50/40 dark:bg-[#071124] rounded-xl p-4 border border-sky-100 dark:border-slate-800 whitespace-pre-line">
                   {ticket.message}
                 </p>
 
@@ -212,7 +212,7 @@ export function SupportManager({ initialTickets = [] }) {
                         }))
                       }
                       placeholder="Add internal resolution note..."
-                      className="flex-1 px-3.5 py-2 rounded-xl bg-[#F8FBFF] dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-xs text-[#0A2540] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                      className="flex-1 px-3.5 py-2 rounded-xl bg-sky-50/40 dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                     />
                     <button
                       type="button"
@@ -220,7 +220,7 @@ export function SupportManager({ initialTickets = [] }) {
                       onClick={() =>
                         handleUpdateTicket(ticket, ticket.status, draftNotes)
                       }
-                      className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#0F4C81] text-white text-xs font-bold cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-bold cursor-pointer shrink-0"
                     >
                       {savingId === ticket.id ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -234,7 +234,7 @@ export function SupportManager({ initialTickets = [] }) {
                   <div className="flex items-center gap-2 shrink-0">
                     <a
                       href={`mailto:${ticket.email}?subject=${encodeURIComponent(`Re: [${ticket.ticket_number}] ${ticket.subject}`)}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-blue-100 dark:border-slate-700 text-xs font-bold text-[#0F4C81] dark:text-sky-300 hover:bg-[#F0F6FF]"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-sky-200 dark:border-slate-700 text-xs font-bold text-[#0284C7] dark:text-sky-300 hover:bg-sky-50"
                     >
                       <Mail className="h-3.5 w-3.5" />
                       <span>Email</span>

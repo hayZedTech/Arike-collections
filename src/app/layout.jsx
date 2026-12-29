@@ -20,12 +20,20 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://arike-collections.vercel.app"
+  ),
   title: {
-    default: "ArikeCollections — Curated Fashion, Lifestyle & Everyday Luxury",
+    default: "ArikeCollections — Curated Fashion, Global Imports & Everyday Luxury",
     template: "%s | ArikeCollections",
   },
   description:
-    "Curated Quality, Timeless Style, Nationwide Delivery. Shop fashion, statement bags, footwear, jewellery, beauty, gadgets & home essentials at ArikeCollections.",
+    "Curated Quality, Timeless Style, Nigeria & Worldwide Delivery. Shop retail and wholesale fashion, statement bags, beauty, electronics & Chinese imports in NGN, USD, LRD, GBP & more.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: ["/icon.svg"],
+    apple: ["/apple-icon"],
+  },
 };
 
 const themeInitScript = `
@@ -52,7 +60,7 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-white dark:bg-[#050C1A] text-[#0A2540] dark:text-white font-sans">
+      <body className="min-h-full flex flex-col bg-white dark:bg-[#040B16] text-slate-900 dark:text-white font-sans">
         <ThemeProvider>
           <WishlistProvider>
             <CartProvider>

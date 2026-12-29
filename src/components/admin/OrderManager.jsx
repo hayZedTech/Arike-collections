@@ -193,7 +193,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
     <div className="max-w-6xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0A2540] dark:text-white">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
             Orders
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -206,7 +206,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-[#0B172E] border border-blue-200 dark:border-slate-700 hover:bg-[#F0F6FF] text-[#0F4C81] dark:text-sky-200 text-xs sm:text-sm font-bold shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 hover:bg-sky-50 text-[#0284C7] dark:text-sky-200 text-xs sm:text-sm font-bold shadow-2xs transition-colors cursor-pointer"
           >
             <Download className="h-4 w-4" />
             <span>Export CSV ({filteredOrders.length})</span>
@@ -226,7 +226,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
               setPage(1);
             }}
             placeholder="Search by AC- ref, customer, phone, or state..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
           />
         </div>
 
@@ -239,8 +239,8 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
             }}
             className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer ${
               statusFilter === "all"
-                ? "bg-[#0F4C81] dark:bg-[#1D4ED8] text-white"
-                : "bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 text-slate-700 dark:text-slate-100"
+                ? "bg-[#0284C7] text-white shadow-xs shadow-sky-500/20"
+                : "bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-700 dark:text-slate-100 hover:border-[#0284C7]"
             }`}
           >
             All ({orders.length})
@@ -257,8 +257,8 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                 }}
                 className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer ${
                   statusFilter === status
-                    ? "bg-[#0F4C81] dark:bg-[#1D4ED8] text-white"
-                    : "bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 text-slate-700 dark:text-slate-100"
+                    ? "bg-[#0284C7] text-white shadow-xs shadow-sky-500/20"
+                    : "bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-700 dark:text-slate-100 hover:border-[#0284C7]"
                 }`}
               >
                 {ORDER_STATUS_META[status].label} ({count})
@@ -269,9 +269,9 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
       </div>
 
       {filteredOrders.length === 0 ? (
-        <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-blue-200 dark:border-slate-700 p-12 text-center">
-          <ShoppingCart className="h-12 w-12 text-[#0F4C81]/40 mx-auto mb-3" />
-          <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
+        <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-sky-200 dark:border-slate-700 p-12 text-center">
+          <ShoppingCart className="h-12 w-12 text-[#0284C7]/50 mx-auto mb-3" />
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
             No matching orders
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -280,10 +280,10 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
         </div>
       ) : (
         <>
-          <div className="hidden md:block bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div className="hidden md:block bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#F8FBFF] dark:bg-[#071124] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-200">
+                <thead className="bg-sky-50/70 dark:bg-[#071124] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-200">
                   <tr>
                     <th className="px-5 py-3.5">Order Ref</th>
                     <th className="px-5 py-3.5">Customer</th>
@@ -293,7 +293,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                     <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-blue-50 dark:divide-slate-800">
+                <tbody className="divide-y divide-sky-100 dark:divide-slate-800">
                   {paginatedOrders.map((order) => {
                     const expanded = expandedId === order.id;
                     const meta =
@@ -302,9 +302,9 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
 
                     return (
                       <React.Fragment key={order.id}>
-                        <tr className="hover:bg-[#F8FBFF] dark:hover:bg-slate-800/40">
+                        <tr className="hover:bg-sky-50/40 dark:hover:bg-slate-800/40">
                           <td className="px-5 py-3.5">
-                            <p className="font-bold font-mono text-[#0F4C81] dark:text-sky-300">
+                            <p className="font-bold font-mono text-[#0284C7] dark:text-sky-300">
                               {order.order_number}
                             </p>
                             <p className="text-[11px] text-slate-500 dark:text-slate-300">
@@ -315,7 +315,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                             </p>
                           </td>
                           <td className="px-5 py-3.5">
-                            <p className="font-semibold text-[#0A2540] dark:text-white">
+                            <p className="font-semibold text-slate-900 dark:text-white">
                               {order.customer_name}
                             </p>
                             <p className="text-xs text-slate-600 dark:text-slate-300">
@@ -338,7 +338,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                               </span>
                             )}
                           </td>
-                          <td className="px-5 py-3.5 font-bold text-[#0A2540] dark:text-white">
+                          <td className="px-5 py-3.5 font-bold text-slate-900 dark:text-white">
                             {formatNaira(Number(order.total))}
                           </td>
                           <td className="px-5 py-3.5">
@@ -368,7 +368,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                                 onClick={() =>
                                   setExpandedId(expanded ? null : order.id)
                                 }
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F4F8FF] dark:bg-slate-800 text-xs font-semibold text-[#0A2540] dark:text-slate-100 cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-50 dark:bg-slate-800 text-xs font-semibold text-slate-900 dark:text-slate-100 cursor-pointer"
                               >
                                 {expanded ? (
                                   <ChevronUp className="h-3.5 w-3.5" />
@@ -382,7 +382,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                                 type="button"
                                 onClick={() => setSlipOrder(order)}
                                 title="Packing Slip"
-                                className="p-1.5 rounded-lg bg-[#F4F8FF] dark:bg-slate-800 text-[#0F4C81] dark:text-sky-300 hover:bg-[#E0EEFF] cursor-pointer"
+                                className="p-1.5 rounded-lg bg-sky-50 dark:bg-slate-800 text-[#0284C7] dark:text-sky-300 hover:bg-sky-100 cursor-pointer"
                               >
                                 <Printer className="h-4 w-4" />
                               </button>
@@ -415,14 +415,14 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                         </tr>
 
                         {expanded && (
-                          <tr className="bg-[#F8FBFF] dark:bg-[#071124]">
+                          <tr className="bg-sky-50/40 dark:bg-[#071124]">
                             <td colSpan={6} className="px-6 py-4 space-y-3">
                               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                                 <div>
                                   <p className="font-semibold text-slate-500 dark:text-slate-300">
                                     Delivery Address
                                   </p>
-                                  <p className="text-[#0A2540] dark:text-white mt-0.5">
+                                  <p className="text-slate-900 dark:text-white mt-0.5">
                                     {order.delivery_address},{" "}
                                     {order.delivery_state}
                                   </p>
@@ -432,7 +432,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                                     <p className="font-semibold text-slate-500 dark:text-slate-300">
                                       Transfer Reference
                                     </p>
-                                    <p className="text-[#0A2540] dark:text-white mt-0.5">
+                                    <p className="text-slate-900 dark:text-white mt-0.5">
                                       {order.payment_reference}
                                     </p>
                                   </div>
@@ -442,21 +442,21 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                                     <p className="font-semibold text-slate-500 dark:text-slate-300">
                                       Customer Note
                                     </p>
-                                    <p className="text-[#0A2540] dark:text-white mt-0.5">
+                                    <p className="text-slate-900 dark:text-white mt-0.5">
                                       {order.notes}
                                     </p>
                                   </div>
                                 )}
                               </div>
 
-                              <ul className="bg-white dark:bg-[#0B172E] rounded-xl border border-blue-100 dark:border-slate-800 divide-y divide-blue-50 dark:divide-slate-800">
+                              <ul className="bg-white dark:bg-[#0B172E] rounded-xl border border-sky-100 dark:border-slate-800 divide-y divide-sky-100 dark:divide-slate-800">
                                 {(order.items || []).map((item) => (
                                   <li
                                     key={item.id}
                                     className="px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm"
                                   >
                                     <div>
-                                      <p className="font-bold text-[#0A2540] dark:text-white">
+                                      <p className="font-bold text-slate-900 dark:text-white">
                                         {item.product_name}
                                       </p>
                                       <p className="text-xs text-slate-600 dark:text-slate-300">
@@ -470,7 +470,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                                           : ""}
                                       </p>
                                     </div>
-                                    <p className="font-bold text-[#0F4C81] dark:text-sky-300">
+                                    <p className="font-bold text-[#0284C7] dark:text-sky-300">
                                       {formatNaira(Number(item.line_total))}
                                     </p>
                                   </li>
@@ -498,7 +498,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                 <ResponsiveMobileCard
                   key={order.id}
                   avatar={
-                    <div className="h-10 w-10 rounded-xl bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 text-[#0F4C81] dark:text-sky-300 flex items-center justify-center">
+                    <div className="h-10 w-10 rounded-xl bg-sky-50 dark:bg-[#0284C7]/20 text-[#0284C7] dark:text-sky-300 flex items-center justify-center">
                       <ShoppingCart className="h-5 w-5" />
                     </div>
                   }
@@ -518,7 +518,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                     {
                       label: "Total",
                       value: (
-                        <span className="text-[#0F4C81] dark:text-sky-300">
+                        <span className="text-[#0284C7] dark:text-sky-300">
                           {formatNaira(Number(order.total))}
                         </span>
                       ),
@@ -540,7 +540,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                         onChange={(e) =>
                           handleStatusChange(order, e.target.value)
                         }
-                        className="px-2.5 py-1.5 rounded-lg border border-blue-100 dark:border-slate-700 bg-[#F8FBFF] dark:bg-[#071124] text-xs font-semibold text-[#0A2540] dark:text-white cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg border border-sky-200 dark:border-slate-700 bg-sky-50/40 dark:bg-[#071124] text-xs font-semibold text-slate-900 dark:text-white cursor-pointer"
                       >
                         {ALL_STATUSES.map((st) => (
                           <option key={st} value={st}>
@@ -565,7 +565,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                         onClick={() =>
                           setExpandedId(expanded ? null : order.id)
                         }
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 text-[#0F4C81] dark:text-sky-200 text-xs font-bold cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-50 dark:bg-[#0284C7]/20 text-[#0284C7] dark:text-sky-200 text-xs font-bold cursor-pointer"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         <span>{expanded ? "Hide" : "View"}</span>
@@ -597,12 +597,12 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                   }
                 >
                   {expanded && (
-                    <div className="rounded-xl bg-[#F8FBFF] dark:bg-[#071124] p-3 space-y-2 text-xs">
+                    <div className="rounded-xl bg-sky-50/40 dark:bg-[#071124] p-3 space-y-2 text-xs">
                       <p className="text-slate-700 dark:text-slate-200">
                         <strong>Address:</strong> {order.delivery_address},{" "}
                         {order.delivery_state}
                       </p>
-                      <ul className="divide-y divide-blue-100 dark:divide-slate-800 pt-1">
+                      <ul className="divide-y divide-sky-100 dark:divide-slate-800 pt-1">
                         {(order.items || []).map((item) => (
                           <li
                             key={item.id}
@@ -611,7 +611,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                             <span className="truncate">
                               {item.product_name} × {item.quantity}
                             </span>
-                            <span className="font-bold text-[#0F4C81] dark:text-sky-300 shrink-0">
+                            <span className="font-bold text-[#0284C7] dark:text-sky-300 shrink-0">
                               {formatNaira(Number(item.line_total))}
                             </span>
                           </li>
@@ -655,7 +655,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
           >
             <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#0F4C81]">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#0284C7]">
                   {storeName} — Packing Slip
                 </p>
                 <h2 className="text-2xl font-extrabold font-mono mt-0.5">
@@ -725,7 +725,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
 
             <div className="border-t border-slate-200 pt-3 flex items-center justify-between text-sm font-extrabold">
               <span>Order Total</span>
-              <span className="text-[#0F4C81]">
+              <span className="text-[#0284C7]">
                 {formatNaira(Number(slipOrder.total))}
               </span>
             </div>
@@ -734,7 +734,7 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F4C81] text-white text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white text-xs font-bold cursor-pointer"
               >
                 <Printer className="h-4 w-4" />
                 <span>Print Packing Slip</span>

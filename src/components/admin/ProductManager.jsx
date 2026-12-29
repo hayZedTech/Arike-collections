@@ -9,6 +9,7 @@ import {
   EyeOff,
   ImagePlus,
   Loader2,
+  MessageSquareHeart,
   Package,
   Plus,
   Search,
@@ -19,9 +20,10 @@ import {
   Zap,
 } from "lucide-react";
 import { toast } from "sonner";
-import { formatNaira } from "@/lib/utils";
+import { formatNaira, UNIT_LABELS } from "@/lib/utils";
 import { compressImageForUpload } from "@/lib/imageCompression";
 import { confirmAction } from "@/lib/swal";
+import { ReviewManager } from "@/components/admin/ReviewManager";
 import { SearchableCategorySelect } from "@/components/admin/SearchableCategorySelect";
 import { SearchableVariantPicker } from "@/components/admin/SearchableVariantPicker";
 import { ResponsiveMobileCard } from "@/components/admin/ResponsiveMobileCard";
@@ -41,10 +43,20 @@ const EMPTY_FORM = {
   is_featured: false,
   is_flash_deal: false,
   is_active: true,
+  sourcing: "in_stock",
+  lead_time: "",
+  unit_label: "Piece",
+  wholesale_min_qty: "",
+  wholesale_price: "",
 };
 
-export function ProductManager({ initialProducts, categories }) {
+export function ProductManager({
+  initialProducts,
+  categories,
+  initialReviews = [],
+}) {
   const [products, setProducts] = useState(initialProducts);
+  const [activeTab, setActiveTab] = useState("catalog");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const PAGE_SIZE = 10;
@@ -99,6 +111,17 @@ export function ProductManager({ initialProducts, categories }) {
       is_featured: Boolean(product.is_featured),
       is_flash_deal: Boolean(product.is_flash_deal),
       is_active: Boolean(product.is_active),
+      sourcing: product.market_meta?.sourcing || "in_stock",
+      lead_time: product.market_meta?.lead_time || "",
+      unit_label: product.market_meta?.unit_label || "Piece",
+      wholesale_min_qty:
+        product.market_meta?.wholesale_min_qty != null
+          ? String(product.market_meta.wholesale_min_qty)
+          : "",
+      wholesale_price:
+        product.market_meta?.wholesale_price != null
+          ? String(product.market_meta.wholesale_price)
+          : "",
     });
     setModalOpen(true);
   }
@@ -205,6 +228,17 @@ export function ProductManager({ initialProducts, categories }) {
       is_featured: form.is_featured,
       is_flash_deal: form.is_flash_deal,
       is_active: form.is_active,
+      market_meta: {
+        sourcing: form.sourcing || "in_stock",
+        lead_time: form.lead_time.trim(),
+        unit_label: form.unit_label || "Piece",
+        wholesale_min_qty: form.wholesale_min_qty
+          ? Number(form.wholesale_min_qty)
+          : null,
+        wholesale_price: form.wholesale_price
+          ? Number(form.wholesale_price)
+          : null,
+      },
     };
 
     try {
@@ -285,344 +319,397 @@ export function ProductManager({ initialProducts, categories }) {
     <div className="max-w-6xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0A2540] dark:text-white">
-            Products
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+            Products &amp; Reviews
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
-            Add, price, feature, or mark Flash Deals. Images auto-compress
-            safely under 4 MB.
+            Add, price, feature, or manage customer reviews from one clean view.
           </p>
         </div>
 
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] hover:bg-[#093258] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white text-sm font-semibold shadow-md shadow-sky-500/20 transition-all cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           <span>Add Product</span>
         </button>
       </div>
 
-      <div className="relative max-w-md">
-        <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            setPage(1);
-          }}
-          placeholder="Search products by name or department..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
-        />
+      {/* Sub-view Switcher */}
+      <div className="inline-flex p-1 rounded-2xl bg-sky-50 dark:bg-[#071124] border border-sky-200 dark:border-slate-800">
+        <button
+          type="button"
+          onClick={() => setActiveTab("catalog")}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            activeTab === "catalog"
+              ? "bg-[#0284C7] text-white shadow-xs"
+              : "text-slate-600 dark:text-slate-300 hover:text-[#0284C7]"
+          }`}
+        >
+          <Package className="h-3.5 w-3.5" />
+          <span>Catalog ({products.length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("reviews")}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            activeTab === "reviews"
+              ? "bg-[#0284C7] text-white shadow-xs"
+              : "text-slate-600 dark:text-slate-300 hover:text-[#0284C7]"
+          }`}
+        >
+          <MessageSquareHeart className="h-3.5 w-3.5" />
+          <span>Reviews ({initialReviews.length})</span>
+        </button>
       </div>
 
-      {filteredProducts.length === 0 ? (
-        <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 shadow-xs p-12 text-center">
-          <Package className="h-12 w-12 text-[#0F4C81]/40 mx-auto mb-3" />
-          <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
-            {search ? "No matching products" : "No products added yet"}
-          </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
-            Click &quot;Add Product&quot; to upload images to Cloudinary and
-            publish your first piece.
-          </p>
-        </div>
+      {activeTab === "reviews" ? (
+        <ReviewManager initialReviews={initialReviews} embedded />
       ) : (
         <>
-          <div className="hidden md:block bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-[#F8FBFF] dark:bg-[#071124] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-200">
-                  <tr>
-                    <th className="px-5 py-3.5">Product</th>
-                    <th className="px-5 py-3.5">Department</th>
-                    <th className="px-5 py-3.5">Price</th>
-                    <th className="px-5 py-3.5">Stock</th>
-                    <th className="px-5 py-3.5">Visibility &amp; Badges</th>
-                    <th className="px-5 py-3.5 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-blue-50 dark:divide-slate-800">
-                  {paginatedProducts.map((product) => (
-                    <tr
-                      key={product.id}
-                      className="hover:bg-[#F8FBFF] dark:hover:bg-slate-800/40"
-                    >
-                      <td className="px-5 py-3.5">
-                        <div className="flex items-center gap-3">
-                          <div className="relative h-12 w-12 rounded-xl bg-[#F4F8FF] dark:bg-slate-800 overflow-hidden shrink-0 border border-blue-100 dark:border-slate-700">
-                            {product.images?.[0]?.url ? (
-                              <Image
-                                src={product.images[0].url}
-                                alt={product.name}
-                                fill
-                                sizes="48px"
-                                className="object-contain p-0.5"
-                              />
-                            ) : (
-                              <div className="h-full w-full flex items-center justify-center text-slate-400">
-                                <Package className="h-5 w-5" />
+          <div className="relative max-w-md">
+            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+              placeholder="Search products by name or department..."
+              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
+            />
+          </div>
+
+          {filteredProducts.length === 0 ? (
+            <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 shadow-xs p-12 text-center">
+              <Package className="h-12 w-12 text-[#0284C7]/50 mx-auto mb-3" />
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                {search ? "No matching products" : "No products added yet"}
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                Click &quot;Add Product&quot; to upload images to Cloudinary and
+                publish your first piece.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="hidden md:block bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 shadow-xs overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-sky-50/70 dark:bg-[#071124] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-200">
+                      <tr>
+                        <th className="px-5 py-3.5">Product</th>
+                        <th className="px-5 py-3.5">Department</th>
+                        <th className="px-5 py-3.5">Price</th>
+                        <th className="px-5 py-3.5">Stock</th>
+                        <th className="px-5 py-3.5">Visibility &amp; Badges</th>
+                        <th className="px-5 py-3.5 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-sky-100 dark:divide-slate-800">
+                      {paginatedProducts.map((product) => (
+                        <tr
+                          key={product.id}
+                          className="hover:bg-sky-50/40 dark:hover:bg-slate-800/40"
+                        >
+                          <td className="px-5 py-3.5">
+                            <div className="flex items-center gap-3">
+                              <div className="relative h-12 w-12 rounded-xl bg-sky-50 dark:bg-slate-800 overflow-hidden shrink-0 border border-sky-100 dark:border-slate-700">
+                                {product.images?.[0]?.url ? (
+                                  <Image
+                                    src={product.images[0].url}
+                                    alt={product.name}
+                                    fill
+                                    sizes="48px"
+                                    className="object-contain p-0.5"
+                                  />
+                                ) : (
+                                  <div className="h-full w-full flex items-center justify-center text-slate-400">
+                                    <Package className="h-5 w-5" />
+                                  </div>
+                                )}
                               </div>
+                              <div className="min-w-0">
+                                <p className="font-bold text-slate-900 dark:text-white truncate max-w-xs">
+                                  {product.name}
+                                </p>
+                                {(product.market_meta?.sourcing ===
+                                  "china_preorder" ||
+                                  product.market_meta?.wholesale_min_qty >=
+                                    2) && (
+                                  <div className="flex flex-wrap gap-1 mt-0.5">
+                                    {product.market_meta?.sourcing ===
+                                      "china_preorder" && (
+                                      <span className="px-1.5 py-0.2 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-bold">
+                                        Pre-Order
+                                      </span>
+                                    )}
+                                    {product.market_meta?.wholesale_min_qty >=
+                                      2 && (
+                                      <span className="px-1.5 py-0.2 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold">
+                                        Bulk{" "}
+                                        {product.market_meta.wholesale_min_qty}+
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
+                                {(product.sizes?.length > 0 ||
+                                  product.colors?.length > 0) && (
+                                  <p className="text-[11px] text-slate-600 dark:text-slate-300 truncate max-w-xs">
+                                    {[
+                                      product.sizes?.length
+                                        ? `Sizes: ${product.sizes.join(", ")}`
+                                        : null,
+                                      product.colors?.length
+                                        ? `Colors: ${product.colors.join(", ")}`
+                                        : null,
+                                    ]
+                                      .filter(Boolean)
+                                      .join(" • ")}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          </td>
+                          <td className="px-5 py-3.5 text-slate-700 dark:text-slate-200">
+                            {product.category?.name || (
+                              <span className="text-slate-400">Other</span>
                             )}
-                          </div>
-                          <div className="min-w-0">
-                            <p className="font-bold text-[#0A2540] dark:text-white truncate max-w-xs">
-                              {product.name}
+                          </td>
+                          <td className="px-5 py-3.5">
+                            <p className="font-bold text-[#0284C7] dark:text-sky-300">
+                              {formatNaira(Number(product.price))}
                             </p>
-                            {(product.sizes?.length > 0 ||
-                              product.colors?.length > 0) && (
-                              <p className="text-[11px] text-slate-600 dark:text-slate-300 truncate max-w-xs">
-                                {[
-                                  product.sizes?.length
-                                    ? `Sizes: ${product.sizes.join(", ")}`
-                                    : null,
-                                  product.colors?.length
-                                    ? `Colors: ${product.colors.join(", ")}`
-                                    : null,
-                                ]
-                                  .filter(Boolean)
-                                  .join(" • ")}
+                            {product.compare_at_price && (
+                              <p className="text-xs text-slate-400 line-through">
+                                {formatNaira(Number(product.compare_at_price))}
                               </p>
                             )}
+                          </td>
+                          <td className="px-5 py-3.5">
+                            <span
+                              className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
+                                product.stock <= 0
+                                  ? "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                                  : product.stock <= 3
+                                    ? "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                                    : "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                              }`}
+                            >
+                              {product.stock}
+                            </span>
+                          </td>
+                          <td className="px-5 py-3.5">
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleQuickToggle(product, "is_active")
+                                }
+                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer ${
+                                  product.is_active
+                                    ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200"
+                                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200"
+                                }`}
+                              >
+                                {product.is_active ? (
+                                  <Eye className="h-3 w-3" />
+                                ) : (
+                                  <EyeOff className="h-3 w-3" />
+                                )}
+                                {product.is_active ? "Active" : "Draft"}
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleQuickToggle(product, "is_featured")
+                                }
+                                title="Toggle Featured"
+                                className={`p-1.5 rounded-full border cursor-pointer ${
+                                  product.is_featured
+                                    ? "bg-amber-50 dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-200"
+                                    : "bg-white dark:bg-slate-800 text-slate-300 border-sky-100 dark:border-slate-700 hover:text-amber-500"
+                                }`}
+                              >
+                                <Star
+                                  className="h-3.5 w-3.5"
+                                  fill={
+                                    product.is_featured ? "currentColor" : "none"
+                                  }
+                                />
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleQuickToggle(product, "is_flash_deal")
+                                }
+                                title="Toggle Flash Deal"
+                                className={`p-1.5 rounded-full border cursor-pointer ${
+                                  product.is_flash_deal
+                                    ? "bg-sky-50 dark:bg-[#0284C7]/25 text-[#0284C7] dark:text-sky-300 border-sky-200"
+                                    : "bg-white dark:bg-slate-800 text-slate-300 border-sky-100 dark:border-slate-700 hover:text-[#0284C7]"
+                                }`}
+                              >
+                                <Zap
+                                  className="h-3.5 w-3.5"
+                                  fill={
+                                    product.is_flash_deal ? "currentColor" : "none"
+                                  }
+                                />
+                              </button>
+                            </div>
+                          </td>
+                          <td className="px-5 py-3.5 text-right">
+                            <div className="inline-flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => openEditModal(product)}
+                                className="p-2 rounded-lg text-slate-600 dark:text-slate-200 hover:text-[#0284C7] hover:bg-sky-50 dark:hover:bg-slate-800 cursor-pointer"
+                                aria-label="Edit product"
+                              >
+                                <Edit3 className="h-4 w-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(product)}
+                                className="p-2 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer"
+                                aria-label="Delete product"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="md:hidden space-y-3">
+                {paginatedProducts.map((product) => (
+                  <ResponsiveMobileCard
+                    key={product.id}
+                    avatar={
+                      <div className="relative h-11 w-11 rounded-xl bg-sky-50 dark:bg-slate-800 overflow-hidden border border-sky-100 dark:border-slate-700">
+                        {product.images?.[0]?.url ? (
+                          <Image
+                            src={product.images[0].url}
+                            alt={product.name}
+                            fill
+                            sizes="44px"
+                            className="object-contain p-0.5"
+                          />
+                        ) : (
+                          <div className="h-full w-full flex items-center justify-center text-slate-400">
+                            <Package className="h-5 w-5" />
                           </div>
-                        </div>
-                      </td>
-                      <td className="px-5 py-3.5 text-slate-700 dark:text-slate-200">
-                        {product.category?.name || (
-                          <span className="text-slate-400">Other</span>
                         )}
-                      </td>
-                      <td className="px-5 py-3.5">
-                        <p className="font-bold text-[#0F4C81] dark:text-sky-300">
-                          {formatNaira(Number(product.price))}
-                        </p>
-                        {product.compare_at_price && (
-                          <p className="text-xs text-slate-400 line-through">
-                            {formatNaira(Number(product.compare_at_price))}
-                          </p>
-                        )}
-                      </td>
-                      <td className="px-5 py-3.5">
-                        <span
-                          className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                            product.stock <= 0
-                              ? "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300"
-                              : product.stock <= 3
-                                ? "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                                : "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                      </div>
+                    }
+                    title={product.name}
+                    subtitle={`/${product.slug}`}
+                    badge={
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
+                          product.is_active
+                            ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200"
+                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200"
+                        }`}
+                      >
+                        {product.is_active ? "Active" : "Draft"}
+                      </span>
+                    }
+                    rows={[
+                      {
+                        label: "Department",
+                        value: product.category?.name || "Other",
+                      },
+                      {
+                        label: "Price",
+                        value: (
+                          <span className="text-[#0284C7] dark:text-sky-300">
+                            {formatNaira(Number(product.price))}
+                          </span>
+                        ),
+                      },
+                      {
+                        label: "Stock",
+                        value: `${product.stock} unit${product.stock === 1 ? "" : "s"}`,
+                      },
+                    ]}
+                    actions={
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleQuickToggle(product, "is_active")}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-sky-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-100 cursor-pointer"
+                        >
+                          {product.is_active ? "Hide" : "Publish"}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleQuickToggle(product, "is_flash_deal")}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
+                            product.is_flash_deal
+                              ? "bg-sky-50 text-[#0284C7] border-sky-200"
+                              : "border-sky-200 text-slate-600 dark:text-slate-200"
                           }`}
                         >
-                          {product.stock}
-                        </span>
-                      </td>
-                      <td className="px-5 py-3.5">
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleQuickToggle(product, "is_active")
-                            }
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer ${
-                              product.is_active
-                                ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200"
-                                : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200"
-                            }`}
-                          >
-                            {product.is_active ? (
-                              <Eye className="h-3 w-3" />
-                            ) : (
-                              <EyeOff className="h-3 w-3" />
-                            )}
-                            {product.is_active ? "Active" : "Draft"}
-                          </button>
+                          <Zap className="h-3.5 w-3.5" />
+                          <span>Deal</span>
+                        </button>
 
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleQuickToggle(product, "is_featured")
-                            }
-                            title="Toggle Featured"
-                            className={`p-1.5 rounded-full border cursor-pointer ${
-                              product.is_featured
-                                ? "bg-amber-50 dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-200"
-                                : "bg-white dark:bg-slate-800 text-slate-300 border-blue-100 dark:border-slate-700 hover:text-amber-500"
-                            }`}
-                          >
-                            <Star
-                              className="h-3.5 w-3.5"
-                              fill={
-                                product.is_featured ? "currentColor" : "none"
-                              }
-                            />
-                          </button>
+                        <button
+                          type="button"
+                          onClick={() => openEditModal(product)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-50 dark:bg-[#0284C7]/20 text-[#0284C7] dark:text-sky-200 text-xs font-bold cursor-pointer"
+                        >
+                          <Edit3 className="h-3.5 w-3.5" />
+                          <span>Edit</span>
+                        </button>
 
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleQuickToggle(product, "is_flash_deal")
-                            }
-                            title="Toggle Flash Deal"
-                            className={`p-1.5 rounded-full border cursor-pointer ${
-                              product.is_flash_deal
-                                ? "bg-[#F0F6FF] dark:bg-[#1D4ED8]/25 text-[#1D4ED8] dark:text-sky-300 border-blue-200"
-                                : "bg-white dark:bg-slate-800 text-slate-300 border-blue-100 dark:border-slate-700 hover:text-[#1D4ED8]"
-                            }`}
-                          >
-                            <Zap
-                              className="h-3.5 w-3.5"
-                              fill={
-                                product.is_flash_deal ? "currentColor" : "none"
-                              }
-                            />
-                          </button>
-                        </div>
-                      </td>
-                      <td className="px-5 py-3.5 text-right">
-                        <div className="inline-flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => openEditModal(product)}
-                            className="p-2 rounded-lg text-slate-600 dark:text-slate-200 hover:text-[#0F4C81] hover:bg-[#F0F6FF] dark:hover:bg-slate-800 cursor-pointer"
-                            aria-label="Edit product"
-                          >
-                            <Edit3 className="h-4 w-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDelete(product)}
-                            className="p-2 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer"
-                            aria-label="Delete product"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(product)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 text-xs font-bold cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </>
+                    }
+                  />
+                ))}
+              </div>
 
-          <div className="md:hidden space-y-3">
-            {paginatedProducts.map((product) => (
-              <ResponsiveMobileCard
-                key={product.id}
-                avatar={
-                  <div className="relative h-11 w-11 rounded-xl bg-[#F4F8FF] dark:bg-slate-800 overflow-hidden border border-blue-100 dark:border-slate-700">
-                    {product.images?.[0]?.url ? (
-                      <Image
-                        src={product.images[0].url}
-                        alt={product.name}
-                        fill
-                        sizes="44px"
-                        className="object-contain p-0.5"
-                      />
-                    ) : (
-                      <div className="h-full w-full flex items-center justify-center text-slate-400">
-                        <Package className="h-5 w-5" />
-                      </div>
-                    )}
-                  </div>
-                }
-                title={product.name}
-                subtitle={`/${product.slug}`}
-                badge={
-                  <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
-                      product.is_active
-                        ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200"
-                        : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200"
-                    }`}
-                  >
-                    {product.is_active ? "Active" : "Draft"}
-                  </span>
-                }
-                rows={[
-                  {
-                    label: "Department",
-                    value: product.category?.name || "Other",
-                  },
-                  {
-                    label: "Price",
-                    value: (
-                      <span className="text-[#0F4C81] dark:text-sky-300">
-                        {formatNaira(Number(product.price))}
-                      </span>
-                    ),
-                  },
-                  {
-                    label: "Stock",
-                    value: `${product.stock} unit${product.stock === 1 ? "" : "s"}`,
-                  },
-                ]}
-                actions={
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => handleQuickToggle(product, "is_active")}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-blue-100 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-100 cursor-pointer"
-                    >
-                      {product.is_active ? "Hide" : "Publish"}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleQuickToggle(product, "is_flash_deal")}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
-                        product.is_flash_deal
-                          ? "bg-[#F0F6FF] text-[#1D4ED8] border-blue-200"
-                          : "border-blue-100 text-slate-600 dark:text-slate-200"
-                      }`}
-                    >
-                      <Zap className="h-3.5 w-3.5" />
-                      <span>Deal</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => openEditModal(product)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 text-[#0F4C81] dark:text-sky-200 text-xs font-bold cursor-pointer"
-                    >
-                      <Edit3 className="h-3.5 w-3.5" />
-                      <span>Edit</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(product)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 text-xs font-bold cursor-pointer"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </>
-                }
+              <TablePagination
+                currentPage={safePage}
+                totalItems={filteredProducts.length}
+                pageSize={PAGE_SIZE}
+                onPageChange={setPage}
               />
-            ))}
-          </div>
-
-          <TablePagination
-            currentPage={safePage}
-            totalItems={filteredProducts.length}
-            pageSize={PAGE_SIZE}
-            onPageChange={setPage}
-          />
+            </>
+          )}
         </>
       )}
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/70 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
-            <div className="px-6 py-4 border-b border-blue-100 dark:border-slate-800 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#0A2540] dark:text-white">
+          <div className="bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div className="px-6 py-4 border-b border-sky-100 dark:border-slate-800 flex items-center justify-between">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 {form.id ? "Edit Product" : "Add New Product"}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-2 rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-2 rounded-full text-slate-500 hover:bg-sky-50 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -634,7 +721,7 @@ export function ProductManager({ initialProducts, categories }) {
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="block text-sm font-bold text-[#0A2540] dark:text-white">
+                  <label className="block text-sm font-bold text-slate-900 dark:text-white">
                     Product Images (Cloudinary)
                   </label>
                   <span className="text-[11px] font-medium text-slate-500 dark:text-slate-300">
@@ -645,7 +732,7 @@ export function ProductManager({ initialProducts, categories }) {
                   {form.images.map((img, idx) => (
                     <div
                       key={img.public_id || img.url}
-                      className="relative aspect-square rounded-2xl overflow-hidden border border-blue-100 dark:border-slate-700 group"
+                      className="relative aspect-square rounded-2xl overflow-hidden border border-sky-100 dark:border-slate-700 group"
                     >
                       <Image
                         src={img.url}
@@ -655,7 +742,7 @@ export function ProductManager({ initialProducts, categories }) {
                         className="object-contain p-1"
                       />
                       {idx === 0 && (
-                        <span className="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#0F4C81] text-white text-[10px] font-bold">
+                        <span className="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#0284C7] text-white text-[10px] font-bold">
                           Primary
                         </span>
                       )}
@@ -665,7 +752,7 @@ export function ProductManager({ initialProducts, categories }) {
                             type="button"
                             onClick={() => makePrimaryImage(idx)}
                             title="Make primary image"
-                            className="p-1 rounded-full bg-white/90 text-[#0F4C81] hover:bg-white shadow-xs cursor-pointer"
+                            className="p-1 rounded-full bg-white/90 text-[#0284C7] hover:bg-white shadow-xs cursor-pointer"
                           >
                             <Check className="h-3 w-3" />
                           </button>
@@ -682,17 +769,17 @@ export function ProductManager({ initialProducts, categories }) {
                     </div>
                   ))}
 
-                  <label className="aspect-square rounded-2xl border-2 border-dashed border-blue-200 dark:border-slate-600 hover:border-[#0F4C81] hover:bg-[#F4F8FF] dark:hover:bg-slate-800/50 flex flex-col items-center justify-center text-center p-2 cursor-pointer transition-colors">
+                  <label className="aspect-square rounded-2xl border-2 border-dashed border-sky-200 dark:border-slate-600 hover:border-[#0284C7] hover:bg-sky-50/50 dark:hover:bg-slate-800/50 flex flex-col items-center justify-center text-center p-2 cursor-pointer transition-colors">
                     {uploading ? (
                       <>
-                        <Loader2 className="h-6 w-6 text-[#0F4C81] dark:text-sky-300 animate-spin mb-1" />
+                        <Loader2 className="h-6 w-6 text-[#0284C7] dark:text-sky-300 animate-spin mb-1" />
                         <span className="text-[10px] font-semibold text-slate-600 dark:text-slate-200">
                           Optimizing...
                         </span>
                       </>
                     ) : (
                       <>
-                        <ImagePlus className="h-6 w-6 text-[#0F4C81] dark:text-sky-300 mb-1" />
+                        <ImagePlus className="h-6 w-6 text-[#0284C7] dark:text-sky-300 mb-1" />
                         <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-200">
                           Upload
                         </span>
@@ -722,8 +809,8 @@ export function ProductManager({ initialProducts, categories }) {
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, name: e.target.value }))
                     }
-                    placeholder="e.g. Classic Sapphire Tote Bag"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                    placeholder="e.g. Classic Sky Tote Bag"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                   />
                 </div>
 
@@ -755,7 +842,7 @@ export function ProductManager({ initialProducts, categories }) {
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, stock: e.target.value }))
                     }
-                    className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                   />
                 </div>
 
@@ -773,7 +860,7 @@ export function ProductManager({ initialProducts, categories }) {
                       setForm((prev) => ({ ...prev, price: e.target.value }))
                     }
                     placeholder="e.g. 25000"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                   />
                 </div>
 
@@ -793,7 +880,7 @@ export function ProductManager({ initialProducts, categories }) {
                       }))
                     }
                     placeholder="e.g. 32000"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                   />
                 </div>
               </div>
@@ -812,11 +899,11 @@ export function ProductManager({ initialProducts, categories }) {
                     }))
                   }
                   placeholder="Highlight quality, materials, dimensions, or usage details..."
-                  className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-blue-50 dark:border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-sky-100 dark:border-slate-800">
                 <SearchableVariantPicker
                   mode="sizes"
                   label="Sizes"
@@ -836,6 +923,123 @@ export function ProductManager({ initialProducts, categories }) {
                 />
               </div>
 
+              <div className="rounded-2xl bg-sky-50/50 dark:bg-[#071124] border border-sky-100 dark:border-slate-800 p-4 space-y-3.5">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-sky-300">
+                    Import Sourcing &amp; Wholesale Pricing (Optional)
+                  </p>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
+                    Ideal for direct China imports, pre-order items, or bulk /
+                    dozen discounts.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                      Availability Mode
+                    </label>
+                    <select
+                      value={form.sourcing}
+                      onChange={(e) =>
+                        setForm((prev) => ({ ...prev, sourcing: e.target.value }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-semibold focus:outline-none focus:border-[#0284C7]"
+                    >
+                      <option value="in_stock">Ready Stock (Ships Fast)</option>
+                      <option value="china_preorder">
+                        Pre-Order (China Direct)
+                      </option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                      Selling Unit
+                    </label>
+                    <select
+                      value={form.unit_label}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          unit_label: e.target.value,
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-semibold focus:outline-none focus:border-[#0284C7]"
+                    >
+                      {UNIT_LABELS.map((u) => (
+                        <option key={u} value={u}>
+                          Per {u}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                      Delivery ETA (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={form.lead_time}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          lead_time: e.target.value,
+                        }))
+                      }
+                      placeholder={
+                        form.sourcing === "china_preorder"
+                          ? "e.g. 7–14 Days"
+                          : "e.g. Same / Next Day"
+                      }
+                      className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-[#0284C7]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                      Wholesale / Bulk Min Qty (Optional)
+                    </label>
+                    <input
+                      type="number"
+                      min={2}
+                      value={form.wholesale_min_qty}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          wholesale_min_qty: e.target.value,
+                        }))
+                      }
+                      placeholder="e.g. 6"
+                      className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-[#0284C7]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                      Wholesale Unit Price (₦, Optional)
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      step="any"
+                      value={form.wholesale_price}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          wholesale_price: e.target.value,
+                        }))
+                      }
+                      placeholder="Discounted price per unit"
+                      className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs focus:outline-none focus:border-[#0284C7]"
+                    />
+                  </div>
+                </div>
+              </div>
+
               <div className="flex flex-wrap gap-6 pt-2">
                 <label className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-100 cursor-pointer">
                   <input
@@ -847,7 +1051,7 @@ export function ProductManager({ initialProducts, categories }) {
                         is_active: e.target.checked,
                       }))
                     }
-                    className="rounded border-slate-300 text-[#0F4C81]"
+                    className="rounded border-slate-300 text-[#0284C7]"
                   />
                   <span>Active (live in store)</span>
                 </label>
@@ -862,7 +1066,7 @@ export function ProductManager({ initialProducts, categories }) {
                         is_featured: e.target.checked,
                       }))
                     }
-                    className="rounded border-slate-300 text-[#0F4C81]"
+                    className="rounded border-slate-300 text-[#0284C7]"
                   />
                   <Sparkles className="h-4 w-4 text-amber-400" />
                   <span>Featured</span>
@@ -878,25 +1082,25 @@ export function ProductManager({ initialProducts, categories }) {
                         is_flash_deal: e.target.checked,
                       }))
                     }
-                    className="rounded border-slate-300 text-[#1D4ED8]"
+                    className="rounded border-slate-300 text-[#0284C7]"
                   />
-                  <Zap className="h-4 w-4 text-[#1D4ED8]" />
+                  <Zap className="h-4 w-4 text-[#0284C7]" />
                   <span>Flash Deal</span>
                 </label>
               </div>
 
-              <div className="pt-4 border-t border-blue-50 dark:border-slate-800 flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-sky-100 dark:border-slate-800 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-5 py-2.5 rounded-full border border-blue-100 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-200 cursor-pointer"
+                  className="px-5 py-2.5 rounded-full border border-sky-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-200 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving || uploading}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] hover:bg-[#093258] disabled:opacity-60 text-white text-sm font-bold cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] disabled:opacity-60 text-white text-sm font-bold shadow-md shadow-sky-500/20 cursor-pointer"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{form.id ? "Save Changes" : "Create Product"}</span>

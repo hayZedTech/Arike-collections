@@ -5,7 +5,12 @@ import {
   requireAdminUser,
 } from "@/lib/supabase/server";
 import { deleteImageFromCloudinary } from "@/lib/cloudinary";
-import { slugify } from "@/lib/utils";
+import { resolveProductMeta, slugify } from "@/lib/utils";
+import {
+  getStoreSettings,
+  removeProductMarketMeta,
+  upsertProductMarketMeta,
+} from "@/lib/data";
 
 export async function GET(_request, context) {
   const { id } = await context.params;
@@ -131,8 +136,21 @@ export async function PATCH(request, context) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
 
+    let marketMeta = null;
+    if (body.market_meta !== undefined) {
+      marketMeta = await upsertProductMarketMeta(
+        supabase,
+        data.id,
+        body.market_meta
+      );
+    } else {
+      const settings = await getStoreSettings();
+      marketMeta = resolveProductMeta(settings?.product_meta?.[data.id]);
+    }
+
     revalidateTag("products", { expire: 0 });
-    return NextResponse.json({ product: data });
+    revalidateTag("settings", { expire: 0 });
+    return NextResponse.json({ product: { ...data, market_meta: marketMeta } });
   } catch (err) {
     const message =
       err instanceof Error ? err.message : "Failed to update product.";
@@ -174,6 +192,8 @@ export async function DELETE(_request, context) {
     );
   }
 
+  await removeProductMarketMeta(supabase, id);
   revalidateTag("products", { expire: 0 });
+  revalidateTag("settings", { expire: 0 });
   return NextResponse.json({ deleted: true });
 }

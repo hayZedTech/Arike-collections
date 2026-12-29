@@ -74,7 +74,7 @@ export function SearchableCategorySelect({
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="w-full px-3.5 py-2.5 rounded-xl border border-blue-100 dark:border-slate-700 bg-white dark:bg-[#071124] text-left text-sm flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30 cursor-pointer"
+        className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 dark:border-slate-700 bg-white dark:bg-[#071124] text-left text-sm flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7] cursor-pointer"
       >
         <span className="flex items-center gap-2 min-w-0">
           {selectedCategory ? (
@@ -82,9 +82,9 @@ export function SearchableCategorySelect({
               <CategoryIcon
                 slug={selectedCategory.slug}
                 name={selectedCategory.name}
-                className="h-4 w-4 text-[#0F4C81] dark:text-sky-300 shrink-0"
+                className="h-4 w-4 text-[#0284C7] dark:text-sky-300 shrink-0"
               />
-              <span className="font-medium text-[#0A2540] dark:text-white truncate">
+              <span className="font-medium text-slate-900 dark:text-white truncate">
                 {selectedCategory.name}
               </span>
             </>
@@ -128,8 +128,8 @@ export function SearchableCategorySelect({
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 mt-1.5 z-50 rounded-2xl bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 shadow-xl overflow-hidden">
-          <div className="p-2.5 border-b border-blue-50 dark:border-slate-800 bg-[#F8FBFF] dark:bg-[#071124]">
+        <div className="absolute left-0 right-0 mt-1.5 z-50 rounded-2xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 shadow-xl overflow-hidden">
+          <div className="p-2.5 border-b border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-[#071124]">
             <div className="relative">
               <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -138,7 +138,7 @@ export function SearchableCategorySelect({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search department..."
-                className="w-full pl-8 pr-7 py-2 rounded-xl bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white placeholder:text-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                className="w-full pl-8 pr-7 py-2 rounded-xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
               />
               {query && (
                 <button
@@ -162,15 +162,15 @@ export function SearchableCategorySelect({
                     onClick={() => handleSelect(cat.id)}
                     className={`w-full px-3 py-2 rounded-xl text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                       isSelected
-                        ? "bg-[#F0F6FF] dark:bg-[#1D4ED8]/25 text-[#0F4C81] dark:text-sky-200 font-semibold"
-                        : "text-slate-800 dark:text-slate-100 hover:bg-[#F8FBFF] dark:hover:bg-slate-800/70"
+                        ? "bg-sky-50 dark:bg-[#0284C7]/25 text-[#0284C7] dark:text-sky-200 font-semibold"
+                        : "text-slate-800 dark:text-slate-100 hover:bg-sky-50/50 dark:hover:bg-slate-800/70"
                     }`}
                   >
                     <span className="flex items-center gap-2 min-w-0">
                       <CategoryIcon
                         slug={cat.slug}
                         name={cat.name}
-                        className="h-4 w-4 text-[#0F4C81] dark:text-sky-300 shrink-0"
+                        className="h-4 w-4 text-[#0284C7] dark:text-sky-300 shrink-0"
                       />
                       <span className="truncate">{cat.name}</span>
                     </span>
@@ -181,14 +181,14 @@ export function SearchableCategorySelect({
             })}
 
             {showOtherOption && (
-              <li className="pt-1 mt-1 border-t border-blue-50 dark:border-slate-800">
+              <li className="pt-1 mt-1 border-t border-sky-100 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => handleSelect("")}
                   className={`w-full px-3 py-2 rounded-xl text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                     !value
-                      ? "bg-[#F0F6FF] dark:bg-[#1D4ED8]/25 text-[#0F4C81] dark:text-sky-200 font-semibold"
-                      : "text-slate-700 dark:text-slate-200 hover:bg-[#F8FBFF] dark:hover:bg-slate-800/70"
+                      ? "bg-sky-50 dark:bg-[#0284C7]/25 text-[#0284C7] dark:text-sky-200 font-semibold"
+                      : "text-slate-700 dark:text-slate-200 hover:bg-sky-50/50 dark:hover:bg-slate-800/70"
                   }`}
                 >
                   <span className="flex items-center gap-2">

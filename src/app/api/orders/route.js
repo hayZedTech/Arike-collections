@@ -7,7 +7,11 @@ import {
 } from "@/lib/supabase/server";
 import { getStoreSettings } from "@/lib/data";
 import { sendNewOrderEmails } from "@/lib/email";
-import { computeDeliveryFee, computePromoDiscount } from "@/lib/utils";
+import {
+  computeDeliveryFee,
+  computePromoDiscount,
+  getEffectiveUnitPrice,
+} from "@/lib/utils";
 
 export async function GET() {
   const { user, error: authError } = await requireAdminUser();
@@ -52,8 +56,14 @@ export async function POST(request) {
       : null;
     const deliveryMethod =
       body.delivery_method === "pickup" ? "pickup" : "delivery";
+    const deliveryCountry =
+      String(body.delivery_country || "Nigeria").trim() || "Nigeria";
+    const deliveryCity = String(body.delivery_city || "").trim();
     const deliveryAddress = String(body.delivery_address || "").trim();
     const deliveryState = String(body.delivery_state || "").trim();
+    const preferredCurrency = String(body.preferred_currency || "NGN")
+      .trim()
+      .toUpperCase();
     const notes = body.notes ? String(body.notes).trim() : null;
     const rawPromoCode = String(body.promo_code || "").trim().toUpperCase();
     const items = Array.isArray(body.items) ? body.items : [];
@@ -65,12 +75,20 @@ export async function POST(request) {
       );
     }
 
+    const isInternational =
+      deliveryMethod === "delivery" &&
+      deliveryCountry.toLowerCase() !== "nigeria";
+
     if (
       deliveryMethod === "delivery" &&
-      (!deliveryAddress || !deliveryState)
+      (!deliveryAddress || (isInternational ? !deliveryCountry : !deliveryState))
     ) {
       return NextResponse.json(
-        { error: "Please enter your delivery address and state." },
+        {
+          error: isInternational
+            ? "Please enter your delivery country and street address."
+            : "Please enter your delivery address and state.",
+        },
         { status: 400 }
       );
     }
@@ -98,6 +116,7 @@ export async function POST(request) {
       );
     }
 
+    const settings = await getStoreSettings();
     const productMap = new Map(dbProducts.map((p) => [p.id, p]));
     const validatedItems = [];
     let subtotal = 0;
@@ -124,7 +143,11 @@ export async function POST(request) {
         );
       }
 
-      const unitPrice = Number(dbProduct.price);
+      const marketMeta = settings?.product_meta?.[dbProduct.id];
+      const unitPrice = getEffectiveUnitPrice(
+        { price: dbProduct.price, market_meta: marketMeta },
+        qty
+      );
       const lineTotal = unitPrice * qty;
       subtotal += lineTotal;
 
@@ -141,8 +164,6 @@ export async function POST(request) {
         line_total: lineTotal,
       });
     }
-
-    const settings = await getStoreSettings();
 
     if (deliveryMethod === "pickup" && !settings.pickup_enabled) {
       return NextResponse.json(
@@ -172,26 +193,38 @@ export async function POST(request) {
       discountAmount = promoResult.discount;
     }
 
-    // Server-side delivery fee calculation
-    let zone = null;
-    if (deliveryMethod === "delivery" && deliveryState) {
-      const { data: zoneRow } = await supabase
-        .from("delivery_zones")
-        .select("*")
-        .eq("state", deliveryState)
-        .eq("is_active", true)
-        .maybeSingle();
-      zone = zoneRow;
+    const discountedSubtotal = Math.max(0, subtotal - discountAmount);
+
+    // Server-side delivery fee calculation (Nigeria zones vs International)
+    let deliveryFee = 0;
+    if (deliveryMethod === "delivery") {
+      if (isInternational) {
+        const threshold = Number(settings.free_shipping_threshold || 0);
+        const intlFee = Number(settings.global_config?.intl_shipping_fee || 0);
+        deliveryFee =
+          threshold > 0 && discountedSubtotal >= threshold ? 0 : Math.max(0, intlFee);
+      } else {
+        let zone = null;
+        if (deliveryState) {
+          const { data: zoneRow } = await supabase
+            .from("delivery_zones")
+            .select("*")
+            .eq("state", deliveryState)
+            .eq("is_active", true)
+            .maybeSingle();
+          zone = zoneRow;
+        }
+        const computed = computeDeliveryFee({
+          deliveryMethod,
+          zone,
+          settings,
+          subtotal: discountedSubtotal,
+        });
+        deliveryFee = computed.fee;
+      }
     }
 
-    const { fee: deliveryFee } = computeDeliveryFee({
-      deliveryMethod,
-      zone,
-      settings,
-      subtotal: Math.max(0, subtotal - discountAmount),
-    });
-
-    const total = Math.max(0, subtotal - discountAmount + deliveryFee);
+    const total = Math.max(0, discountedSubtotal + deliveryFee);
 
     const randomPart = Math.floor(100000 + Math.random() * 900000);
     const orderNumber = `AC-${randomPart}`;
@@ -203,7 +236,18 @@ export async function POST(request) {
           "Store Pickup"
         : deliveryAddress;
     const resolvedState =
-      deliveryMethod === "pickup" ? "Store Pickup" : deliveryState;
+      deliveryMethod === "pickup"
+        ? "Store Pickup"
+        : isInternational
+          ? deliveryCity
+            ? `${deliveryCountry} — ${deliveryCity}`
+            : deliveryCountry
+          : deliveryState;
+
+    const noteWithCurrency =
+      preferredCurrency && preferredCurrency !== "NGN"
+        ? [notes, `[Viewed in ${preferredCurrency}]`].filter(Boolean).join(" • ")
+        : notes;
 
     const { data: createdOrder, error: orderError } = await supabase
       .from("orders")
@@ -215,7 +259,7 @@ export async function POST(request) {
         delivery_method: deliveryMethod,
         delivery_address: resolvedAddress,
         delivery_state: resolvedState,
-        notes,
+        notes: noteWithCurrency,
         promo_code: appliedPromo ? appliedPromo.code : null,
         discount_amount: discountAmount,
         delivery_fee: deliveryFee,

@@ -181,13 +181,13 @@ export function PromotionsAndDeliveryManager({
   }
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30";
+    "w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]";
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0A2540] dark:text-white">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
             Promos &amp; Shipping Rates
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -200,7 +200,7 @@ export function PromotionsAndDeliveryManager({
           <button
             type="button"
             onClick={() => setPromoModalOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] hover:bg-[#093258] text-white text-sm font-semibold shadow-sm cursor-pointer self-start sm:self-auto"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white text-sm font-semibold shadow-md shadow-sky-500/20 cursor-pointer self-start sm:self-auto"
           >
             <Plus className="h-4 w-4" />
             <span>New Promo Code</span>
@@ -215,8 +215,8 @@ export function PromotionsAndDeliveryManager({
           onClick={() => setTab("promos")}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer ${
             tab === "promos"
-              ? "bg-[#0F4C81] dark:bg-[#1D4ED8] text-white"
-              : "bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+              ? "bg-[#0284C7] text-white shadow-xs shadow-sky-500/20"
+              : "bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0284C7]"
           }`}
         >
           <Tag className="h-4 w-4" />
@@ -228,8 +228,8 @@ export function PromotionsAndDeliveryManager({
           onClick={() => setTab("zones")}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer ${
             tab === "zones"
-              ? "bg-[#0F4C81] dark:bg-[#1D4ED8] text-white"
-              : "bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+              ? "bg-[#0284C7] text-white shadow-xs shadow-sky-500/20"
+              : "bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0284C7]"
           }`}
         >
           <Truck className="h-4 w-4" />
@@ -239,9 +239,9 @@ export function PromotionsAndDeliveryManager({
 
       {tab === "promos" ? (
         promos.length === 0 ? (
-          <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-blue-200 dark:border-slate-700 p-12 text-center space-y-3">
-            <Tag className="h-11 w-11 text-[#0F4C81]/40 mx-auto" />
-            <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
+          <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-sky-200 dark:border-slate-700 p-12 text-center space-y-3">
+            <Tag className="h-11 w-11 text-[#0284C7]/50 mx-auto" />
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               No promo codes yet
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
@@ -254,14 +254,14 @@ export function PromotionsAndDeliveryManager({
             {promos.map((promo) => (
               <div
                 key={promo.id}
-                className="bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 p-5 flex flex-col gap-3 shadow-xs"
+                className="bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 p-5 flex flex-col gap-3 shadow-xs"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="inline-block px-3 py-1 rounded-lg bg-[#F0F6FF] dark:bg-[#1D4ED8]/25 text-[#0F4C81] dark:text-sky-200 font-mono font-extrabold text-sm border border-blue-100 dark:border-sky-500/30">
+                    <span className="inline-block px-3 py-1 rounded-lg bg-sky-50 dark:bg-[#0284C7]/25 text-[#0284C7] dark:text-sky-200 font-mono font-extrabold text-sm border border-sky-200 dark:border-sky-500/30">
                       {promo.code}
                     </span>
-                    <p className="text-base font-bold text-[#0A2540] dark:text-white mt-2">
+                    <p className="text-base font-bold text-slate-900 dark:text-white mt-2">
                       {promo.discount_type === "percentage"
                         ? `${promo.discount_value}% OFF`
                         : `${formatNaira(Number(promo.discount_value))} OFF`}
@@ -286,7 +286,7 @@ export function PromotionsAndDeliveryManager({
                   </button>
                 </div>
 
-                <div className="text-xs text-slate-600 dark:text-slate-300 flex flex-wrap gap-x-4 gap-y-1 pt-2 border-t border-blue-50 dark:border-slate-800">
+                <div className="text-xs text-slate-600 dark:text-slate-300 flex flex-wrap gap-x-4 gap-y-1 pt-2 border-t border-sky-100 dark:border-slate-800">
                   <span>
                     Min spend: {formatNaira(Number(promo.min_order_amount || 0))}
                   </span>
@@ -319,10 +319,10 @@ export function PromotionsAndDeliveryManager({
       ) : (
         <div className="space-y-4">
           {zones.length === 0 ? (
-            <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-blue-200 dark:border-slate-700 p-12 text-center space-y-4">
-              <Truck className="h-11 w-11 text-[#0F4C81]/40 mx-auto" />
+            <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-sky-200 dark:border-slate-700 p-12 text-center space-y-4">
+              <Truck className="h-11 w-11 text-[#0284C7]/50 mx-auto" />
               <div>
-                <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">
                   No delivery zones loaded yet
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-md mx-auto">
@@ -334,7 +334,7 @@ export function PromotionsAndDeliveryManager({
                 type="button"
                 disabled={seedingZones}
                 onClick={handleSeedStates}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] text-white text-sm font-bold cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] text-white text-sm font-bold shadow-md shadow-sky-500/20 cursor-pointer"
               >
                 {seedingZones ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -345,10 +345,10 @@ export function PromotionsAndDeliveryManager({
               </button>
             </div>
           ) : (
-            <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 shadow-xs overflow-hidden">
+            <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 shadow-xs overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-[#F8FBFF] dark:bg-[#071124] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-200">
+                  <thead className="bg-sky-50/70 dark:bg-[#071124] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-200">
                     <tr>
                       <th className="px-5 py-3">State</th>
                       <th className="px-5 py-3">Delivery Fee (₦)</th>
@@ -357,12 +357,12 @@ export function PromotionsAndDeliveryManager({
                       <th className="px-5 py-3 text-right">Save</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-blue-50 dark:divide-slate-800">
+                  <tbody className="divide-y divide-sky-100 dark:divide-slate-800">
                     {zones.map((zone) => {
                       const dirty = Boolean(zoneEdits[zone.id]);
                       return (
                         <tr key={zone.id}>
-                          <td className="px-5 py-3 font-bold text-[#0A2540] dark:text-white">
+                          <td className="px-5 py-3 font-bold text-slate-900 dark:text-white">
                             {zone.state}
                           </td>
                           <td className="px-5 py-3">
@@ -373,7 +373,7 @@ export function PromotionsAndDeliveryManager({
                               onChange={(e) =>
                                 setZoneField(zone.id, "fee", e.target.value)
                               }
-                              className="w-32 px-3 py-1.5 rounded-lg bg-[#F8FBFF] dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-sm font-semibold"
+                              className="w-32 px-3 py-1.5 rounded-lg bg-sky-50/40 dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:border-[#0284C7]"
                             />
                           </td>
                           <td className="px-5 py-3">
@@ -387,7 +387,7 @@ export function PromotionsAndDeliveryManager({
                                   e.target.value
                                 )
                               }
-                              className="w-44 px-3 py-1.5 rounded-lg bg-[#F8FBFF] dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-sm"
+                              className="w-44 px-3 py-1.5 rounded-lg bg-sky-50/40 dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-sm focus:outline-none focus:border-[#0284C7]"
                             />
                           </td>
                           <td className="px-5 py-3">
@@ -401,7 +401,7 @@ export function PromotionsAndDeliveryManager({
                                   e.target.checked
                                 )
                               }
-                              className="rounded border-slate-300 text-[#0F4C81]"
+                              className="rounded border-slate-300 text-[#0284C7]"
                             />
                           </td>
                           <td className="px-5 py-3 text-right">
@@ -411,7 +411,7 @@ export function PromotionsAndDeliveryManager({
                               onClick={() => handleSaveZone(zone)}
                               className={`inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                                 dirty
-                                  ? "bg-[#0F4C81] text-white hover:bg-[#093258]"
+                                  ? "bg-[#0284C7] text-white hover:bg-[#0369A1]"
                                   : "bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-default"
                               }`}
                             >
@@ -436,15 +436,15 @@ export function PromotionsAndDeliveryManager({
 
       {promoModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden">
-            <div className="px-6 py-4 border-b border-blue-100 dark:border-slate-800 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#0A2540] dark:text-white">
+          <div className="bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden">
+            <div className="px-6 py-4 border-b border-sky-100 dark:border-slate-800 flex items-center justify-between">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 Create Promo Code
               </h2>
               <button
                 type="button"
                 onClick={() => setPromoModalOpen(false)}
-                className="p-2 rounded-full text-slate-500 hover:bg-slate-100 cursor-pointer"
+                className="p-2 rounded-full text-slate-500 hover:bg-sky-50 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -584,14 +584,14 @@ export function PromotionsAndDeliveryManager({
                 <button
                   type="button"
                   onClick={() => setPromoModalOpen(false)}
-                  className="px-4 py-2.5 rounded-full border border-blue-100 text-sm font-semibold text-slate-600 cursor-pointer"
+                  className="px-4 py-2.5 rounded-full border border-sky-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-200 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingPromo}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F4C81] text-white text-sm font-bold cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white text-sm font-bold shadow-md shadow-sky-500/20 cursor-pointer"
                 >
                   {savingPromo && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>Create Code</span>

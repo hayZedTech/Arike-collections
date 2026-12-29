@@ -4,29 +4,29 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0a2540;
-  --brand-sapphire: #0f4c81;
-  --brand-sapphire-deep: #093258;
-  --brand-cobalt: #1d4ed8;
-  --brand-azure: #0ea5e9;
-  --brand-frost: #f4f8ff;
-  --brand-ice: #e0eeff;
+  --foreground: #0f172a;
+  --brand-sky-deep: #0369a1;
+  --brand-sky: #0284c7;
+  --brand-sky-bright: #0ea5e9;
+  --brand-sky-electric: #0095ff;
+  --brand-sky-tint: #f0f9ff;
+  --brand-sky-border: #bae6fd;
 }
 
 .dark {
-  --background: #050c1a;
+  --background: #040b16;
   --foreground: #f8fafc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand-sapphire: var(--brand-sapphire);
-  --color-brand-sapphire-deep: var(--brand-sapphire-deep);
-  --color-brand-cobalt: var(--brand-cobalt);
-  --color-brand-azure: var(--brand-azure);
-  --color-brand-frost: var(--brand-frost);
-  --color-brand-ice: var(--brand-ice);
+  --color-brand-sky-deep: var(--brand-sky-deep);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-sky-bright: var(--brand-sky-bright);
+  --color-brand-sky-electric: var(--brand-sky-electric);
+  --color-brand-sky-tint: var(--brand-sky-tint);
+  --color-brand-sky-border: var(--brand-sky-border);
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-cormorant), Georgia, serif;
 }
@@ -64,7 +64,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4f8ff;
+  background: #f0f9ff;
 }
 
 .dark ::-webkit-scrollbar-track {
@@ -72,16 +72,16 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #bfdbfe;
+  background: #7dd3fc;
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #1e3a5f;
+  background: #0369a1;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #60a5fa;
+  background: #0ea5e9;
 }
 
 @media print {

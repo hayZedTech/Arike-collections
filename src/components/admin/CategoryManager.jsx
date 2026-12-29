@@ -199,7 +199,7 @@ export function CategoryManager({ initialCategories }) {
         return;
       }
       await refreshCategories();
-      toast.success("All 20 store departments populated!");
+      toast.success(`All ${CATEGORY_LIBRARY.length} store departments populated!`);
     } catch {
       toast.error("Failed to populate departments");
     } finally {
@@ -211,7 +211,7 @@ export function CategoryManager({ initialCategories }) {
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0A2540] dark:text-white">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
             Departments
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -224,7 +224,7 @@ export function CategoryManager({ initialCategories }) {
           <button
             type="button"
             onClick={() => setLibraryOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 hover:bg-[#E0EEFF] text-[#0F4C81] dark:text-sky-200 border border-blue-100 dark:border-sky-500/30 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-sky-50 dark:bg-[#0284C7]/20 hover:bg-sky-100 text-[#0284C7] dark:text-sky-200 border border-sky-200 dark:border-sky-500/30 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
           >
             <Library className="h-4 w-4" />
             <span>Library ({CATEGORY_LIBRARY.length})</span>
@@ -233,7 +233,7 @@ export function CategoryManager({ initialCategories }) {
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] hover:bg-[#093258] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white text-sm font-semibold shadow-md shadow-sky-500/20 transition-all cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Custom Department</span>
@@ -242,15 +242,15 @@ export function CategoryManager({ initialCategories }) {
       </div>
 
       {categories.length === 0 ? (
-        <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-blue-200 dark:border-slate-700 p-12 text-center space-y-4">
-          <FolderKanban className="h-12 w-12 text-[#0F4C81]/40 mx-auto" />
+        <div className="bg-white dark:bg-[#0B172E] rounded-2xl border border-dashed border-sky-200 dark:border-slate-700 p-12 text-center space-y-4">
+          <FolderKanban className="h-12 w-12 text-[#0284C7]/50 mx-auto" />
           <div>
-            <h2 className="text-base font-bold text-[#0A2540] dark:text-white">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
               No departments active yet
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-md mx-auto">
-              Open the Library to toggle any of our 20 pre-built departments, or
-              add all 20 in one click.
+              Open the Library to toggle any of our {CATEGORY_LIBRARY.length} pre-built departments, or
+              add all in one click.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -258,14 +258,14 @@ export function CategoryManager({ initialCategories }) {
               type="button"
               disabled={seeding}
               onClick={handleSeedAllLibrary}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] text-white text-sm font-bold cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] text-white text-sm font-bold shadow-md shadow-sky-500/20 cursor-pointer"
             >
               {seeding ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
                 <Sparkles className="h-4 w-4" />
               )}
-              <span>Populate All 20 Departments</span>
+              <span>Populate All {CATEGORY_LIBRARY.length} Departments</span>
             </button>
           </div>
         </div>
@@ -274,9 +274,9 @@ export function CategoryManager({ initialCategories }) {
           {categories.map((cat) => (
             <div
               key={cat.id}
-              className="bg-white dark:bg-[#0B172E] rounded-2xl border border-blue-100 dark:border-slate-800 p-4 flex items-center gap-4 shadow-xs"
+              className="bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 p-4 flex items-center gap-4 shadow-xs"
             >
-              <div className="h-13 w-13 rounded-2xl bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 text-[#0F4C81] dark:text-sky-300 shrink-0 flex items-center justify-center">
+              <div className="h-13 w-13 rounded-2xl bg-sky-50 dark:bg-[#0284C7]/20 text-[#0284C7] dark:text-sky-300 shrink-0 flex items-center justify-center">
                 <CategoryIcon
                   slug={cat.slug}
                   name={cat.name}
@@ -284,7 +284,7 @@ export function CategoryManager({ initialCategories }) {
                 />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="font-bold text-[#0A2540] dark:text-white truncate">
+                <h3 className="font-bold text-slate-900 dark:text-white truncate">
                   {cat.name}
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mt-0.5">
@@ -295,7 +295,7 @@ export function CategoryManager({ initialCategories }) {
                 <button
                   type="button"
                   onClick={() => openEdit(cat)}
-                  className="p-1.5 rounded-lg text-slate-600 dark:text-slate-200 hover:text-[#0F4C81] hover:bg-[#F0F6FF] dark:hover:bg-slate-800 cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-600 dark:text-slate-200 hover:text-[#0284C7] hover:bg-sky-50 dark:hover:bg-slate-800 cursor-pointer"
                   aria-label="Edit department"
                 >
                   <Edit3 className="h-4 w-4" />
@@ -316,10 +316,10 @@ export function CategoryManager({ initialCategories }) {
 
       {libraryOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
-            <div className="px-6 py-4 border-b border-blue-100 dark:border-slate-800 flex items-center justify-between gap-4">
+          <div className="bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div className="px-6 py-4 border-b border-sky-100 dark:border-slate-800 flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-[#0A2540] dark:text-white">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                   Department Library
                 </h2>
                 <p className="text-xs text-slate-600 dark:text-slate-300">
@@ -329,35 +329,35 @@ export function CategoryManager({ initialCategories }) {
               <button
                 type="button"
                 onClick={() => setLibraryOpen(false)}
-                className="p-2 rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-2 rounded-full text-slate-500 hover:bg-sky-50 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="px-6 py-3.5 border-b border-blue-50 dark:border-slate-800 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-[#F8FBFF] dark:bg-[#071124]">
+            <div className="px-6 py-3.5 border-b border-sky-100 dark:border-slate-800 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-sky-50/60 dark:bg-[#071124]">
               <div className="relative flex-1">
                 <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={librarySearch}
                   onChange={(e) => setLibrarySearch(e.target.value)}
-                  placeholder="Search 20 ready-made departments..."
-                  className="w-full pl-9 pr-4 py-2 rounded-full bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                  placeholder={`Search ${CATEGORY_LIBRARY.length} ready-made departments...`}
+                  className="w-full pl-9 pr-4 py-2 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                 />
               </div>
               <button
                 type="button"
                 disabled={seeding}
                 onClick={handleSeedAllLibrary}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] text-white text-xs font-bold cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] text-white text-xs font-bold cursor-pointer shrink-0"
               >
                 {seeding ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
                   <Sparkles className="h-3.5 w-3.5" />
                 )}
-                <span>Add All 20</span>
+                <span>Add All {CATEGORY_LIBRARY.length}</span>
               </button>
             </div>
 
@@ -370,11 +370,11 @@ export function CategoryManager({ initialCategories }) {
                     key={libCat.slug}
                     className={`rounded-2xl border p-4 flex items-start gap-3.5 transition-all ${
                       isAdded
-                        ? "border-[#1D4ED8]/40 bg-[#F0F6FF] dark:bg-[#1D4ED8]/15"
-                        : "border-blue-100 dark:border-slate-800 bg-white dark:bg-[#071124]"
+                        ? "border-[#0284C7]/40 bg-sky-50 dark:bg-[#0284C7]/15"
+                        : "border-sky-100 dark:border-slate-800 bg-white dark:bg-[#071124]"
                     }`}
                   >
-                    <div className="h-10 w-10 rounded-xl bg-white dark:bg-[#1D4ED8]/25 text-[#0F4C81] dark:text-sky-300 border border-blue-100 dark:border-transparent flex items-center justify-center shrink-0">
+                    <div className="h-10 w-10 rounded-xl bg-white dark:bg-[#0284C7]/25 text-[#0284C7] dark:text-sky-300 border border-sky-200 dark:border-transparent flex items-center justify-center shrink-0">
                       <CategoryIcon
                         slug={libCat.slug}
                         name={libCat.name}
@@ -382,7 +382,7 @@ export function CategoryManager({ initialCategories }) {
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-sm font-bold text-[#0A2540] dark:text-white">
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                         {libCat.name}
                       </h3>
                       <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-2">
@@ -396,7 +396,7 @@ export function CategoryManager({ initialCategories }) {
                       className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold transition-colors shrink-0 cursor-pointer ${
                         isAdded
                           ? "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 hover:bg-rose-100 hover:text-rose-700"
-                          : "bg-[#0F4C81] dark:bg-[#1D4ED8] text-white hover:bg-[#093258]"
+                          : "bg-[#0284C7] text-white hover:bg-[#0369A1]"
                       }`}
                     >
                       {busy ? (
@@ -423,15 +423,15 @@ export function CategoryManager({ initialCategories }) {
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
-            <div className="px-6 py-4 border-b border-blue-100 dark:border-slate-800 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#0A2540] dark:text-white">
+          <div className="bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div className="px-6 py-4 border-b border-sky-100 dark:border-slate-800 flex items-center justify-between">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 {form.id ? "Edit Department" : "Create Custom Department"}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-2 rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-2 rounded-full text-slate-500 hover:bg-sky-50 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -450,7 +450,7 @@ export function CategoryManager({ initialCategories }) {
                     setForm((prev) => ({ ...prev, name: e.target.value }))
                   }
                   placeholder="e.g. Designer Eyewear"
-                  className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                 />
               </div>
 
@@ -468,7 +468,7 @@ export function CategoryManager({ initialCategories }) {
                     }))
                   }
                   placeholder="Short description for this department"
-                  className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                 />
               </div>
 
@@ -476,14 +476,14 @@ export function CategoryManager({ initialCategories }) {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-full border border-blue-100 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-200 cursor-pointer"
+                  className="px-4 py-2.5 rounded-full border border-sky-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-200 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F4C81] dark:bg-[#1D4ED8] text-white text-sm font-bold cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white text-sm font-bold shadow-md shadow-sky-500/20 cursor-pointer"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{form.id ? "Save Changes" : "Create Department"}</span>

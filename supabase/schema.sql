@@ -381,7 +381,9 @@ values
   ('Phone & Tech Accessories', 'phone-accessories', 'Phone cases, fast chargers, ring lights, stands, and cables.', 17),
   ('Travel & Luggage', 'travel-and-luggage', 'Suitcases, duffel bags, travel organizers, and neck pillows.', 18),
   ('Stationery & Office', 'stationery-and-office', 'Notebooks, desk organizers, office tools, and school supplies.', 19),
-  ('Gift Sets & Combos', 'gift-sets-and-combos', 'Curated gift boxes, value bundles, and special occasion sets.', 20)
+  ('Gift Sets & Combos', 'gift-sets-and-combos', 'Curated gift boxes, value bundles, and special occasion sets.', 20),
+  ('Wholesale & Bulk Lots', 'wholesale-and-bulk', 'Carton deals, dozen packs, and wholesale China market stock.', 21),
+  ('Solar & Power Solutions', 'solar-and-power', 'Solar lights, rechargeable fans, inverters, and high-capacity power banks.', 22)
 on conflict (slug) do nothing;
 
 -- 14. INITIAL 37 NIGERIAN STATES FOR DELIVERY ZONES (Fee defaults to 0 until Admin sets rates)

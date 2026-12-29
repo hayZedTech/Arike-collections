@@ -135,7 +135,7 @@ export function SearchableVariantPicker({
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
-          className="w-full px-3.5 py-2.5 rounded-xl border border-blue-100 dark:border-slate-700 bg-white dark:bg-[#071124] text-left text-xs sm:text-sm flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30 cursor-pointer"
+          className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 dark:border-slate-700 bg-white dark:bg-[#071124] text-left text-xs sm:text-sm flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7] cursor-pointer"
         >
           <span className="text-slate-600 dark:text-slate-200 truncate">
             {values.length > 0
@@ -152,8 +152,8 @@ export function SearchableVariantPicker({
         </button>
 
         {open && (
-          <div className="absolute left-0 right-0 mt-1.5 z-50 rounded-2xl bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 shadow-2xl overflow-hidden">
-            <div className="p-2.5 border-b border-blue-50 dark:border-slate-800 bg-[#F8FBFF] dark:bg-[#071124] space-y-2">
+          <div className="absolute left-0 right-0 mt-1.5 z-50 rounded-2xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+            <div className="p-2.5 border-b border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-[#071124] space-y-2">
               <div className="flex items-center gap-1.5">
                 <div className="relative flex-1">
                   <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -173,7 +173,7 @@ export function SearchableVariantPicker({
                         ? "Search or type custom color..."
                         : "Search or type custom size..."
                     }
-                    className="w-full pl-8 pr-7 py-2 rounded-xl bg-white dark:bg-[#0B172E] border border-blue-100 dark:border-slate-700 text-[#0A2540] dark:text-white placeholder:text-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                    className="w-full pl-8 pr-7 py-2 rounded-xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                   />
                   {query && (
                     <button
@@ -190,7 +190,7 @@ export function SearchableVariantPicker({
                   <button
                     type="button"
                     onClick={() => addManual(query)}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#0F4C81] dark:bg-[#1D4ED8] text-white text-xs font-bold shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-bold shrink-0 cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add</span>
@@ -205,7 +205,7 @@ export function SearchableVariantPicker({
                       key={bundle.label}
                       type="button"
                       onClick={() => applyQuickBundle(bundle.values)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 hover:bg-[#0F4C81] text-[#0F4C81] dark:text-sky-200 hover:text-white text-[10px] font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-50 dark:bg-[#0284C7]/20 hover:bg-[#0284C7] text-[#0284C7] dark:text-sky-200 hover:text-white text-[10px] font-bold transition-colors cursor-pointer"
                     >
                       <Sparkles className="h-2.5 w-2.5" />
                       <span>+ {bundle.label}</span>
@@ -220,7 +220,7 @@ export function SearchableVariantPicker({
                 <button
                   type="button"
                   onClick={() => addManual(query)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 text-[#0F4C81] dark:text-sky-200 text-xs font-bold flex items-center gap-2 cursor-pointer"
+                  className="w-full px-3 py-2 rounded-xl bg-sky-50 dark:bg-[#0284C7]/20 text-[#0284C7] dark:text-sky-200 text-xs font-bold flex items-center gap-2 cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>
@@ -243,8 +243,8 @@ export function SearchableVariantPicker({
                         onClick={() => toggleValue(color.name)}
                         className={`px-2.5 py-2 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 border transition-all cursor-pointer ${
                           selected
-                            ? "bg-[#F0F6FF] dark:bg-[#1D4ED8]/25 border-[#1D4ED8] text-[#0F4C81] dark:text-sky-200"
-                            : "bg-white dark:bg-[#071124] border-blue-100 dark:border-slate-700 text-slate-700 dark:text-slate-100 hover:border-blue-300"
+                            ? "bg-sky-50 dark:bg-[#0284C7]/25 border-[#0284C7] text-[#0284C7] dark:text-sky-200"
+                            : "bg-white dark:bg-[#071124] border-sky-100 dark:border-slate-700 text-slate-700 dark:text-slate-100 hover:border-sky-300"
                         }`}
                       >
                         <span className="flex items-center gap-2 min-w-0">
@@ -255,7 +255,7 @@ export function SearchableVariantPicker({
                           <span className="truncate">{color.name}</span>
                         </span>
                         {selected && (
-                          <Check className="h-3.5 w-3.5 text-[#0F4C81] dark:text-sky-300 shrink-0" />
+                          <Check className="h-3.5 w-3.5 text-[#0284C7] dark:text-sky-300 shrink-0" />
                         )}
                       </button>
                     );
@@ -279,8 +279,8 @@ export function SearchableVariantPicker({
                             onClick={() => toggleValue(item)}
                             className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                               selected
-                                ? "bg-[#0F4C81] dark:bg-[#1D4ED8] border-[#0F4C81] text-white"
-                                : "bg-white dark:bg-[#071124] border-blue-100 dark:border-slate-700 text-slate-700 dark:text-slate-100 hover:border-[#0F4C81]"
+                                ? "bg-[#0284C7] border-[#0284C7] text-white"
+                                : "bg-white dark:bg-[#071124] border-sky-100 dark:border-slate-700 text-slate-700 dark:text-slate-100 hover:border-[#0284C7]"
                             }`}
                           >
                             {item}
@@ -293,12 +293,12 @@ export function SearchableVariantPicker({
               )}
             </div>
 
-            <div className="px-3 py-2 border-t border-blue-50 dark:border-slate-800 bg-[#F8FBFF] dark:bg-[#071124] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-300">
+            <div className="px-3 py-2 border-t border-sky-100 dark:border-slate-800 bg-sky-50/50 dark:bg-[#071124] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-300">
               <span>Separate multiple entries with commas</span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="font-bold text-[#0F4C81] dark:text-sky-300 hover:underline cursor-pointer"
+                className="font-bold text-[#0284C7] dark:text-sky-300 hover:underline cursor-pointer"
               >
                 Done
               </button>
@@ -312,7 +312,7 @@ export function SearchableVariantPicker({
           {values.map((val) => (
             <span
               key={val}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F0F6FF] dark:bg-[#1D4ED8]/20 text-[#0F4C81] dark:text-sky-200 text-xs font-semibold border border-blue-100 dark:border-sky-500/30"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-[#0284C7]/20 text-[#0284C7] dark:text-sky-200 text-xs font-semibold border border-sky-200 dark:border-sky-500/30"
             >
               {isColorMode && (
                 <span

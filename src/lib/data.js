@@ -4,6 +4,11 @@ import {
   createPublicSupabaseClient,
   createServerSupabaseClient,
 } from "@/lib/supabase/server";
+import {
+  DEFAULT_GLOBAL_CONFIG,
+  resolveProductMeta,
+  SUPPORTED_CURRENCIES,
+} from "@/lib/utils";
 
 export const DEFAULT_HERO_MEDIA = {
   background: {
@@ -57,6 +62,131 @@ export function normalizeHeroMedia(raw) {
   };
 }
 
+export function normalizeGlobalConfig(rawConfig) {
+  const src = rawConfig && typeof rawConfig === "object" ? rawConfig : {};
+  const validCodes = new Set(SUPPORTED_CURRENCIES.map((c) => c.code));
+
+  const enabledList = Array.isArray(src.enabled_currencies)
+    ? src.enabled_currencies.filter((c) => validCodes.has(c))
+    : DEFAULT_GLOBAL_CONFIG.enabled_currencies;
+
+  if (!enabledList.includes("NGN")) {
+    enabledList.unshift("NGN");
+  }
+
+  const mergedRates = { ...DEFAULT_GLOBAL_CONFIG.rates };
+  if (src.rates && typeof src.rates === "object") {
+    for (const code of validCodes) {
+      if (code === "NGN") {
+        mergedRates.NGN = 1;
+        continue;
+      }
+      const val = Number(src.rates[code]);
+      if (!Number.isNaN(val) && val > 0) {
+        mergedRates[code] = val;
+      }
+    }
+  }
+
+  const intlFee = Number(src.intl_shipping_fee ?? 0);
+
+  return {
+    currency_switcher_enabled:
+      src.currency_switcher_enabled !== undefined
+        ? Boolean(src.currency_switcher_enabled)
+        : true,
+    enabled_currencies: Array.from(new Set(enabledList)),
+    rates: mergedRates,
+    intl_shipping_fee: !Number.isNaN(intlFee) && intlFee >= 0 ? intlFee : 0,
+    intl_payment_label: String(src.intl_payment_label || "").trim(),
+    intl_payment_details: String(src.intl_payment_details || "").trim(),
+  };
+}
+
+export function normalizeProductMetaMap(rawMap) {
+  if (!rawMap || typeof rawMap !== "object") return {};
+  const result = {};
+  for (const [productId, meta] of Object.entries(rawMap)) {
+    if (productId && meta && typeof meta === "object") {
+      result[productId] = resolveProductMeta(meta);
+    }
+  }
+  return result;
+}
+
+export function buildStoredHeroMedia(
+  heroMedia,
+  { globalConfig, productMetaMap } = {}
+) {
+  const cleanHero = normalizeHeroMedia(heroMedia);
+  const cleanGlobal = normalizeGlobalConfig(
+    globalConfig ?? heroMedia?._global_config
+  );
+  const cleanProducts = normalizeProductMetaMap(
+    productMetaMap ?? heroMedia?._product_meta
+  );
+
+  return {
+    ...cleanHero,
+    _global_config: cleanGlobal,
+    _product_meta: cleanProducts,
+  };
+}
+
+export async function upsertProductMarketMeta(supabase, productId, rawMeta) {
+  if (!supabase || !productId || !rawMeta) return null;
+  const resolved = resolveProductMeta(rawMeta);
+  const { data: settingsRow } = await supabase
+    .from("store_settings")
+    .select("hero_media")
+    .eq("id", 1)
+    .maybeSingle();
+
+  const existingHero = settingsRow?.hero_media || DEFAULT_HERO_MEDIA;
+  const nextMetaMap = {
+    ...normalizeProductMetaMap(existingHero._product_meta),
+    [productId]: resolved,
+  };
+
+  await supabase
+    .from("store_settings")
+    .update({
+      hero_media: buildStoredHeroMedia(existingHero, {
+        globalConfig: existingHero._global_config,
+        productMetaMap: nextMetaMap,
+      }),
+    })
+    .eq("id", 1);
+
+  return resolved;
+}
+
+export async function removeProductMarketMeta(supabase, productId) {
+  if (!supabase || !productId) return;
+  const { data: settingsRow } = await supabase
+    .from("store_settings")
+    .select("hero_media")
+    .eq("id", 1)
+    .maybeSingle();
+
+  const existingMetaMap = normalizeProductMetaMap(
+    settingsRow?.hero_media?._product_meta
+  );
+  if (!existingMetaMap[productId]) return;
+  delete existingMetaMap[productId];
+
+  const existingHero = settingsRow?.hero_media || DEFAULT_HERO_MEDIA;
+  await supabase
+    .from("store_settings")
+    .update({
+      hero_media: buildStoredHeroMedia(existingHero, {
+        globalConfig: existingHero._global_config,
+        productMetaMap: existingMetaMap,
+      }),
+    })
+    .eq("id", 1);
+}
+
 export const DEFAULT_STORE_SETTINGS = {
   id: 1,
   store_name: "ArikeCollections",
@@ -88,6 +218,8 @@ export const DEFAULT_STORE_SETTINGS = {
   pickup_enabled: false,
   pickup_instructions: "",
   hero_media: DEFAULT_HERO_MEDIA,
+  global_config: DEFAULT_GLOBAL_CONFIG,
+  product_meta: {},
   updated_at: new Date().toISOString(),
 };
 
@@ -107,6 +239,8 @@ const fetchCachedStoreSettings = unstable_cache(
       ...DEFAULT_STORE_SETTINGS,
       ...data,
       hero_media: normalizeHeroMedia(data.hero_media),
+      global_config: normalizeGlobalConfig(data.hero_media?._global_config),
+      product_meta: normalizeProductMetaMap(data.hero_media?._product_meta),
     };
   },
   ["arike-store-settings-v1"],
@@ -179,24 +313,27 @@ const fetchCachedActiveProducts = unstable_cache(
     const supabase = createPublicSupabaseClient();
     if (!supabase) return [];
 
-    const [{ data, error }, reviewMap] = await Promise.all([
+    const [{ data, error }, reviewMap, settings] = await Promise.all([
       supabase
         .from("products")
         .select("*, category:categories(id, name, slug)")
         .eq("is_active", true)
         .order("created_at", { ascending: false }),
       fetchCachedReviewSummaries(),
+      fetchCachedStoreSettings(),
     ]);
 
     if (error || !data) return [];
+    const metaMap = settings?.product_meta || {};
     return data.map((product) => ({
       ...product,
+      market_meta: resolveProductMeta(metaMap[product.id]),
       reviewCount: reviewMap[product.id]?.reviewCount || 0,
       avgRating: reviewMap[product.id]?.avgRating || 0,
     }));
   },
   ["arike-active-products-v1"],
-  { revalidate: 60, tags: ["products", "reviews"] }
+  { revalidate: 60, tags: ["products", "reviews", "settings"] }
 );
 
 export async function getProducts(options = {}) {
@@ -204,13 +341,26 @@ export async function getProducts(options = {}) {
     const supabase = await createServerSupabaseClient();
     if (!supabase) return [];
 
-    const { data, error } = await supabase
-      .from("products")
-      .select("*, category:categories(id, name, slug)")
-      .order("created_at", { ascending: false });
+    const [{ data, error }, settingsRes] = await Promise.all([
+      supabase
+        .from("products")
+        .select("*, category:categories(id, name, slug)")
+        .order("created_at", { ascending: false }),
+      supabase
+        .from("store_settings")
+        .select("hero_media")
+        .eq("id", 1)
+        .maybeSingle(),
+    ]);
 
     if (error || !data) return [];
-    return data;
+    const metaMap = normalizeProductMetaMap(
+      settingsRes?.data?.hero_media?._product_meta
+    );
+    return data.map((product) => ({
+      ...product,
+      market_meta: resolveProductMeta(metaMap[product.id]),
+    }));
   }
 
   let list = await fetchCachedActiveProducts();
@@ -275,9 +425,13 @@ export async function getProductBySlug(slug) {
     .maybeSingle();
 
   if (error || !data) return null;
-  const reviewMap = await fetchCachedReviewSummaries();
+  const [reviewMap, settings] = await Promise.all([
+    fetchCachedReviewSummaries(),
+    fetchCachedStoreSettings(),
+  ]);
   return {
     ...data,
+    market_meta: resolveProductMeta(settings?.product_meta?.[data.id]),
     reviewCount: reviewMap[data.id]?.reviewCount || 0,
     avgRating: reviewMap[data.id]?.avgRating || 0,
   };

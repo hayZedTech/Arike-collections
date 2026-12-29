@@ -5,7 +5,9 @@ import {
   requireAdminUser,
 } from "@/lib/supabase/server";
 import {
+  buildStoredHeroMedia,
   DEFAULT_STORE_SETTINGS,
+  normalizeGlobalConfig,
   normalizeHeroMedia,
 } from "@/lib/data";
 
@@ -30,6 +32,7 @@ export async function GET() {
       ...DEFAULT_STORE_SETTINGS,
       ...data,
       hero_media: normalizeHeroMedia(data.hero_media),
+      global_config: normalizeGlobalConfig(data.hero_media?._global_config),
     },
   });
 }
@@ -59,6 +62,14 @@ export async function PATCH(request) {
       rawThreshold !== ""
         ? Number(rawThreshold)
         : null;
+
+    const { data: existingRow } = await supabase
+      .from("store_settings")
+      .select("hero_media")
+      .eq("id", 1)
+      .maybeSingle();
+
+    const existingHeroMedia = existingRow?.hero_media || {};
 
     const payload = {
       id: 1,
@@ -117,7 +128,13 @@ export async function PATCH(request) {
           : null,
       pickup_enabled: Boolean(body.pickup_enabled),
       pickup_instructions: String(body.pickup_instructions ?? "").trim(),
-      hero_media: normalizeHeroMedia(body.hero_media),
+      hero_media: buildStoredHeroMedia(body.hero_media, {
+        globalConfig:
+          body.global_config !== undefined
+            ? body.global_config
+            : existingHeroMedia._global_config,
+        productMetaMap: existingHeroMedia._product_meta,
+      }),
     };
 
     const { data, error } = await supabase
@@ -131,11 +148,13 @@ export async function PATCH(request) {
     }
 
     revalidateTag("settings", { expire: 0 });
+    revalidateTag("products", { expire: 0 });
     return NextResponse.json({
       settings: {
         ...DEFAULT_STORE_SETTINGS,
         ...data,
         hero_media: normalizeHeroMedia(data.hero_media),
+        global_config: normalizeGlobalConfig(data.hero_media?._global_config),
       },
     });
   } catch (err) {
