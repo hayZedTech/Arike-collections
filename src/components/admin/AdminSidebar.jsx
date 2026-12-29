@@ -141,7 +141,7 @@ export function AdminSidebar({
           className={`border-b border-sky-100 dark:border-slate-800 transition-all ${
             isCollapsed
               ? "px-3 py-4 flex flex-col items-center gap-3"
-              : "px-5 py-5 flex items-start justify-between gap-2"
+              : "px-4 py-4 space-y-3"
           }`}
         >
           {isCollapsed ? (
@@ -165,25 +165,29 @@ export function AdminSidebar({
             </>
           ) : (
             <>
-              <div className="min-w-0">
-                <Link href="/admin" onClick={() => setMobileOpen(false)}>
-                  <BrandLogo compact />
-                </Link>
-                <p className="text-[11px] uppercase tracking-widest text-[#0284C7] dark:text-sky-300 font-bold mt-2.5">
+              <Link
+                href="/admin"
+                onClick={() => setMobileOpen(false)}
+                className="block overflow-hidden"
+              >
+                <BrandLogo compact />
+              </Link>
+              <div className="flex items-center justify-between gap-2 pt-0.5">
+                <p className="text-[11px] uppercase tracking-widest text-[#0284C7] dark:text-sky-300 font-bold">
                   Admin Workspace
                 </p>
-              </div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <ThemeToggle />
-                <button
-                  type="button"
-                  onClick={toggleCollapsed}
-                  title="Collapse sidebar"
-                  aria-label="Collapse sidebar"
-                  className="hidden lg:inline-flex h-9 w-9 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 items-center justify-center text-[#0284C7] dark:text-sky-300 cursor-pointer"
-                >
-                  <PanelLeftClose className="h-4.5 w-4.5" />
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <ThemeToggle />
+                  <button
+                    type="button"
+                    onClick={toggleCollapsed}
+                    title="Collapse sidebar"
+                    aria-label="Collapse sidebar"
+                    className="hidden lg:inline-flex h-9 w-9 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 items-center justify-center text-[#0284C7] dark:text-sky-300 cursor-pointer"
+                  >
+                    <PanelLeftClose className="h-4.5 w-4.5" />
+                  </button>
+                </div>
               </div>
             </>
           )}
