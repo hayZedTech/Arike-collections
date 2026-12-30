@@ -452,7 +452,7 @@ export const CATEGORY_LIBRARY = [
   { name: "Travel & Luggage", slug: "travel-and-luggage", description: "Suitcases, duffel bags, travel organizers, and neck pillows.", display_order: 18 },
   { name: "Stationery & Office", slug: "stationery-and-office", description: "Notebooks, desk organizers, office tools, and school supplies.", display_order: 19 },
   { name: "Gift Sets & Combos", slug: "gift-sets-and-combos", description: "Curated gift boxes, value bundles, and special occasion sets.", display_order: 20 },
-  { name: "Wholesale & Bulk Lots", slug: "wholesale-and-bulk", description: "Carton deals, dozen packs, and wholesale China market stock.", display_order: 21 },
+  { name: "Wholesale & Bulk Lots", slug: "wholesale-and-bulk", description: "Carton deals, dozen packs, and wholesale bulk market stock.", display_order: 21 },
   { name: "Solar & Power Solutions", slug: "solar-and-power", description: "Solar lights, rechargeable fans, inverters, and high-capacity power banks.", display_order: 22 },
 ];
 

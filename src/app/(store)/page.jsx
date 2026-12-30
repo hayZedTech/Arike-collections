@@ -130,7 +130,7 @@ export default async function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />
-                  Retail, Wholesale &amp; China Pre-Order
+                  Retail, Wholesale &amp; Pre-Order
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />

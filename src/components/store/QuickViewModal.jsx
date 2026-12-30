@@ -219,7 +219,7 @@ export function QuickViewModal({ product, onClose }) {
             <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
               {isPreOrder && (
                 <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-200 font-bold border border-indigo-200 dark:border-indigo-500/30">
-                  China Direct Pre-Order
+                  Pre-Order
                   {marketMeta.lead_time ? ` (${marketMeta.lead_time})` : ""}
                 </span>
               )}

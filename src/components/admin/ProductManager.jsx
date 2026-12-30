@@ -929,7 +929,7 @@ export function ProductManager({
                     Import Sourcing &amp; Wholesale Pricing (Optional)
                   </p>
                   <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
-                    Ideal for direct China imports, pre-order items, or bulk /
+                    Ideal for pre-order items, international sourcing, or bulk /
                     dozen discounts.
                   </p>
                 </div>
@@ -948,7 +948,7 @@ export function ProductManager({
                     >
                       <option value="in_stock">Ready Stock (Ships Fast)</option>
                       <option value="china_preorder">
-                        Pre-Order (China Direct)
+                        Pre-Order (International Sourcing)
                       </option>
                     </select>
                   </div>

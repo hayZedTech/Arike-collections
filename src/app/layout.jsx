@@ -28,7 +28,7 @@ export const metadata = {
     template: "%s | ArikeCollections",
   },
   description:
-    "Curated Quality, Timeless Style, Nigeria & Worldwide Delivery. Shop retail and wholesale fashion, statement bags, beauty, electronics & Chinese imports in NGN, USD, LYD, GBP & more.",
+    "Curated Quality, Timeless Style, Nigeria & Worldwide Delivery. Shop retail and wholesale fashion, statement bags, beauty, electronics & global imports in NGN, USD, LYD, GBP & more.",
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     shortcut: ["/icon.svg"],

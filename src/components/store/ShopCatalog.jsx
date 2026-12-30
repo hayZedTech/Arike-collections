@@ -175,7 +175,7 @@ export function ShopCatalog({
           </h1>
           <p className="text-sm sm:text-base text-white/95 mt-2 max-w-2xl">
             {activeCategoryObj?.description ||
-              "Explore curated fashion, bags, beauty, electronics, Chinese direct imports & wholesale finds — delivered across Nigeria & worldwide."}
+              "Explore curated fashion, bags, beauty, electronics, global imports & wholesale finds — delivered across Nigeria & worldwide."}
           </p>
         </div>
       </div>

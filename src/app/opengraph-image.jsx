@@ -128,7 +128,7 @@ export default function OpenGraphImage() {
               maxWidth: "920px",
             }}
           >
-            Fashion, Chinese Imports, Beauty &amp; Everyday Luxury.
+            Fashion, Global Imports, Beauty &amp; Everyday Luxury.
           </div>
           <div
             style={{
