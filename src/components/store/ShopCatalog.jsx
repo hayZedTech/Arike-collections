@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   Boxes,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Search,
   ShoppingBag,
@@ -27,6 +29,14 @@ export function ShopCatalog({
   const [inStockOnly, setInStockOnly] = useState(initialInStockOnly);
   const [dealsOnly, setDealsOnly] = useState(initialDealsOnly);
   const [tradeMode, setTradeMode] = useState("all");
+  const categoryRailRef = useRef(null);
+
+  function scrollCategories(direction) {
+    categoryRailRef.current?.scrollBy({
+      left: direction * 280,
+      behavior: "smooth",
+    });
+  }
 
   function syncUrl(nextCat, nextSearch, nextSort, nextInStock, nextDeals) {
     if (typeof window === "undefined") return;
@@ -295,37 +305,58 @@ export function ShopCatalog({
           </div>
 
           {categories.length > 0 && (
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => handleCategoryChange("")}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors cursor-pointer ${
-                  !activeCategory
-                    ? "bg-[#0284C7] text-white shadow-xs"
-                    : "bg-sky-50 dark:bg-[#0B172E] text-slate-800 dark:text-slate-100 border border-sky-200/80 dark:border-slate-800 hover:bg-sky-100"
-                }`}
+                onClick={() => scrollCategories(-1)}
+                aria-label="Scroll categories left"
+                className="h-9 w-9 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-[#0284C7] dark:text-sky-300 shadow-xs hover:bg-sky-50 dark:hover:bg-slate-800 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
               >
-                All ({products.length})
+                <ChevronLeft className="h-4 w-4" />
               </button>
-              {categories.map((cat) => {
-                const count = countBySlug.get(cat.slug) || 0;
-                const active = activeCategory === cat.slug;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => handleCategoryChange(cat.slug)}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors cursor-pointer ${
-                      active
-                        ? "bg-[#0284C7] text-white shadow-xs"
-                        : "bg-sky-50 dark:bg-[#0B172E] text-slate-800 dark:text-slate-100 border border-sky-200/80 dark:border-slate-800 hover:bg-sky-100"
-                    }`}
-                  >
-                    {cat.name}
-                    {count > 0 ? ` (${count})` : ""}
-                  </button>
-                );
-              })}
+              <div
+                ref={categoryRailRef}
+                className="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto py-1 no-scrollbar scroll-smooth"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleCategoryChange("")}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    !activeCategory
+                      ? "bg-[#0284C7] text-white shadow-xs"
+                      : "bg-sky-50 dark:bg-[#0B172E] text-slate-800 dark:text-slate-100 border border-sky-200/80 dark:border-slate-800 hover:bg-sky-100"
+                  }`}
+                >
+                  All ({products.length})
+                </button>
+                {categories.map((cat) => {
+                  const count = countBySlug.get(cat.slug) || 0;
+                  const active = activeCategory === cat.slug;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => handleCategoryChange(cat.slug)}
+                      className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                        active
+                          ? "bg-[#0284C7] text-white shadow-xs"
+                          : "bg-sky-50 dark:bg-[#0B172E] text-slate-800 dark:text-slate-100 border border-sky-200/80 dark:border-slate-800 hover:bg-sky-100"
+                      }`}
+                    >
+                      {cat.name}
+                      {count > 0 ? ` (${count})` : ""}
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                onClick={() => scrollCategories(1)}
+                aria-label="Scroll categories right"
+                className="h-9 w-9 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-[#0284C7] dark:text-sky-300 shadow-xs hover:bg-sky-50 dark:hover:bg-slate-800 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
             </div>
           )}
         </div>

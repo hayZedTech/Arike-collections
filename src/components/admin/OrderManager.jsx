@@ -280,9 +280,8 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
         </div>
       ) : (
         <>
-          <div className="hidden md:block bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+          <div className="hidden lg:block bg-white dark:bg-[#0B172E] rounded-2xl border border-sky-100 dark:border-slate-800 shadow-xs overflow-hidden">
+            <table className="w-full text-left text-sm">
                 <thead className="bg-sky-50/70 dark:bg-[#071124] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-200">
                   <tr>
                     <th className="px-5 py-3.5">Order Ref</th>
@@ -484,10 +483,9 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
                   })}
                 </tbody>
               </table>
-            </div>
           </div>
 
-          <div className="md:hidden space-y-3">
+          <div className="lg:hidden space-y-3">
             {paginatedOrders.map((order) => {
               const expanded = expandedId === order.id;
               const meta =

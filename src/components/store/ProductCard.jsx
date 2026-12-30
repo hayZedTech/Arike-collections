@@ -319,7 +319,7 @@ export function ProductCard({ product }) {
             </div>
           )}
 
-          <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-auto pt-3 flex items-end justify-between gap-2">
             <div className="min-w-0">
               <p className="text-sm sm:text-lg font-extrabold text-[#0284C7] dark:text-sky-300 truncate">
                 {formatMoney(Number(product.price))}
