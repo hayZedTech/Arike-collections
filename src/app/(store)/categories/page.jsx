@@ -50,11 +50,11 @@ export default async function CategoriesPage() {
           <div className="rounded-3xl border border-dashed border-sky-200 dark:border-slate-700 bg-white dark:bg-[#0B172E] p-14 text-center">
             <FolderKanban className="h-12 w-12 text-[#0284C7]/50 dark:text-slate-500 mx-auto mb-3" />
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              No departments configured yet
+              Departments coming soon
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5 max-w-md mx-auto">
-              Departments enabled in the Admin Dashboard will appear here
-              automatically.
+              We are organizing our latest collections for you. Check back
+              shortly or browse our full shop.
             </p>
             <Link
               href="/shop"

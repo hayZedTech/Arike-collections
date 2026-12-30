@@ -359,7 +359,7 @@ export function ShopCatalog({
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-md mx-auto">
               {hasActiveFilters
                 ? "Try clearing your search or choosing another department."
-                : "Products added in the ArikeCollections Admin Dashboard will appear here."}
+                : "New curated pieces are being added soon. Check back shortly or reach out to our team."}
             </p>
             {hasActiveFilters && (
               <button
