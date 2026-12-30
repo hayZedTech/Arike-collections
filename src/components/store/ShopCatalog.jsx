@@ -137,7 +137,11 @@ export function ShopCatalog({
         (p) =>
           p.name.toLowerCase().includes(q) ||
           (p.description && p.description.toLowerCase().includes(q)) ||
-          (p.category?.name && p.category.name.toLowerCase().includes(q))
+          (p.category?.name && p.category.name.toLowerCase().includes(q)) ||
+          (Array.isArray(p.sizes) &&
+            p.sizes.some((s) => String(s).toLowerCase().includes(q))) ||
+          (Array.isArray(p.colors) &&
+            p.colors.some((c) => String(c).toLowerCase().includes(q)))
       );
     }
 

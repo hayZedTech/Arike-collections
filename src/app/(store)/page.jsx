@@ -75,73 +75,25 @@ export default async function HomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Copy */}
-            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-12 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-x-12 lg:gap-y-6 items-start lg:items-center">
+            {/* 1. Badge & Headline (Top on Mobile, Top-Left on Desktop) */}
+            <div className="lg:col-span-6 order-1 space-y-3.5 sm:space-y-5">
               {settings.hero_badge && (
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 dark:bg-sky-500/15 border border-sky-300 dark:border-sky-500/30 text-xs font-bold text-[#0284C7] dark:text-sky-300">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 dark:bg-sky-500/15 border border-sky-300 dark:border-sky-500/30 text-[11px] sm:text-xs font-bold text-[#0284C7] dark:text-sky-300 max-w-full">
                   <Sparkles className="h-3.5 w-3.5 text-[#0EA5E9] shrink-0" />
                   <span className="truncate">{settings.hero_badge}</span>
                 </div>
               )}
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-tight leading-[1.05] text-slate-900 dark:text-white">
+              <h1 className="font-display text-[34px] sm:text-5xl lg:text-[62px] font-bold tracking-tight leading-[1.06] text-slate-900 dark:text-white">
                 {settings.hero_title}
               </h1>
-
-              <p className="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
-                {settings.hero_subtitle}
-              </p>
-
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-                <Link
-                  href="/shop"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white font-bold text-sm sm:text-base shadow-lg shadow-sky-500/30 transition-all"
-                >
-                  <ShoppingBag className="h-4 w-4" />
-                  <span>{settings.hero_cta_text || "Explore Collection"}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-
-                <Link
-                  href="/track-order"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white dark:bg-[#0B172E] hover:bg-sky-50 text-[#0284C7] dark:text-sky-300 border-2 border-sky-200 dark:border-sky-500/40 font-bold text-sm sm:text-base transition-all"
-                >
-                  <PackageSearch className="h-4 w-4" />
-                  <span>Track Order</span>
-                </Link>
-
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-md shadow-emerald-500/20 transition-all"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>WhatsApp</span>
-                </a>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-semibold">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />
-                  Nigeria &amp; Global Trade
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />
-                  Retail, Wholesale &amp; Pre-Order
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />
-                  Multi-Currency Checkout
-                </span>
-              </div>
             </div>
 
-            {/* Right Clean Uncluttered Showcase */}
-            <div className="lg:col-span-6 space-y-3.5">
-              <div className="relative h-72 sm:h-96 rounded-3xl overflow-hidden bg-white dark:bg-[#0B172E] border-2 border-sky-200 dark:border-slate-800 shadow-xl shadow-sky-500/15">
+            {/* 2. Hero Visual Showcase (Middle on Mobile mixed with text, Right Column on Desktop) */}
+            <div className="lg:col-span-6 lg:row-span-2 order-2 space-y-3">
+              <div className="relative h-60 sm:h-88 lg:h-96 rounded-3xl overflow-hidden bg-white dark:bg-[#0B172E] border-2 border-sky-200 dark:border-slate-800 shadow-xl shadow-sky-500/15">
                 <Image
                   src={heroBgUrl}
                   alt={`${settings.store_name} showroom`}
@@ -150,9 +102,9 @@ export default async function HomePage() {
                   sizes="(max-width: 1024px) 100vw, 600px"
                   className="object-cover object-right"
                 />
-                <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-[#071124]/90 backdrop-blur-md border border-sky-200 dark:border-slate-700 shadow-sm">
-                  <span className="h-2 w-2 rounded-full bg-[#0EA5E9]" />
-                  <span className="text-xs font-bold text-slate-900 dark:text-white">
+                <div className="absolute top-3 left-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 dark:bg-[#071124]/90 backdrop-blur-md border border-sky-200 dark:border-slate-700 shadow-sm max-w-[calc(100%-1.5rem)]">
+                  <span className="h-2 w-2 rounded-full bg-[#0EA5E9] shrink-0" />
+                  <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-white truncate">
                     {settings.hero_card_eyebrow || "Signature Edit"} •{" "}
                     {settings.hero_card_title || "Shop Smart, Shop Arike"}
                   </span>
@@ -160,14 +112,14 @@ export default async function HomePage() {
               </div>
 
               {/* 3 Clean Category Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
                 {heroHighlights.map((item, idx) => (
                   <Link
                     key={`${item.title}-${idx}`}
                     href={item.href || "/shop"}
                     className="group flex sm:flex-col items-center sm:items-stretch gap-3 sm:gap-2 p-2.5 rounded-2xl bg-white dark:bg-[#0B172E] border border-sky-200/80 dark:border-slate-800 hover:border-[#0EA5E9] hover:shadow-md hover:shadow-sky-500/15 transition-all"
                   >
-                    <div className="relative h-16 w-16 sm:h-26 sm:w-full rounded-xl overflow-hidden bg-sky-50 dark:bg-[#071124] shrink-0">
+                    <div className="relative h-14 w-14 sm:h-26 sm:w-full rounded-xl overflow-hidden bg-sky-50 dark:bg-[#071124] shrink-0">
                       <Image
                         src={item.url}
                         alt={item.title}
@@ -189,6 +141,57 @@ export default async function HomePage() {
                     </div>
                   </Link>
                 ))}
+              </div>
+            </div>
+
+            {/* 3. Subtitle, Actions & Trust Pills (After Hero Media on Mobile, Bottom-Left on Desktop) */}
+            <div className="lg:col-span-6 order-3 space-y-4 sm:space-y-5">
+              <p className="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+                {settings.hero_subtitle}
+              </p>
+
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
+                <Link
+                  href="/shop"
+                  className="col-span-2 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white font-bold text-sm sm:text-base shadow-lg shadow-sky-500/30 transition-all"
+                >
+                  <ShoppingBag className="h-4 w-4" />
+                  <span>{settings.hero_cta_text || "Explore Collection"}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+
+                <Link
+                  href="/track-order"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white dark:bg-[#0B172E] hover:bg-sky-50 text-[#0284C7] dark:text-sky-300 border-2 border-sky-200 dark:border-sky-500/40 font-bold text-xs sm:text-base transition-all"
+                >
+                  <PackageSearch className="h-4 w-4 shrink-0" />
+                  <span>Track Order</span>
+                </Link>
+
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-3 sm:py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-500/20 transition-all"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-semibold">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />
+                  Nigeria &amp; Global Trade
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />
+                  Retail, Wholesale &amp; Pre-Order
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#0EA5E9]" />
+                  Multi-Currency Checkout
+                </span>
               </div>
             </div>
           </div>

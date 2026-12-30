@@ -1,6 +1,6 @@
 import React from "react";
 import { MessageCircle } from "lucide-react";
-import { getStoreSettings } from "@/lib/data";
+import { getProducts, getStoreSettings } from "@/lib/data";
 import { normalizeWhatsAppNumber } from "@/lib/utils";
 import { CurrencyProvider } from "@/context/CurrencyContext";
 import { StoreHeader } from "@/components/store/StoreHeader";
@@ -11,7 +11,22 @@ import { WishlistDrawer } from "@/components/store/WishlistDrawer";
 export const revalidate = 60;
 
 export default async function StoreLayout({ children }) {
-  const settings = await getStoreSettings();
+  const [settings, products] = await Promise.all([
+    getStoreSettings(),
+    getProducts(),
+  ]);
+  const searchProducts = (products || []).map((p) => ({
+    id: p.id,
+    name: p.name,
+    slug: p.slug,
+    description: p.description || "",
+    price: p.price,
+    compare_at_price: p.compare_at_price,
+    image: p.images?.[0]?.url || "",
+    categoryName: p.category?.name || "",
+    sizes: p.sizes || [],
+    colors: p.colors || [],
+  }));
   const floatingWaUrl = `https://wa.me/${normalizeWhatsAppNumber(
     settings.whatsapp_number
   )}?text=${encodeURIComponent(
@@ -21,7 +36,7 @@ export default async function StoreLayout({ children }) {
   return (
     <CurrencyProvider globalConfig={settings.global_config}>
       <div className="min-h-screen flex flex-col bg-white dark:bg-[#040B16] text-slate-900 dark:text-white transition-colors">
-        <StoreHeader settings={settings} />
+        <StoreHeader settings={settings} searchProducts={searchProducts} />
         <main className="flex-1">{children}</main>
         <StoreFooter settings={settings} />
         <CartDrawer />

@@ -26,8 +26,11 @@ export default async function ShopPage({ searchParams }) {
     getProducts(),
   ]);
 
+  const catalogKey = `${initialCategory}|${initialSearch}|${initialSort}|${initialInStockOnly}|${initialDealsOnly}`;
+
   return (
     <ShopCatalog
+      key={catalogKey}
       categories={categories}
       products={products}
       initialCategory={initialCategory}
