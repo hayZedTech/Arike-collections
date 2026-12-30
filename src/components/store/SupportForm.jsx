@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { normalizeWhatsAppNumber } from "@/lib/utils";
+import { PhoneInputWithCountry } from "@/components/PhoneInputWithCountry";
 
 const TOPICS = [
   "Order Issue",
@@ -183,12 +184,10 @@ export function SupportForm({ settings }) {
                   <label className="block text-sm font-semibold text-slate-700 dark:text-slate-100 mb-1.5">
                     Phone / WhatsApp Number
                   </label>
-                  <input
-                    type="tel"
+                  <PhoneInputWithCountry
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="e.g. 0901 515 1503"
-                    className={inputClass}
+                    onChange={setPhone}
+                    placeholder="901 515 1503"
                   />
                 </div>
 

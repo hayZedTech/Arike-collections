@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PhoneInputWithCountry } from "@/components/PhoneInputWithCountry";
 import { useCart } from "@/context/CartContext";
 import { useCurrency } from "@/context/CurrencyContext";
 import {
@@ -322,13 +323,11 @@ export function CheckoutClient({ settings, deliveryZones = [] }) {
                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-100 mb-1.5">
                   Phone / WhatsApp Number *
                 </label>
-                <input
-                  type="tel"
+                <PhoneInputWithCountry
                   required
                   value={customerPhone}
-                  onChange={(e) => setCustomerPhone(e.target.value)}
-                  placeholder="e.g. 09015151503"
-                  className={inputClass}
+                  onChange={setCustomerPhone}
+                  placeholder="901 515 1503"
                 />
               </div>
 

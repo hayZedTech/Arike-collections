@@ -23,6 +23,7 @@ import { compressImageForUpload } from "@/lib/imageCompression";
 import { confirmAction } from "@/lib/swal";
 import { DEFAULT_GLOBAL_CONFIG, SUPPORTED_CURRENCIES } from "@/lib/utils";
 import { AccountSecurityPanel } from "@/components/admin/AccountSecurityPanel";
+import { PhoneInputWithCountry } from "@/components/PhoneInputWithCountry";
 
 const FALLBACK_HERO_MEDIA = {
   background: { url: "/images/hero-bg.jpg", public_id: "" },
@@ -1087,14 +1088,11 @@ export function SettingsForm({
                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-100 mb-1.5">
                   Primary WhatsApp Number *
                 </label>
-                <input
-                  type="text"
+                <PhoneInputWithCountry
                   required
                   value={form.whatsapp_number || ""}
-                  onChange={(e) =>
-                    updateField("whatsapp_number", e.target.value)
-                  }
-                  className={inputClass}
+                  onChange={(val) => updateField("whatsapp_number", val)}
+                  placeholder="901 515 1503"
                 />
               </div>
 
@@ -1102,13 +1100,10 @@ export function SettingsForm({
                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-100 mb-1.5">
                   Secondary Phone Number (Optional)
                 </label>
-                <input
-                  type="text"
+                <PhoneInputWithCountry
                   value={form.secondary_phone || ""}
-                  onChange={(e) =>
-                    updateField("secondary_phone", e.target.value)
-                  }
-                  className={inputClass}
+                  onChange={(val) => updateField("secondary_phone", val)}
+                  placeholder="Optional backup number"
                 />
               </div>
 

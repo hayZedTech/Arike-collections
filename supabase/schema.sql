@@ -359,6 +359,13 @@ drop policy if exists "Authenticated can manage store settings" on public.store_
 create policy "Authenticated can manage store settings" on public.store_settings
   for all to authenticated using (true) with check (true);
 
+-- Grant schema & table privileges to Supabase API roles (RLS policies above enforce row-level access)
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated, service_role;
+grant usage, select on all sequences in schema public to anon, authenticated, service_role;
+alter default privileges in schema public grant select, insert, update, delete on tables to anon, authenticated, service_role;
+alter default privileges in schema public grant usage, select on sequences to anon, authenticated, service_role;
+
 -- 13. INITIAL 20 STORE CATEGORIES
 insert into public.categories (name, slug, description, display_order)
 values
@@ -382,7 +389,7 @@ values
   ('Travel & Luggage', 'travel-and-luggage', 'Suitcases, duffel bags, travel organizers, and neck pillows.', 18),
   ('Stationery & Office', 'stationery-and-office', 'Notebooks, desk organizers, office tools, and school supplies.', 19),
   ('Gift Sets & Combos', 'gift-sets-and-combos', 'Curated gift boxes, value bundles, and special occasion sets.', 20),
-  ('Wholesale & Bulk Lots', 'wholesale-and-bulk', 'Carton deals, dozen packs, and wholesale China market stock.', 21),
+  ('Wholesale & Bulk Lots', 'wholesale-and-bulk', 'Carton deals, dozen packs, and wholesale bulk market stock.', 21),
   ('Solar & Power Solutions', 'solar-and-power', 'Solar lights, rechargeable fans, inverters, and high-capacity power banks.', 22)
 on conflict (slug) do nothing;
 

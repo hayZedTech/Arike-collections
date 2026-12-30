@@ -11,6 +11,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PhoneInputWithCountry } from "@/components/PhoneInputWithCountry";
 import { useCurrency } from "@/context/CurrencyContext";
 import {
   buildOrderWhatsAppUrl,
@@ -98,13 +99,11 @@ export function TrackOrderClient({ settings, initialOrderRef = "" }) {
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
               Phone Number *
             </label>
-            <input
-              type="tel"
+            <PhoneInputWithCountry
               required
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="e.g. 09015151503"
-              className="w-full px-4 py-3 rounded-xl bg-sky-50/40 dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
+              onChange={setPhone}
+              placeholder="901 515 1503"
             />
           </div>
 
