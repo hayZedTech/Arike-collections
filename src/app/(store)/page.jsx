@@ -259,17 +259,17 @@ export default async function HomePage() {
             <div className="rounded-3xl border border-dashed border-sky-300 dark:border-slate-700 bg-white dark:bg-[#0B172E] p-12 text-center">
               <ShoppingBag className="h-12 w-12 text-[#0EA5E9] mx-auto mb-3" />
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                Your catalog is ready
+                New arrivals coming soon
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-md mx-auto">
-                Products published in the {settings.store_name} Admin Dashboard
-                will appear here immediately.
+                We are curating fresh items for {settings.store_name}. Check
+                back shortly or reach out to our team for custom requests.
               </p>
               <Link
-                href="/admin"
+                href="/support"
                 className="mt-5 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-bold shadow-md shadow-sky-500/20"
               >
-                Open Admin Portal
+                Contact Support
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

@@ -214,10 +214,10 @@ export function StoreFooter({ settings }) {
             {settings.tagline || "Curated Quality • Timeless Style."}
           </p>
           <Link
-            href="/admin"
+            href="/track-order"
             className="text-white hover:underline font-bold transition-colors"
           >
-            Admin Portal
+            Track Your Order
           </Link>
         </div>
       </div>
