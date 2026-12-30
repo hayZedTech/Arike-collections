@@ -61,6 +61,7 @@ export function ProductManager({
   const [page, setPage] = useState(1);
   const PAGE_SIZE = 10;
   const [modalOpen, setModalOpen] = useState(false);
+  const [viewingProduct, setViewingProduct] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -400,10 +401,10 @@ export function ProductManager({
                 <table className="w-full table-fixed text-left text-sm">
                   <thead className="bg-sky-50/70 dark:bg-[#071124] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-200">
                     <tr>
-                      <th className="w-[44%] px-4 py-3.5">Product &amp; Category</th>
+                      <th className="w-[41%] px-4 py-3.5">Product &amp; Category</th>
                       <th className="w-[22%] px-4 py-3.5">Price &amp; Stock</th>
                       <th className="w-[22%] px-4 py-3.5">Visibility</th>
-                      <th className="w-[12%] px-4 py-3.5 text-right">Actions</th>
+                      <th className="w-[15%] px-4 py-3.5 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-sky-100 dark:divide-slate-800">
@@ -556,9 +557,19 @@ export function ProductManager({
                           <div className="inline-flex items-center gap-1">
                             <button
                               type="button"
+                              onClick={() => setViewingProduct(product)}
+                              className="p-2 rounded-lg text-slate-600 dark:text-slate-200 hover:text-[#0284C7] hover:bg-sky-50 dark:hover:bg-slate-800 cursor-pointer"
+                              aria-label="View product details"
+                              title="View product details"
+                            >
+                              <Eye className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
                               onClick={() => openEditModal(product)}
                               className="p-2 rounded-lg text-slate-600 dark:text-slate-200 hover:text-[#0284C7] hover:bg-sky-50 dark:hover:bg-slate-800 cursor-pointer"
                               aria-label="Edit product"
+                              title="Edit product"
                             >
                               <Edit3 className="h-4 w-4" />
                             </button>
@@ -567,6 +578,7 @@ export function ProductManager({
                               onClick={() => handleDelete(product)}
                               className="p-2 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer"
                               aria-label="Delete product"
+                              title="Delete product"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -651,6 +663,15 @@ export function ProductManager({
                         >
                           <Zap className="h-3.5 w-3.5" />
                           <span>Deal</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setViewingProduct(product)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-sky-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          <span>View</span>
                         </button>
 
                         <button
@@ -1094,6 +1115,211 @@ export function ProductManager({
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {viewingProduct && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/70 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Product details"
+        >
+          <div className="bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div className="px-6 py-4 border-b border-sky-100 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white truncate">
+                  {viewingProduct.name}
+                </h2>
+                <p className="text-xs text-[#0284C7] dark:text-sky-300 font-semibold">
+                  {viewingProduct.category?.name || "Other"}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setViewingProduct(null)}
+                className="p-2 rounded-full text-slate-500 hover:bg-sky-50 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+                aria-label="Close product details"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="p-6 overflow-y-auto space-y-5 text-sm">
+              {viewingProduct.images?.length > 0 && (
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                  {viewingProduct.images.map((img, idx) => (
+                    <div
+                      key={img.public_id || img.url || idx}
+                      className="relative aspect-square rounded-xl overflow-hidden bg-sky-50 dark:bg-[#071124] border border-sky-100 dark:border-slate-700"
+                    >
+                      <Image
+                        src={img.url}
+                        alt={`${viewingProduct.name} ${idx + 1}`}
+                        fill
+                        sizes="140px"
+                        className="object-contain p-1"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="rounded-xl bg-sky-50/60 dark:bg-[#071124] border border-sky-100 dark:border-slate-800 p-3">
+                  <p className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                    Price
+                  </p>
+                  <p className="text-base font-extrabold text-[#0284C7] dark:text-sky-300 mt-0.5">
+                    {formatNaira(Number(viewingProduct.price))}
+                  </p>
+                  {viewingProduct.compare_at_price && (
+                    <p className="text-xs text-slate-400 line-through">
+                      {formatNaira(Number(viewingProduct.compare_at_price))}
+                    </p>
+                  )}
+                </div>
+
+                <div className="rounded-xl bg-sky-50/60 dark:bg-[#071124] border border-sky-100 dark:border-slate-800 p-3">
+                  <p className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                    Stock
+                  </p>
+                  <p className="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
+                    {viewingProduct.stock}
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-sky-50/60 dark:bg-[#071124] border border-sky-100 dark:border-slate-800 p-3 col-span-2 sm:col-span-1">
+                  <p className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                    Availability
+                  </p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
+                    {viewingProduct.market_meta?.sourcing === "china_preorder"
+                      ? "Pre-Order"
+                      : "Ready Stock"}
+                  </p>
+                  {viewingProduct.market_meta?.lead_time && (
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      ETA: {viewingProduct.market_meta.lead_time}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {(viewingProduct.market_meta?.wholesale_min_qty >= 2 ||
+                viewingProduct.market_meta?.unit_label) && (
+                <div className="rounded-xl bg-emerald-50/60 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-slate-700 dark:text-slate-200">
+                    Selling Unit: Per{" "}
+                    {viewingProduct.market_meta?.unit_label || "Piece"}
+                  </span>
+                  {viewingProduct.market_meta?.wholesale_min_qty >= 2 &&
+                    viewingProduct.market_meta?.wholesale_price && (
+                      <span className="font-bold text-emerald-700 dark:text-emerald-300">
+                        Bulk {viewingProduct.market_meta.wholesale_min_qty}+:{" "}
+                        {formatNaira(
+                          Number(viewingProduct.market_meta.wholesale_price)
+                        )}{" "}
+                        each
+                      </span>
+                    )}
+                </div>
+              )}
+
+              {(viewingProduct.sizes?.length > 0 ||
+                viewingProduct.colors?.length > 0) && (
+                <div className="space-y-2">
+                  {viewingProduct.sizes?.length > 0 && (
+                    <div>
+                      <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">
+                        Sizes
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {viewingProduct.sizes.map((s) => (
+                          <span
+                            key={s}
+                            className="px-2.5 py-0.5 rounded-md bg-sky-50 dark:bg-slate-800 border border-sky-100 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200"
+                          >
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {viewingProduct.colors?.length > 0 && (
+                    <div>
+                      <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">
+                        Colors
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {viewingProduct.colors.map((c) => (
+                          <span
+                            key={c}
+                            className="px-2.5 py-0.5 rounded-md bg-sky-50 dark:bg-slate-800 border border-sky-100 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200"
+                          >
+                            {c}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div>
+                <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">
+                  Description
+                </p>
+                <p className="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">
+                  {viewingProduct.description || "No description provided."}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
+                    viewingProduct.is_active
+                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                      : "bg-slate-100 text-slate-600 border border-slate-200"
+                  }`}
+                >
+                  {viewingProduct.is_active ? "Active on Storefront" : "Draft"}
+                </span>
+                {viewingProduct.is_featured && (
+                  <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                    Featured
+                  </span>
+                )}
+                {viewingProduct.is_flash_deal && (
+                  <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-[#0284C7] border border-sky-200">
+                    Flash Deal
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="px-6 py-4 border-t border-sky-100 dark:border-slate-800 flex items-center justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setViewingProduct(null)}
+                className="px-5 py-2 rounded-full border border-sky-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-200 cursor-pointer"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = viewingProduct;
+                  setViewingProduct(null);
+                  openEditModal(target);
+                }}
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] text-white text-sm font-bold shadow-md shadow-sky-500/20 cursor-pointer"
+              >
+                <Edit3 className="h-4 w-4" />
+                <span>Edit Product</span>
+              </button>
+            </div>
           </div>
         </div>
       )}
