@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { getCategories, getProducts, getStoreSettings } from "@/lib/data";
 import { normalizeWhatsAppNumber } from "@/lib/utils";
-import { ProductCard } from "@/components/store/ProductCard";
+import { HomeProductSectionGrid } from "@/components/store/HomeProductSectionGrid";
 import { HomeCategoryDropdown } from "@/components/store/HomeCategoryDropdown";
 
 export const revalidate = 60;
@@ -224,11 +224,11 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6">
-              {flashDeals.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            <HomeProductSectionGrid
+              products={flashDeals}
+              variant="blue"
+              gridClassName="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6"
+            />
           </div>
         </section>
       )}
@@ -277,11 +277,12 @@ export default async function HomePage() {
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
-              {showcaseProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            <HomeProductSectionGrid
+              products={showcaseProducts}
+              variant="light"
+              showSaleToggle
+              gridClassName="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"
+            />
           )}
         </div>
       </section>
