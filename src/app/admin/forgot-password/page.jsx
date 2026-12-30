@@ -105,7 +105,7 @@ export default function AdminForgotPasswordPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="arikeadeireoluwa31@gmail.com"
+                  placeholder="admin@example.com"
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-sky-50/40 dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                 />
               </div>
