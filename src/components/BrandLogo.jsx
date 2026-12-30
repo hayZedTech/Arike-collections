@@ -84,7 +84,11 @@ export function BrandLogo({ variant = "auto", compact = false }) {
           </span>
         </div>
         <span
-          className={`hidden sm:block text-[9px] font-semibold tracking-[0.2em] uppercase mt-0.5 whitespace-nowrap ${
+          className={`hidden sm:block font-semibold uppercase mt-0.5 whitespace-nowrap ${
+            compact
+              ? "text-[8.5px] tracking-[0.11em]"
+              : "text-[9px] tracking-[0.2em]"
+          } ${
             isAlwaysLight
               ? "text-white/90"
               : "text-slate-500 dark:text-sky-200/80"

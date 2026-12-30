@@ -52,7 +52,7 @@ export function StoreFooter({ settings }) {
                   href="/categories"
                   className="hover:text-sky-100 transition-colors"
                 >
-                  All Departments
+                  All Categories
                 </Link>
               </li>
               <li>

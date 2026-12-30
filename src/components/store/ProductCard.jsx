@@ -352,7 +352,7 @@ export function ProductCard({ product }) {
               {isInCart ? (
                 <>
                   <Check className="h-3 w-3 sm:h-3.5 sm:w-3.5 stroke-[2.5]" />
-                  <span>In Bag ({inCartQty})</span>
+                  <span>In Cart ({inCartQty})</span>
                 </>
               ) : (
                 <>

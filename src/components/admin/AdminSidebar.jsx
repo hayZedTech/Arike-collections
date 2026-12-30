@@ -98,7 +98,7 @@ export function AdminSidebar({
   const navItems = [
     { href: "/admin", label: "Overview", icon: LayoutDashboard },
     { href: "/admin/products", label: "Products & Reviews", icon: Package },
-    { href: "/admin/categories", label: "Departments", icon: FolderKanban },
+    { href: "/admin/categories", label: "Categories", icon: FolderKanban },
     {
       href: "/admin/orders",
       label: "Orders",

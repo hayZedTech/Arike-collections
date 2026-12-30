@@ -95,7 +95,7 @@ export async function POST(request) {
 
     if (items.length === 0) {
       return NextResponse.json(
-        { error: "Your bag is empty." },
+        { error: "Your cart is empty." },
         { status: 400 }
       );
     }
@@ -127,7 +127,7 @@ export async function POST(request) {
         return NextResponse.json(
           {
             error:
-              "One or more products in your bag are no longer available.",
+              "One or more products in your cart are no longer available.",
           },
           { status: 400 }
         );

@@ -8,7 +8,11 @@ import { SettingsForm } from "@/components/admin/SettingsForm";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminSettingsPage() {
+export default async function AdminSettingsPage({ searchParams }) {
+  const resolvedParams = await searchParams;
+  const initialTab =
+    typeof resolvedParams?.tab === "string" ? resolvedParams.tab : "hero";
+
   const [settings, categories] = await Promise.all([
     getStoreSettings(),
     getCategories(),
@@ -28,6 +32,7 @@ export default async function AdminSettingsPage() {
       initialSettings={settings}
       categories={categories}
       currentUserEmail={currentUserEmail}
+      initialTab={initialTab}
     />
   );
 }

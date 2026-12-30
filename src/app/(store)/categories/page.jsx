@@ -7,9 +7,9 @@ import { CategoryIcon } from "@/components/CategoryIcon";
 export const revalidate = 60;
 
 export const metadata = {
-  title: "Departments",
+  title: "Categories",
   description:
-    "Browse all departments at ArikeCollections — Fashion, Shoes, Bags, Jewellery, Beauty, Gadgets & Home Essentials.",
+    "Browse all categories at ArikeCollections — Fashion, Shoes, Bags, Jewellery, Beauty, Gadgets & Home Essentials.",
 };
 
 export default async function CategoriesPage() {
@@ -33,13 +33,13 @@ export default async function CategoriesPage() {
       <div className="bg-gradient-to-r from-[#0369A1] via-[#0284C7] to-[#0EA5E9] text-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-100 mb-2">
-            ArikeCollections Departments
+            ArikeCollections Categories
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-bold text-white">
-            Shop by Department
+            Shop by Category
           </h1>
           <p className="text-sm sm:text-base text-white/90 mt-2.5 max-w-2xl leading-relaxed">
-            Explore our curated departments from everyday fashion to smart home
+            Explore our curated categories from everyday fashion to smart home
             essentials — organized for effortless discovery.
           </p>
         </div>
@@ -50,7 +50,7 @@ export default async function CategoriesPage() {
           <div className="rounded-3xl border border-dashed border-sky-200 dark:border-slate-700 bg-white dark:bg-[#0B172E] p-14 text-center">
             <FolderKanban className="h-12 w-12 text-[#0284C7]/50 dark:text-slate-500 mx-auto mb-3" />
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Departments coming soon
+              Categories coming soon
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5 max-w-md mx-auto">
               We are organizing our latest collections for you. Check back
@@ -97,7 +97,7 @@ export default async function CategoriesPage() {
                   )}
 
                   <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#0284C7] dark:text-sky-300 group-hover:gap-2.5 transition-all">
-                    <span>Explore Department</span>
+                    <span>Explore Category</span>
                     <ArrowRight className="h-4 w-4" />
                   </div>
                 </Link>

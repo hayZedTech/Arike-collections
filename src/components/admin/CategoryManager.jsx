@@ -90,7 +90,7 @@ export function CategoryManager({ initialCategories }) {
       });
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error || "Could not save department");
+        toast.error(data.error || "Could not save category");
         return;
       }
 
@@ -102,18 +102,18 @@ export function CategoryManager({ initialCategories }) {
               a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
             )
         );
-        toast.success("Department updated");
+        toast.success("Category updated");
       } else {
         setCategories((prev) =>
           [...prev, data.category].sort((a, b) =>
             a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
           )
         );
-        toast.success("Department created");
+        toast.success("Category created");
       }
       setModalOpen(false);
     } catch {
-      toast.error("Network error while saving department");
+      toast.error("Network error while saving category");
     } finally {
       setSaving(false);
     }
@@ -122,8 +122,8 @@ export function CategoryManager({ initialCategories }) {
   async function handleDelete(cat) {
     const confirmed = await confirmAction({
       title: `Remove "${cat.name}"?`,
-      text: "Products in this department will remain in your store under Other.",
-      confirmText: "Yes, remove department",
+      text: "Products in this category will remain in your store under Other.",
+      confirmText: "Yes, remove category",
       icon: "warning",
       isDanger: true,
     });
@@ -132,7 +132,7 @@ export function CategoryManager({ initialCategories }) {
     const res = await fetch(`/api/categories/${cat.id}`, { method: "DELETE" });
     const data = await res.json();
     if (!res.ok) {
-      toast.error(data.error || "Could not delete department");
+      toast.error(data.error || "Could not delete category");
       return;
     }
     setCategories((prev) => prev.filter((c) => c.id !== cat.id));
@@ -144,7 +144,7 @@ export function CategoryManager({ initialCategories }) {
     if (existing) {
       const confirmed = await confirmAction({
         title: `Remove "${libCat.name}"?`,
-        text: "This removes the department from your live storefront.",
+        text: "This removes the category from your live storefront.",
         confirmText: "Yes, remove",
         icon: "warning",
         isDanger: true,
@@ -159,7 +159,7 @@ export function CategoryManager({ initialCategories }) {
           method: "DELETE",
         });
         if (!res.ok) {
-          toast.error("Could not remove department");
+          toast.error("Could not remove category");
           return;
         }
         setCategories((prev) => prev.filter((c) => c.id !== existing.id));
@@ -172,14 +172,14 @@ export function CategoryManager({ initialCategories }) {
         });
         const data = await res.json();
         if (!res.ok) {
-          toast.error(data.error || "Could not add department");
+          toast.error(data.error || "Could not add category");
           return;
         }
         setCategories((prev) => [...prev, data.category]);
         toast.success(`Added "${libCat.name}"`);
       }
     } catch {
-      toast.error("Network error updating department");
+      toast.error("Network error updating category");
     } finally {
       setTogglingSlug(null);
     }
@@ -195,13 +195,13 @@ export function CategoryManager({ initialCategories }) {
       });
       const data = await res.json();
       if (!res.ok) {
-        toast.error(data.error || "Could not populate departments");
+        toast.error(data.error || "Could not populate categories");
         return;
       }
       await refreshCategories();
-      toast.success(`All ${CATEGORY_LIBRARY.length} store departments populated!`);
+      toast.success(`All ${CATEGORY_LIBRARY.length} store categories populated!`);
     } catch {
-      toast.error("Failed to populate departments");
+      toast.error("Failed to populate categories");
     } finally {
       setSeeding(false);
     }
@@ -212,11 +212,11 @@ export function CategoryManager({ initialCategories }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-            Departments
+            Categories
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
             Icons are assigned automatically. Pick from the ready-made library
-            or create custom departments.
+            or create custom categories.
           </p>
         </div>
 
@@ -236,7 +236,7 @@ export function CategoryManager({ initialCategories }) {
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white text-sm font-semibold shadow-md shadow-sky-500/20 transition-all cursor-pointer"
           >
             <Plus className="h-4 w-4" />
-            <span>Custom Department</span>
+            <span>Custom Category</span>
           </button>
         </div>
       </div>
@@ -246,10 +246,10 @@ export function CategoryManager({ initialCategories }) {
           <FolderKanban className="h-12 w-12 text-[#0284C7]/50 mx-auto" />
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              No departments active yet
+              No categories active yet
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-md mx-auto">
-              Open the Library to toggle any of our {CATEGORY_LIBRARY.length} pre-built departments, or
+              Open the Library to toggle any of our {CATEGORY_LIBRARY.length} pre-built categories, or
               add all in one click.
             </p>
           </div>
@@ -265,7 +265,7 @@ export function CategoryManager({ initialCategories }) {
               ) : (
                 <Sparkles className="h-4 w-4" />
               )}
-              <span>Populate All {CATEGORY_LIBRARY.length} Departments</span>
+              <span>Populate All {CATEGORY_LIBRARY.length} Categories</span>
             </button>
           </div>
         </div>
@@ -296,7 +296,7 @@ export function CategoryManager({ initialCategories }) {
                   type="button"
                   onClick={() => openEdit(cat)}
                   className="p-1.5 rounded-lg text-slate-600 dark:text-slate-200 hover:text-[#0284C7] hover:bg-sky-50 dark:hover:bg-slate-800 cursor-pointer"
-                  aria-label="Edit department"
+                  aria-label="Edit category"
                 >
                   <Edit3 className="h-4 w-4" />
                 </button>
@@ -304,7 +304,7 @@ export function CategoryManager({ initialCategories }) {
                   type="button"
                   onClick={() => handleDelete(cat)}
                   className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer"
-                  aria-label="Delete department"
+                  aria-label="Delete category"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -320,10 +320,10 @@ export function CategoryManager({ initialCategories }) {
             <div className="px-6 py-4 border-b border-sky-100 dark:border-slate-800 flex items-center justify-between gap-4">
               <div>
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Department Library
+                  Category Library
                 </h2>
                 <p className="text-xs text-slate-600 dark:text-slate-300">
-                  Toggle departments on or off for your live storefront.
+                  Toggle categories on or off for your live storefront.
                 </p>
               </div>
               <button
@@ -342,7 +342,7 @@ export function CategoryManager({ initialCategories }) {
                   type="text"
                   value={librarySearch}
                   onChange={(e) => setLibrarySearch(e.target.value)}
-                  placeholder={`Search ${CATEGORY_LIBRARY.length} ready-made departments...`}
+                  placeholder={`Search ${CATEGORY_LIBRARY.length} ready-made categories...`}
                   className="w-full pl-9 pr-4 py-2 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                 />
               </div>
@@ -426,7 +426,7 @@ export function CategoryManager({ initialCategories }) {
           <div className="bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
             <div className="px-6 py-4 border-b border-sky-100 dark:border-slate-800 flex items-center justify-between">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                {form.id ? "Edit Department" : "Create Custom Department"}
+                {form.id ? "Edit Category" : "Create Custom Category"}
               </h2>
               <button
                 type="button"
@@ -440,7 +440,7 @@ export function CategoryManager({ initialCategories }) {
             <form onSubmit={handleSave} className="p-6 space-y-4">
               <div>
                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-100 mb-1.5">
-                  Department Name *
+                  Category Name *
                 </label>
                 <input
                   type="text"
@@ -467,7 +467,7 @@ export function CategoryManager({ initialCategories }) {
                       description: e.target.value,
                     }))
                   }
-                  placeholder="Short description for this department"
+                  placeholder="Short description for this category"
                   className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#071124] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
                 />
               </div>
@@ -486,7 +486,7 @@ export function CategoryManager({ initialCategories }) {
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#0EA5E9] hover:from-[#0369A1] hover:to-[#0284C7] text-white text-sm font-bold shadow-md shadow-sky-500/20 cursor-pointer"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-                  <span>{form.id ? "Save Changes" : "Create Department"}</span>
+                  <span>{form.id ? "Save Changes" : "Create Category"}</span>
                 </button>
               </div>
             </form>

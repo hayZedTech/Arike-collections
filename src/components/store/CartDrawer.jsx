@@ -26,8 +26,8 @@ export function CartDrawer() {
 
   async function handleClearAll() {
     const confirmed = await confirmAction({
-      title: "Clear your shopping bag?",
-      text: `This removes all ${totalItems} ${totalItems === 1 ? "item" : "items"} from your bag.`,
+      title: "Clear your shopping cart?",
+      text: `This removes all ${totalItems} ${totalItems === 1 ? "item" : "items"} from your cart.`,
       confirmText: "Yes, clear all",
       icon: "warning",
       isDanger: true,
@@ -35,7 +35,7 @@ export function CartDrawer() {
     if (!confirmed) return;
 
     clearCart();
-    toast.success("Shopping bag cleared");
+    toast.success("Shopping cart cleared");
   }
 
   return (
@@ -64,7 +64,7 @@ export function CartDrawer() {
                 </div>
                 <div className="min-w-0">
                   <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                    Your Bag
+                    Your Cart
                   </h2>
                   <p className="text-xs text-slate-600 dark:text-slate-300">
                     {totalItems} {totalItems === 1 ? "item" : "items"} selected
@@ -88,7 +88,7 @@ export function CartDrawer() {
                   type="button"
                   onClick={closeCart}
                   className="p-2 rounded-full text-slate-500 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800 cursor-pointer"
-                  aria-label="Close bag"
+                  aria-label="Close cart"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -102,7 +102,7 @@ export function CartDrawer() {
                     <ShoppingBag className="h-8 w-8" />
                   </div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                    Your bag is empty
+                    Your cart is empty
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-xs">
                     Explore our curated collection and add items here.

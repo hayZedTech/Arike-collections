@@ -38,7 +38,7 @@ export function StoreHeader({ settings }) {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/shop", label: "Shop" },
-    { href: "/categories", label: "Departments" },
+    { href: "/categories", label: "Categories" },
     { href: "/track-order", label: "Track Order" },
     { href: "/how-to-order", label: "How to Order" },
     { href: "/support", label: "Support" },
@@ -176,10 +176,10 @@ export function StoreHeader({ settings }) {
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 500, damping: 20 }}
               className="relative inline-flex items-center justify-center gap-1.5 h-9 px-3 sm:h-10 sm:px-4 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-bold whitespace-nowrap shadow-md shadow-sky-500/25 transition-colors cursor-pointer shrink-0"
-              aria-label="Open shopping bag"
+              aria-label="Open shopping cart"
             >
               <ShoppingBag className="h-4 w-4 shrink-0" />
-              <span className="hidden sm:inline">Bag</span>
+              <span className="hidden sm:inline">Cart</span>
               {totalItems > 0 && (
                 <span className="inline-flex items-center justify-center min-w-4.5 h-4.5 px-1 rounded-full bg-white text-[#0284C7] text-[11px] font-extrabold">
                   {totalItems}

@@ -78,6 +78,7 @@ export function SettingsForm({
   initialSettings,
   categories = [],
   currentUserEmail = "",
+  initialTab = "hero",
 }) {
   const [form, setForm] = useState({
     ...initialSettings,
@@ -91,7 +92,10 @@ export function SettingsForm({
       },
     },
   });
-  const [activeTab, setActiveTab] = useState("hero");
+  const validTabIds = TABS.map((t) => t.id);
+  const [activeTab, setActiveTab] = useState(
+    validTabIds.includes(initialTab) ? initialTab : "hero"
+  );
   const [uploadingSlot, setUploadingSlot] = useState(null);
   const [syncingRates, setSyncingRates] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -600,7 +604,7 @@ export function SettingsForm({
 
           <div className="space-y-4">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              3 Department Spotlight Cards
+              3 Category Spotlight Cards
             </h2>
             <div className="grid grid-cols-1 gap-4">
               {form.hero_media.highlights.map((card, idx) => {
@@ -712,7 +716,7 @@ export function SettingsForm({
                             }}
                             className={inputClass}
                           >
-                            <option value="">Quick-pick department...</option>
+                            <option value="">Quick-pick category...</option>
                             <option value="/shop">All Products (/shop)</option>
                             {categories.map((cat) => (
                               <option

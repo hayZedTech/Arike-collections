@@ -100,7 +100,7 @@ export function WishlistDrawer() {
     }
 
     if (addedCount === 0) {
-      toast.info("Select size/color options on each item to add to bag.");
+      toast.info("Select size/color options on each item to add to cart.");
     }
   }
 
@@ -260,13 +260,13 @@ export function WishlistDrawer() {
                             {isInCart ? (
                               <>
                                 <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                                <span>In Bag ({inCartQty})</span>
+                                <span>In Cart ({inCartQty})</span>
                               </>
                             ) : (
                               <>
                                 <ShoppingBag className="h-3.5 w-3.5" />
                                 <span>
-                                  {outOfStock ? "Out of Stock" : "Add to Bag"}
+                                  {outOfStock ? "Out of Stock" : "Add to Cart"}
                                 </span>
                               </>
                             )}
@@ -294,14 +294,14 @@ export function WishlistDrawer() {
                     <>
                       <ShoppingBag className="h-4 w-4" />
                       <span>
-                        Add All to Bag ({addableItems.length}{" "}
+                        Add All to Cart ({addableItems.length}{" "}
                         {addableItems.length === 1 ? "item" : "items"})
                       </span>
                     </>
                   ) : (
                     <>
                       <Check className="h-4 w-4 stroke-[2.5]" />
-                      <span>All Items in Bag — View Bag</span>
+                      <span>All Items in Cart — View Cart</span>
                     </>
                   )}
                 </button>

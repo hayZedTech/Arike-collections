@@ -378,7 +378,7 @@ export function ProductManager({
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              placeholder="Search products by name or department..."
+              placeholder="Search products by name or category..."
               className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
             />
           </div>
@@ -402,7 +402,7 @@ export function ProductManager({
                     <thead className="bg-sky-50/70 dark:bg-[#071124] text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-200">
                       <tr>
                         <th className="px-5 py-3.5">Product</th>
-                        <th className="px-5 py-3.5">Department</th>
+                        <th className="px-5 py-3.5">Category</th>
                         <th className="px-5 py-3.5">Price</th>
                         <th className="px-5 py-3.5">Stock</th>
                         <th className="px-5 py-3.5">Visibility &amp; Badges</th>
@@ -627,7 +627,7 @@ export function ProductManager({
                     }
                     rows={[
                       {
-                        label: "Department",
+                        label: "Category",
                         value: product.category?.name || "Other",
                       },
                       {
@@ -816,7 +816,7 @@ export function ProductManager({
 
                 <div>
                   <label className="block text-sm font-semibold text-slate-700 dark:text-slate-100 mb-1.5">
-                    Department
+                    Category
                   </label>
                   <SearchableCategorySelect
                     categories={categories}

@@ -38,7 +38,7 @@ export function HomeCategoryDropdown({ categories = [] }) {
             }`}
           >
             <LayoutGrid className="h-4 w-4 shrink-0" />
-            <span>Departments</span>
+            <span>Categories</span>
             <span className="hidden sm:inline px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/15 text-[11px]">
               {categories.length}
             </span>
@@ -80,10 +80,10 @@ export function HomeCategoryDropdown({ categories = [] }) {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-sky-300">
-                  Browse All Shopping Departments
+                  Browse All Shopping Categories
                 </p>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  Pick any department to filter products immediately.
+                  Pick any category to filter products immediately.
                 </p>
               </div>
 
@@ -93,7 +93,7 @@ export function HomeCategoryDropdown({ categories = [] }) {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Filter departments..."
+                  placeholder="Filter categories..."
                   className="w-full pl-8 pr-7 py-2 rounded-full bg-sky-50/70 dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/40"
                 />
                 {query && (
@@ -110,7 +110,7 @@ export function HomeCategoryDropdown({ categories = [] }) {
 
             {filtered.length === 0 ? (
               <p className="text-xs text-slate-500 py-4 text-center">
-                No department matches &quot;{query}&quot;
+                No category matches &quot;{query}&quot;
               </p>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">

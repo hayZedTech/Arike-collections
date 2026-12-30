@@ -137,7 +137,7 @@ export function SearchableCategorySelect({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search department..."
+                placeholder="Search category..."
                 className="w-full pl-8 pr-7 py-2 rounded-xl bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
               />
               {query && (
@@ -202,7 +202,7 @@ export function SearchableCategorySelect({
 
             {filtered.length === 0 && !showOtherOption && (
               <li className="px-3 py-4 text-center text-xs text-slate-500">
-                No department matches &quot;{query}&quot;
+                No category matches &quot;{query}&quot;
               </li>
             )}
           </ul>

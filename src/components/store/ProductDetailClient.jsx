@@ -539,12 +539,12 @@ export function ProductDetailClient({
                 {isInCart ? (
                   <>
                     <Check className="h-5 w-5 stroke-[2.5]" />
-                    <span>View Bag ({inCartQty})</span>
+                    <span>View Cart ({inCartQty})</span>
                   </>
                 ) : (
                   <>
                     <ShoppingBag className="h-5 w-5" />
-                    <span>{outOfStock ? "Out of Stock" : "Add to Bag"}</span>
+                    <span>{outOfStock ? "Out of Stock" : "Add to Cart"}</span>
                   </>
                 )}
               </button>

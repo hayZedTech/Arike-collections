@@ -137,7 +137,7 @@ export function CheckoutClient({ settings, deliveryZones = [] }) {
   async function handleSubmit(e) {
     e.preventDefault();
     if (items.length === 0) {
-      toast.error("Your shopping bag is empty.");
+      toast.error("Your shopping cart is empty.");
       return;
     }
 
@@ -202,10 +202,10 @@ export function CheckoutClient({ settings, deliveryZones = [] }) {
           <ShoppingBag className="h-8 w-8" />
         </div>
         <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">
-          Your shopping bag is empty
+          Your shopping cart is empty
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
-          Add items to your bag before checking out.
+          Add items to your cart before checking out.
         </p>
         <Link
           href="/shop"

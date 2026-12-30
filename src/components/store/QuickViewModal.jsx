@@ -351,12 +351,12 @@ export function QuickViewModal({ product, onClose }) {
               {isInCart ? (
                 <>
                   <Check className="h-4 w-4 stroke-[2.5]" />
-                  <span>View Bag ({inCartQty})</span>
+                  <span>View Cart ({inCartQty})</span>
                 </>
               ) : (
                 <>
                   <ShoppingBag className="h-4 w-4" />
-                  <span>{outOfStock ? "Out of Stock" : "Add to Bag"}</span>
+                  <span>{outOfStock ? "Out of Stock" : "Add to Cart"}</span>
                 </>
               )}
             </button>

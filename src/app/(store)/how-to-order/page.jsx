@@ -38,7 +38,7 @@ export default async function HowToOrderPage() {
       icon: ShoppingBag,
       title: "Select Your Pieces",
       description:
-        "Browse by department or search for your favorites, choose your preferred size or color, and add items to your shopping bag.",
+        "Browse by category or search for your favorites, choose your preferred size or color, and add items to your shopping cart.",
     },
     {
       number: "02",

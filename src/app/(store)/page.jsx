@@ -159,7 +159,7 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              {/* 3 Clean Department Cards */}
+              {/* 3 Clean Category Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {heroHighlights.map((item, idx) => (
                   <Link
@@ -195,7 +195,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* DEPARTMENT BAR */}
+      {/* CATEGORY BAR */}
       <HomeCategoryDropdown categories={categories} />
 
       {/* FLASH DEALS SECTION (Only rendered when deals exist in DB) */}
@@ -303,7 +303,7 @@ export default async function HomePage() {
             {
               step: "01",
               title: "Pick Your Items & Checkout",
-              desc: "Add pieces to your bag, apply any promo code, and enter your delivery details.",
+              desc: "Add pieces to your cart, apply any promo code, and enter your delivery details.",
               icon: ShoppingBag,
             },
             {

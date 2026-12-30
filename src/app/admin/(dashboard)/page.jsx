@@ -19,6 +19,7 @@ import {
 } from "@/lib/data";
 import { formatNaira, ORDER_STATUS_META } from "@/lib/utils";
 import { ResponsiveMobileCard } from "@/components/admin/ResponsiveMobileCard";
+import { BankDetailsQuickModal } from "@/components/admin/BankDetailsQuickModal";
 
 export const dynamic = "force-dynamic";
 
@@ -135,13 +136,7 @@ export default async function AdminOverviewPage() {
               </p>
             </div>
           </div>
-          <Link
-            href="/admin/settings"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0 self-start sm:self-center"
-          >
-            <span>Add Bank Details</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          <BankDetailsQuickModal settings={settings} />
         </div>
       )}
 

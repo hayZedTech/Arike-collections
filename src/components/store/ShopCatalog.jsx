@@ -189,7 +189,7 @@ export function ShopCatalog({
                 type="text"
                 value={searchValue}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Search products, styles, departments..."
+                placeholder="Search products, styles, categories..."
                 className="w-full pl-10 pr-9 py-2.5 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/40"
               />
               {searchValue && (
@@ -358,7 +358,7 @@ export function ShopCatalog({
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-md mx-auto">
               {hasActiveFilters
-                ? "Try clearing your search or choosing another department."
+                ? "Try clearing your search or choosing another category."
                 : "New curated pieces are being added soon. Check back shortly or reach out to our team."}
             </p>
             {hasActiveFilters && (
