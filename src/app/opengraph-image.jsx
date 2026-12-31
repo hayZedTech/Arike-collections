@@ -51,33 +51,28 @@ export default function OpenGraphImage() {
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
-                d="M23 23.5V19C23 14 27 10.5 32 10.5C37 10.5 41 14 41 19V23.5"
+                d="M31.5 12L15.5 50.5H23.5C26 46.5 29 44.5 33 44.5"
                 stroke="#FFFFFF"
-                strokeWidth="3.8"
-                strokeLinecap="round"
-              />
-              <path
-                d="M16 23.5H48L51.5 49.5C51.8 52 49.9 54 47.4 54H16.6C14.1 54 12.2 52 12.5 49.5L16 23.5Z"
-                fill="rgba(255,255,255,0.16)"
-                stroke="#FFFFFF"
-                strokeWidth="3.4"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M24.2 46.5L32 29.5L39.8 46.5"
-                stroke="#FFFFFF"
-                strokeWidth="3.8"
+                strokeWidth="3.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <path
-                d="M27 41.2H37"
+                d="M31.5 12L47.5 50.5C45 51.5 42.5 50.5 41 47.5L29 19"
                 stroke="#FFFFFF"
-                strokeWidth="3.4"
+                strokeWidth="3.5"
                 strokeLinecap="round"
+                strokeLinejoin="round"
               />
               <path
-                d="M50 8.5L51.4 12.1L55 13.5L51.4 14.9L50 18.5L48.6 14.9L45 13.5L48.6 12.1L50 8.5Z"
+                d="M35.5 44.5C23 41 13.5 40.5 13.5 33.5C13.5 27.5 21 26.5 29 34C36.5 41 48 41.5 50.5 33C52.5 26 46 21 38 27"
+                stroke="#FFFFFF"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M50.5 10L51.6 13L54.5 14L51.6 15L50.5 18L49.4 15L46.5 14L49.4 13L50.5 10Z"
                 fill="#FFFFFF"
               />
             </svg>

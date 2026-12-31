@@ -18,45 +18,39 @@ export function BrandLogo({ variant = "auto", compact = false }) {
           viewBox="0 0 64 64"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className={compact ? "h-5.5 w-5.5 sm:h-6 sm:w-6" : "h-5.5 w-5.5 sm:h-6.5 sm:w-6.5"}
+          className={compact ? "h-6 w-6 sm:h-6.5 sm:w-6.5" : "h-6 w-6 sm:h-7 sm:w-7"}
           aria-hidden="true"
         >
-          {/* Tote Handle */}
+          {/* Architectural A Left Leg & Base */}
           <path
-            d="M23 23.5V19C23 14 27 10.5 32 10.5C37 10.5 41 14 41 19V23.5"
+            d="M31.5 12L15.5 50.5H23.5C26 46.5 29 44.5 33 44.5"
+            stroke="currentColor"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* Architectural A Right Double-Line Leg */}
+          <path
+            d="M31.5 12L47.5 50.5C45 51.5 42.5 50.5 41 47.5L29 19"
             stroke="currentColor"
             strokeWidth="3.4"
             strokeLinecap="round"
-          />
-
-          {/* Structured Boutique Silhouette */}
-          <path
-            d="M16.5 23.5H47.5L51 49.5C51.3 52 49.4 54 46.9 54H17.1C14.6 54 12.7 52 13 49.5L16.5 23.5Z"
-            fill="currentColor"
-            fillOpacity={isAlwaysLight ? "0.1" : "0.16"}
-            stroke="currentColor"
-            strokeWidth="3.2"
             strokeLinejoin="round"
           />
 
-          {/* Signature Geometric A Crest */}
+          {/* Interlaced Infinity Ribbon Loop */}
           <path
-            d="M24.5 46L32 29.5L39.5 46"
+            d="M35.5 44.5C23 41 13.5 40.5 13.5 33.5C13.5 27.5 21 26.5 29 34C36.5 41 48 41.5 50.5 33C52.5 26 46 21 38 27"
             stroke="currentColor"
-            strokeWidth="3.6"
+            strokeWidth="3.4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <path
-            d="M27.2 41H36.8"
-            stroke="currentColor"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-          />
 
-          {/* Atelier Diamond Sparkle */}
+          {/* Subtle Sky Diamond Accent */}
           <path
-            d="M49.5 9.5L50.7 12.8L54 14L50.7 15.2L49.5 18.5L48.3 15.2L45 14L48.3 12.8L49.5 9.5Z"
+            d="M50.5 10L51.6 13L54.5 14L51.6 15L50.5 18L49.4 15L46.5 14L49.4 13L50.5 10Z"
             fill={isAlwaysLight ? "#0EA5E9" : "#FFFFFF"}
           />
         </svg>

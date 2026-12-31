@@ -50,6 +50,10 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
   const [updatingId, setUpdatingId] = useState(null);
   const [proofPreviewOrder, setProofPreviewOrder] = useState(null);
   const [slipOrder, setSlipOrder] = useState(null);
+  const [dateFilter, setDateFilter] = useState("all");
+  const [receiptFilter, setReceiptFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("newest");
+  const [nowMs] = useState(() => Date.now());
   const [page, setPage] = useState(1);
   const PAGE_SIZE = 10;
 
@@ -57,6 +61,24 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
     let list = orders;
     if (statusFilter !== "all") {
       list = list.filter((o) => o.status === statusFilter);
+    }
+    if (receiptFilter === "has_receipt") {
+      list = list.filter((o) => Boolean(o.payment_proof_url));
+    } else if (receiptFilter === "no_receipt") {
+      list = list.filter((o) => !o.payment_proof_url);
+    }
+    if (dateFilter !== "all") {
+      const startOfToday = new Date(nowMs);
+      startOfToday.setHours(0, 0, 0, 0);
+      const cutoff =
+        dateFilter === "today"
+          ? startOfToday.getTime()
+          : dateFilter === "7d"
+            ? nowMs - 7 * 24 * 60 * 60 * 1000
+            : nowMs - 30 * 24 * 60 * 60 * 1000;
+      list = list.filter(
+        (o) => o.created_at && new Date(o.created_at).getTime() >= cutoff
+      );
     }
     const q = searchQuery.trim().toLowerCase();
     if (q) {
@@ -68,8 +90,43 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
           o.delivery_state.toLowerCase().includes(q)
       );
     }
-    return list;
-  }, [orders, statusFilter, searchQuery]);
+
+    const sorted = [...list];
+    if (sortBy === "newest") {
+      sorted.sort(
+        (a, b) =>
+          new Date(b.created_at || 0).getTime() -
+          new Date(a.created_at || 0).getTime()
+      );
+    } else if (sortBy === "oldest") {
+      sorted.sort(
+        (a, b) =>
+          new Date(a.created_at || 0).getTime() -
+          new Date(b.created_at || 0).getTime()
+      );
+    } else if (sortBy === "total_desc") {
+      sorted.sort((a, b) => Number(b.total_amount) - Number(a.total_amount));
+    } else if (sortBy === "total_asc") {
+      sorted.sort((a, b) => Number(a.total_amount) - Number(b.total_amount));
+    }
+    return sorted;
+  }, [orders, statusFilter, receiptFilter, dateFilter, searchQuery, sortBy, nowMs]);
+
+  const hasActiveFilters =
+    statusFilter !== "all" ||
+    receiptFilter !== "all" ||
+    dateFilter !== "all" ||
+    Boolean(searchQuery.trim()) ||
+    sortBy !== "newest";
+
+  function resetOrderFilters() {
+    setStatusFilter("all");
+    setReceiptFilter("all");
+    setDateFilter("all");
+    setSearchQuery("");
+    setSortBy("newest");
+    setPage(1);
+  }
 
   const totalPages = Math.max(1, Math.ceil(filteredOrders.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -216,18 +273,76 @@ export function OrderManager({ initialOrders, storeName = "ArikeCollections" }) 
 
       {/* Search + Status Pills */}
       <div className="space-y-3">
-        <div className="relative max-w-md">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setPage(1);
-            }}
-            placeholder="Search by AC- ref, customer, phone, or state..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
-          />
+        <div className="flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
+          <div className="relative flex-1 max-w-md">
+            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setPage(1);
+              }}
+              placeholder="Search by AC- ref, customer, phone, or state..."
+              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#0EA5E9]/30 focus:border-[#0284C7]"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={dateFilter}
+              onChange={(e) => {
+                setDateFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter orders by date"
+              className="px-3.5 py-2 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-white focus:outline-none focus:border-[#0284C7] cursor-pointer"
+            >
+              <option value="all">All Dates</option>
+              <option value="today">Today</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="30d">Last 30 Days</option>
+            </select>
+
+            <select
+              value={receiptFilter}
+              onChange={(e) => {
+                setReceiptFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter orders by receipt"
+              className="px-3.5 py-2 rounded-full bg-white dark:bg-[#0B172E] border border-sky-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-white focus:outline-none focus:border-[#0284C7] cursor-pointer"
+            >
+              <option value="all">All Receipts</option>
+              <option value="has_receipt">Receipt Uploaded</option>
+              <option value="no_receipt">No Receipt Yet</option>
+            </select>
+
+            <select
+              value={sortBy}
+              onChange={(e) => {
+                setSortBy(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Sort orders"
+              className="px-3.5 py-2 rounded-full bg-sky-50 dark:bg-[#0284C7]/20 border border-sky-200 dark:border-sky-500/40 text-xs font-bold text-[#0284C7] dark:text-sky-200 focus:outline-none cursor-pointer"
+            >
+              <option value="newest">Sort: Newest First</option>
+              <option value="oldest">Sort: Oldest First</option>
+              <option value="total_desc">Amount: High to Low</option>
+              <option value="total_asc">Amount: Low to High</option>
+            </select>
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetOrderFilters}
+                className="px-3 py-2 rounded-full text-xs font-bold text-rose-600 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 cursor-pointer"
+              >
+                Reset
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
